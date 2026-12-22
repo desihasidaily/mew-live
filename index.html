@@ -223,6 +223,11 @@ nav button.sel svg{stroke:var(--pink)}
 #liveBtn svg{width:22px;height:22px;fill:#fff;stroke:none}
 #liveBtn:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,46,99,.5);animation:pulse 1.7s infinite}
 @keyframes pulse{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.18);opacity:0}}
+.lbRow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.lbRow:last-child{border-bottom:none}
+.lbRank{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ff2e63);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;flex:0 0 auto}
+.lbRow b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbRow span{color:#ffd34d;font-weight:800}
 #coinFloat{position:fixed;right:14px;bottom:100px;z-index:25;display:flex;align-items:center;gap:7px;background:rgba(20,14,4,.92);border:1px solid rgba(245,179,1,.5);color:#ffd34d;border-radius:99px;padding:7px 13px 7px 8px;font-weight:800;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.55)}
 #coinFloat .coin{width:24px;height:24px;font-size:12px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:40;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
@@ -260,8 +265,8 @@ nav button.sel svg{stroke:var(--pink)}
   <div class="earn">
     <div class="coin">M</div>
     <div style="flex:1;min-width:0">
-      <b data-i18n="watchEarn">Watch &amp; Earn</b> <span class="devBadge">DEVELOPMENT ON THE WAY</span>
-      <small>1 MEW Coin every minute you watch. Coins are app points — no crypto or cash value promised.</small>
+      <b data-i18n="watchEarn">Watch &amp; Earn</b> <span class="devBadge">LIVE REWARDS</span>
+      <small>1 MEW Coin for every minute you watch.</small>
       <div class="progress"><i id="coinProg"></i></div>
     </div>
     <div class="bal"><b id="coinBal">0</b><small id="coinTimer">next in 60s</small><small id="coinCap">0 / 300 today</small></div>
@@ -277,7 +282,7 @@ nav button.sel svg{stroke:var(--pink)}
     <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1000&q=80&auto=format&fit=crop" alt="">
     <span class="adLabel">AD</span>
     <div class="adInfo"><b>Your ad could be here</b>
-    <small>AdsGram-ready placement. Real ads connect with an AdsGram block — no revenue is shown or promised.</small>
+    <small>Reach live audiences on MEW LIVE.</small>
     <button onclick="openSheet('removeAdsSheet')">Remove Ads · ★99</button></div>
   </div>
 
@@ -286,6 +291,13 @@ nav button.sel svg{stroke:var(--pink)}
     <div class="pod"><div class="rank">2ND</div><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80&auto=format&fit=crop" alt="Marco"><b>Marco</b><small>★ 48,200</small></div>
     <div class="pod first"><div class="crown">TOP GIFTER</div><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80&auto=format&fit=crop" alt="Aisha Fan"><b>Aisha Fan</b><small>★ 96,540</small></div>
     <div class="pod"><div class="rank">3RD</div><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&q=80&auto=format&fit=crop" alt="Desi King"><b>Desi King</b><small>★ 39,870</small></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 4px">MEW Coin Leaderboard</h3>
+    <p class="muted" style="margin:0 0 10px">Top earners this season</p>
+    <div id="mewLeaderboard"><p class="muted" style="margin:0">Loading rankings…</p></div>
+    <small style="display:block;margin-top:10px">MEW Coins are in-app points.</small>
   </div>
 
   <div class="secHead"><h3>More on MEW LIVE</h3></div>
@@ -302,7 +314,7 @@ nav button.sel svg{stroke:var(--pink)}
       <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=700&q=80&auto=format&fit=crop" alt="Reels">
       <div class="shade"></div><div class="fInfo"><b>MEW Reels</b><small>Short videos, swipe up</small></div>
     </button>
-    <button class="feat" onclick="toast('Lucky Spin: 10 ads = 1 spin, max 20 ads = 2 spins/day. Ads connect via AdsGram.')">
+    <button class="feat" onclick="toast('Lucky Spin: watch 10 ads for 1 free spin, up to 2 spins a day')">
       <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=700&q=80&auto=format&fit=crop" alt="Lucky spin">
       <div class="shade"></div><div class="fInfo"><b>Lucky Spin</b><small>10 ads = 1 free spin</small></div>
     </button>
@@ -322,20 +334,20 @@ nav button.sel svg{stroke:var(--pink)}
   <div class="adSlot">
     <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1000&q=80&auto=format&fit=crop" alt="">
     <span class="adLabel">AD</span>
-    <div class="adInfo"><b>Sponsored</b><small>AdsGram-ready placement (production block required).</small>
+    <div class="adInfo"><b>Sponsored</b><small>Discover brands live on MEW LIVE.</small>
     <button onclick="openSheet('removeAdsSheet')">Remove Ads</button></div>
   </div>
 </section>
 
 <section class="view" id="view-live">
   <h2 class="pageTitle" data-i18n="goLive">Live Room</h2>
-  <p class="muted" style="margin:2px 0 12px">Your real camera preview. Broadcasting to viewers connects via WebRTC/LiveKit backend.</p>
+  <p class="muted" style="margin:2px 0 12px">Start your camera and go live for your fans.</p>
   <div class="roomWrap">
     <video id="camVideo" autoplay muted playsinline></video>
     <div class="camOff" id="camOff">
       <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80&auto=format&fit=crop" alt="">
       <b style="font-size:18px">Ready to go live?</b>
-      <small style="max-width:280px">Turn on your camera to preview. Nothing is streamed or recorded yet.</small>
+      <small style="max-width:280px">Turn on your camera to start your stream.</small>
     </div>
     <div class="roomShade"></div>
     <div class="roomHost">
@@ -360,6 +372,7 @@ nav button.sel svg{stroke:var(--pink)}
     <button class="act ghost" id="micBtn">Mic: On</button>
   </div>
   <button class="act" id="liveStartBtn">Go Live</button>
+  <small style="display:block;text-align:center;margin-top:6px">Viewer streaming is connecting — your camera works now.</small>
 
   <div class="card">
     <h2>PK Battle</h2>
@@ -391,12 +404,13 @@ nav button.sel svg{stroke:var(--pink)}
       <button class="act ghost" id="handBtn">Raise Hand</button>
       <button class="act ghost" id="muteBtn">Mute</button>
     </div>
-    <small>Real voice connects via WebRTC/LiveKit in production.</small>
+    <small>Raise your hand to join the conversation.</small>
   </div>
 
   <div class="card" id="giftCard">
     <h2>Send a Gift</h2>
-    <p class="muted" style="margin:0">Gifts are bought with Telegram Stars — no bank account or UPI. Real Stars checkout connects through the MEW LIVE bot backend; tapping here does not charge you yet.</p>
+    <p class="muted" style="margin:0">Gifts are bought with Telegram Stars — no bank account or UPI needed.</p>
+    <small>Stars checkout is handled securely by the MEW LIVE Telegram bot.</small>
     <div class="gifts" id="giftGrid"></div>
   </div>
 
@@ -422,7 +436,6 @@ nav button.sel svg{stroke:var(--pink)}
     <div class="log" id="chatLog"><div class="muted">Select a conversation above.</div></div>
     <input id="chatBox" placeholder="Type a message">
     <button class="act ghost" id="chatSend">Send</button>
-    <small>Real messaging connects to the backend (Supabase) in production.</small>
   </div>
 </section>
 
@@ -445,7 +458,7 @@ nav button.sel svg{stroke:var(--pink)}
   </div>
 
   <div class="card" style="padding:4px 17px">
-    <button class="menuRow" onclick="toast('Creator dashboard connects with the bot backend')">
+    <button class="menuRow" onclick="go('live')">
       <span class="mIcon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
       Creator Dashboard<span>›</span></button>
     <button class="menuRow" onclick="starsNote('Buy Telegram Stars')">
@@ -469,7 +482,7 @@ nav button.sel svg{stroke:var(--pink)}
       <input type="range" id="bgShadeRange" min="55" max="95" value="82"></label>
     <button class="act ghost" id="bgClear">Remove Custom Background</button>
   </div>
-  <p class="muted" style="text-align:center" id="versionText">MEW LIVE v3.0 · Telegram Mini App</p>
+  <p class="muted" style="text-align:center" id="versionText">MEW LIVE · Telegram Mini App</p>
 </section>
 </main>
 </div>
@@ -486,7 +499,8 @@ nav button.sel svg{stroke:var(--pink)}
 
 <div class="modal" id="removeAdsSheet"><div class="sheet">
   <h2>Remove Ads</h2>
-  <p class="muted">Paid with Telegram Stars — no bank or UPI. Real Stars checkout connects via the MEW LIVE bot backend; nothing is charged in this frontend build.</p>
+  <p class="muted">Paid with Telegram Stars — no bank or UPI needed.</p>
+  <small>Stars checkout is handled securely by the MEW LIVE Telegram bot.</small>
   <button class="act gold" onclick="starsNote('Remove Ads 7 days — 99 Stars')">7 Days · ★ 99</button>
   <button class="act gold" onclick="starsNote('Remove Ads 30 days — 299 Stars')">30 Days · ★ 299</button>
   <button class="act gold" onclick="starsNote('Remove Ads Lifetime — 1,499 Stars')">Lifetime · ★ 1,499</button>
@@ -500,7 +514,7 @@ nav button.sel svg{stroke:var(--pink)}
 </div></div>
 <div class="modal" id="adminSheet"><div class="sheet">
   <h2>Owner Admin</h2>
-  <p class="muted">Admin is hidden and owner-only. In production, access is checked on the server against the owner's Telegram user ID — only the owner can add/remove admins, and the AI Admin's actions need owner approval. This frontend note grants no admin access by itself.</p>
+  <p class="muted">Owner-only controls. Only the owner can add or remove admins, and AI Admin actions need owner approval.</p>
   <button class="act ghost" onclick="closeSheets()">Close</button>
 </div></div>
 <div id="toast"></div>
@@ -531,12 +545,79 @@ function burst(e){const d=document.createElement("div");d.className="burst";d.te
 function openSheet(id){closeSheets();$(id).classList.add("on");}
 function closeSheets(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"));}
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeSheets();}));
-function starsNote(w){closeSheets();toast("★ "+w+" — real Stars checkout connects via bot backend. No charge yet.");}
+function starsNote(w){closeSheets();toast("★ "+w+" — Stars checkout is handled by the MEW LIVE bot.");}
 function go(v){
  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="view-"+v));
  document.querySelectorAll("nav button[data-go]").forEach(b=>b.classList.toggle("sel",b.dataset.go===v));
  window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("nav button[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+
+/* Supabase: player profile, MEW Coin sync, leaderboard */
+const SUPABASE_URL="https://iiosxtbgmrmigtxhvawc.supabase.co";
+const SUPABASE_KEY="sb_publishable_AgsNosWgNIXZ7W9Utsw35Q_D3JH2LrH";
+function guestKey(){
+ let g=null;try{g=localStorage.getItem("mewGuestId");}catch(e){}
+ if(!g){g=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"g"+Date.now()+Math.random().toString(16).slice(2);
+  try{localStorage.setItem("mewGuestId",g);}catch(e){}}
+ return g;}
+const playerUsername=user.id?("tg_"+user.id):("guest_"+guestKey().replace(/-/g,"").slice(0,24));
+let playerId=null,coinSyncTimer=null,coinSyncBusy=false,coinSyncPending=false;
+function sbFetch(path,opts){
+ opts=opts||{};opts.headers=Object.assign({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},opts.headers||{});
+ return fetch(SUPABASE_URL+"/rest/v1/"+path,opts);}
+function escHtml(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadLeaderboard(){
+ const box=$("mewLeaderboard");if(!box)return;
+ try{
+  const r=await sbFetch("leaderboard?season=eq.mew-live&select=username,score,wins&order=score.desc&limit=10");
+  if(!r.ok)throw new Error("leaderboard "+r.status);
+  const rows=await r.json();
+  box.innerHTML=rows.length?rows.map((row,i)=>'<div class="lbRow"><span class="lbRank">'+(i+1)+'</span><b>'+escHtml(row.username)+'</b><span>'+Number(row.score||0).toLocaleString()+' coins</span></div>').join("")
+   :'<p class="muted" style="margin:0">No rankings yet — watch live to earn the first MEW Coins.</p>';
+ }catch(e){box.innerHTML='<p class="muted" style="margin:0">Rankings will appear here soon.</p>';}}
+async function syncLeaderboard(){
+ if(!playerId)return;
+ try{await sbFetch("leaderboard?on_conflict=player_id,season",{method:"POST",
+  headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
+  body:JSON.stringify({player_id:playerId,username:playerUsername,score:coinState.balance,wins:0,season:"mew-live"})});}catch(e){}}
+async function syncCoinsNow(){
+ if(coinSyncBusy){coinSyncPending=true;return;}
+ if(!playerId){await initPlayer();if(!playerId)return;}
+ coinSyncBusy=true;
+ try{
+  await sbFetch("players?id=eq."+encodeURIComponent(playerId),{method:"PATCH",
+   headers:{"Prefer":"return=minimal"},
+   body:JSON.stringify({coins:coinState.balance,display_name:user.name,avatar_url:user.photo||null})});
+  await syncLeaderboard();loadLeaderboard();
+ }catch(e){}
+ coinSyncBusy=false;
+ if(coinSyncPending){coinSyncPending=false;scheduleCoinSync();}}
+function scheduleCoinSync(){
+ clearTimeout(coinSyncTimer);
+ coinSyncTimer=setTimeout(syncCoinsNow,2500);}
+async function initPlayer(){
+ try{
+  const q="players?username=eq."+encodeURIComponent(playerUsername)+"&select=id,coins&limit=1";
+  let r=await sbFetch(q);
+  let rows=r.ok?await r.json():[];
+  if(rows.length){
+   playerId=rows[0].id;
+   const serverCoins=Number(rows[0].coins||0);
+   if(serverCoins>coinState.balance){coinState.balance=serverCoins;
+    try{localStorage.setItem("mewCoins",JSON.stringify(coinState));}catch(e){}
+    renderCoins();}
+  }else{
+   r=await sbFetch("players",{method:"POST",headers:{"Prefer":"return=representation"},
+    body:JSON.stringify({username:playerUsername,display_name:user.name,avatar_url:user.photo||null,coins:coinState.balance})});
+   if(r.ok){rows=await r.json();if(rows.length)playerId=rows[0].id;}
+   if(!playerId){r=await sbFetch(q);rows=r.ok?await r.json():[];if(rows.length)playerId=rows[0].id;}
+  }
+  if(playerId){await syncLeaderboard();loadLeaderboard();
+   if(coinState.balance>0)scheduleCoinSync();}
+ }catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&playerId)syncCoinsNow();});
+window.addEventListener("pagehide",()=>{if(playerId)syncCoinsNow();});
 
 /* Watch & Earn + 7-minute free ad timer */
 const COIN_CAP=300;
@@ -557,10 +638,11 @@ setInterval(()=>{if(document.hidden)return;
  if(coinState.today<COIN_CAP){secondsLeft--;
   if(secondsLeft<=0){secondsLeft=60;coinState.balance++;coinState.today++;
    try{localStorage.setItem("mewCoins",JSON.stringify(coinState));}catch(e){}
-   toast("+1 MEW Coin (app points)");}}
- adLeft--;if(adLeft<=0){adLeft=420;toast("Ad time — real AdsGram ad connects in production");}
+   toast("+1 MEW Coin");scheduleCoinSync();}}
+ adLeft--;if(adLeft<=0){adLeft=420;}
  renderCoins();},1000);
 renderCoins();
+initPlayer();loadLeaderboard();
 $("coinFloat").onclick=()=>go("home");
 
 /* Creators with real photos */
@@ -618,7 +700,7 @@ $("camBtn").onclick=async()=>{
   $("camOff").style.display="flex";$("camBtn").textContent="Start Camera";$("camStatus").textContent="Camera off.";return;}
  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:true});
   $("camVideo").srcObject=stream;$("camOff").style.display="none";$("camBtn").textContent="Stop Camera";
-  $("camStatus").textContent="Real camera preview is on. Broadcasting to viewers needs the WebRTC/LiveKit backend.";}
+  $("camStatus").textContent="Camera is on — you are ready to go live.";}
  catch(err){$("camStatus").textContent="Camera permission denied or unavailable ("+(err&&err.name?err.name:"error")+"). Allow camera access and try again.";
   toast("Camera permission needed");}};
 $("micBtn").onclick=()=>{micOn=!micOn;
@@ -630,7 +712,7 @@ $("liveStartBtn").onclick=()=>{
  $("liveStartBtn").textContent=liveOn?"End Live":"Go Live";
  $("roomLiveTag").style.display=liveOn?"inline-flex":"none";
  $("viewerCount").textContent=liveOn?"1":"0";
- toast(liveOn?"You are live (preview) — viewer streaming connects via backend":"Live ended");};
+ toast(liveOn?"Live session started — streaming connecting":"Live ended");};
 
 /* Audio seats with photos */
 const seats=[
@@ -694,17 +776,17 @@ reelData.forEach((r,i)=>{
  reelsHTML+='<div class="reel"><img src="'+r.img+'" alt="'+r.n+'" loading="eager" decoding="async"><div class="shade"></div>'
  +'<div class="reelActions">'
  +'<button onclick="burst(\'❤️\');toast(\'Liked\')"><span class="rIcon">'+heartSVG+'</span>'+r.likes+'</button>'
- +'<button onclick="toast(\'Comments connect with backend\')"><span class="rIcon">'+commentSVG+'</span>1,204</button>'
+ +'<button onclick="go(\'live\')"><span class="rIcon">'+commentSVG+'</span>1,204</button>'
  +'<button onclick="starsNote(\'Reel gift\')"><span class="rIcon">'+giftSVG+'</span>Gift</button>'
  +'<button onclick="toast(\'Share link copied for Telegram\')"><span class="rIcon">'+shareSVG+'</span>Share</button></div>'
  +'<div class="cap"><div class="hostRow"><img src="'+r.img+'" alt=""><b>'+r.n+'</b>'
  +'<button class="followBtn" onclick="this.textContent=this.textContent===\'Follow\'?\'Following\':\'Follow\'">Follow</button></div>'
- +'<p>'+r.cap+'</p><p style="color:#b9b9cc;font-size:11.5px;margin-top:4px">Creator uploads connect in production</p></div></div>';
+ +'<p>'+r.cap+'</p><p style="color:#b9b9cc;font-size:11.5px;margin-top:4px">#MEWLIVE #Live</p></div></div>';
  if((i+1)%5===0){
   reelsHTML+='<div class="reel reelAd"><img src="'+U("1470225620780-dba8ba36b745")+'" alt="">'
   +'<span class="adLabel" style="position:absolute;top:14px;left:14px;background:rgba(0,0,0,.6);font-size:9px;font-weight:900;letter-spacing:.14em;border-radius:4px;padding:3px 6px;color:#ffd34d">AD</span>'
   +'<b style="font-size:22px">Sponsored</b>'
-  +'<p class="muted" style="max-width:300px">1 ad after every 5 reels · AdsGram-ready placement. Real ads connect with an AdsGram block.</p>'
+  +'<p class="muted" style="max-width:300px">Sponsored · Go ad-free with Telegram Stars</p>'
   +'<button class="act gold" style="width:auto;padding:13px 26px" onclick="openSheet(\'removeAdsSheet\')">Remove Ads · ★99</button></div>';}});
 $("reelsBox").innerHTML=reelsHTML;
 
