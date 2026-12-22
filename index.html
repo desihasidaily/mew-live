@@ -250,8 +250,7 @@ nav button.sel svg{stroke:var(--pink)}
 <section class="view on" id="view-home">
   <div class="stories" id="stories"></div>
 
-  <div class="heroLive" onclick="go('live')">
-    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1000&q=80&auto=format&fit=crop" alt="Featured live singer">
+  <div class="heroLive" onclick="go('live')" style="background-image:url(https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1000&q=80&auto=format&fit=crop);background-size:cover;background-position:center">
     <div class="shade"></div>
     <div class="heroTop"><span class="liveTag"><i></i>LIVE</span><span class="viewers">◉ 48.2k watching</span></div>
     <div class="info"><h2>Aisha — Friday Night Live</h2><p>Music · Dance · PK Battle at 9 PM</p></div>
@@ -576,8 +575,8 @@ const creators=[
  {n:"Priya Dance",img:U("1547153760-18fc86324498"),t:"Bollywood Dance",v:"8.1k",tag:"#Dance",lv:"Lv 5",cat:"Dance"},
  {n:"Arjun Gaming",img:U("1542751371-adc38448a05e"),t:"Gaming & Chat",v:"11k",tag:"#Gaming",lv:"Lv 4",cat:"Gaming"}];
 function liveCard(c){
- return '<div class="liveCard" onclick="go(\'live\')">'
- +'<img src="'+c.img+'" alt="'+c.n+'" loading="eager" decoding="async"><div class="shade"></div>'
+ return '<div class="liveCard" onclick="go(\'live\')" style="background-image:url('+c.img+');background-size:cover;background-position:center">'
+ +'<div class="shade"></div>'
  +'<div class="top"><span class="liveTag"><i></i>LIVE</span><span class="viewers">◉ '+c.v+'</span></div>'
  +'<span class="catTag">'+c.cat+'</span>'
  +'<div class="meta"><div class="hostRow"><img src="'+c.img+'" alt=""><b>'+c.n+'</b><span class="levelTag">'+c.lv+'</span></div>'
