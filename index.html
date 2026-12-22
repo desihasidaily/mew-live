@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>MEW LIVE — Meet. Stream. Connect.</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>MEW LIVE — Meet. Stream. Connect.</title><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}:root{--pink:#ff2e63;--violet:#7c3aed;--gold:#f5b301;--bg:#0b0b12;--panel:#161622;--panel2:#1e1e2e;--line:rgba(255,255,255,.09);--muted:#9a9ab0}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff;background:var(--bg);padding-bottom:104px}
@@ -36,7 +36,8 @@ select,input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--l
  <div class="secHead"><h3>MEW Coin Leaderboard</h3></div>
  <div class="card" id="leaderBox"><small>Loading leaderboard…</small></div>
  <div class="card"><h3>Gifts in Telegram Stars</h3><small>No bank or UPI needed. Stars checkout is handled securely by the MEW LIVE Telegram bot.</small><div class="gifts" id="giftGrid"></div></div>
- <div class="card"><h3>Lucky Spin</h3><small>Watch 10 ads = 1 free spin · 20 ads = 2 spins per day. Daily check-in: watch 2 ads to claim.</small><button class="act gold" onclick="toast('Ads are connecting — spin unlocks with rewarded ads')">Watch Ads for Spin</button></div>
+ <div class="card"><h3>Lucky Spin</h3><small>Watch 10 ads = 1 free spin · 20 ads = 2 spins per day.</small><br><small id="spinProgress"></small><button class="act gold" id="spinAdBtn">Watch Ad for Spin</button><button class="act ghost" id="spinBtn">Use Free Spin</button></div>
+ <div class="card"><h3>Daily Check-in</h3><small>Watch 2 ads to claim today's reward.</small><br><small id="checkinProgress"></small><button class="act gold" id="checkinAdBtn">Watch Ad for Check-in</button><button class="act ghost" id="checkinClaimBtn">Claim Check-in</button></div>
 </section>
 <section class="view" id="view-discover"><div class="pageTitle">Discover</div><p class="muted">Real members and live rooms will appear here.</p><div class="card empty"><div class="big">🔎</div><h3>No live rooms yet</h3><small>When creators go live, their rooms will show here.</small></div><div class="secHead"><h3>Members</h3></div><div class="card" id="membersBox2"><small>Loading…</small></div></section>
 <section class="view" id="view-live"><div class="pageTitle">Go Live</div><p class="muted">Your real camera preview.</p>
@@ -68,7 +69,10 @@ function avatarHTML(name,photo,size){size=size||38;return photo?'<img class="ava
 $("profileBtn").innerHTML=avatarHTML(user.name,user.photo,38);$("profileAvatar").innerHTML='<div style="display:flex;justify-content:center">'+avatarHTML(user.name,user.photo,88)+'</div>';
 $("profileName").textContent=user.name;$("profileSub").textContent=user.username||"Telegram account";$("welcome").textContent="Welcome, "+user.name.split(" ")[0];
 $("profileBtn").onclick=()=>go("profile");
-function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");document.querySelectorAll("nav button[data-go]").forEach(b=>b.classList.toggle("sel",b.dataset.go===v));window.scrollTo(0,0)}
+let reelViews=+localStorage.getItem("mewReelViews")||0;
+function go(v){const wasLive=$("view-live").classList.contains("on");document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");document.querySelectorAll("nav button[data-go]").forEach(b=>b.classList.toggle("sel",b.dataset.go===v));window.scrollTo(0,0);
+ if(v==="live"&&!wasLive)showInterstitial();
+ if(v==="reels"){reelViews++;localStorage.setItem("mewReelViews",reelViews);if(reelViews%5===0)showInterstitial()}}
 document.querySelectorAll("nav button[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
 function openSheet(id){$(id).classList.add("on")}function closeSheets(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"))}
@@ -80,7 +84,7 @@ $("giftGrid").innerHTML=giftHTML;$("giftGrid2").innerHTML=giftHTML;
 let coins=+localStorage.getItem("mewCoins")||0,day=localStorage.getItem("mewDay"),today=new Date().toDateString(),earnedToday=day===today?(+localStorage.getItem("mewEarned")||0):0,sec=0,adSec=420;
 function saveCoins(){$("coinBal").textContent=coins;$("coinFloatBal").textContent=coins;$("pCoins").textContent=coins;localStorage.setItem("mewCoins",coins);localStorage.setItem("mewDay",today);localStorage.setItem("mewEarned",earnedToday);scheduleSync()}
 saveCoins();
-setInterval(()=>{if(document.hidden)return;sec++;$("coinNext").textContent=(60-sec)+"s";adSec--;if(adSec<=0){adSec=420;toast("Ad break — Remove Ads with Stars to skip")}$("adTimer").textContent="Free user: next ad in "+Math.floor(adSec/60)+":"+String(adSec%60).padStart(2,"0");
+setInterval(()=>{if(document.hidden)return;sec++;$("coinNext").textContent=(60-sec)+"s";adSec--;if(adSec<=0){adSec=420;showInterstitial()}$("adTimer").textContent="Free user: next ad in "+Math.floor(adSec/60)+":"+String(adSec%60).padStart(2,"0");
  if(sec>=60){sec=0;if(earnedToday<300){coins++;earnedToday++;saveCoins();toast("+1 MEW Coin")}}},1000);
 /* Supabase real members + leaderboard */
 const SB="https://iiosxtbgmrmigtxhvawc.supabase.co",KEY="sb_publishable_AgsNosWgNIXZ7W9Utsw35Q_D3JH2LrH";
@@ -102,6 +106,36 @@ async function loadLeader(){try{const rows=await sb("leaderboard?season=eq.mew-l
  const real=rows.filter(r=>r.username!=="__wiring_test_delete_me__");
  $("leaderBox").innerHTML=real.length?real.map((r,i)=>'<div class="member"><b>'+(i+1)+'. '+esc(r.username)+'</b><span>M '+r.score+'</span></div>').join(""):"<small>No coins earned yet. Watch to earn your first MEW Coin.</small>"}catch(e){}}
 initPlayer();
+
+/* AdsGram: Reward 67246, Interstitial int-67247 (no debug) */
+let rewardCtl=null,interCtl=null,adBusy=false;
+function adFree(){return (+localStorage.getItem("mewAdFreeUntil")||0)>Date.now()}
+function getReward(){if(!window.Adsgram)return null;if(!rewardCtl)rewardCtl=window.Adsgram.init({blockId:"67246"});return rewardCtl}
+function getInter(){if(!window.Adsgram)return null;if(!interCtl)interCtl=window.Adsgram.init({blockId:"int-67247"});return interCtl}
+try{getInter()}catch(e){}
+async function showRewarded(onCredit,btn){if(adBusy)return;const ctl=getReward();if(!ctl){toast("Ads unavailable right now. No credit given.");return}
+ adBusy=true;const old=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Ad loading…"}
+ try{await ctl.show();onCredit()}catch(e){toast("Ad not completed or no ad available. No credit given.")}
+ adBusy=false;if(btn){btn.disabled=false;btn.textContent=old}}
+async function showInterstitial(){if(adFree()||adBusy)return;const ctl=getInter();if(!ctl)return;adBusy=true;
+ try{await ctl.show()}catch(e){/* no fill: continue normally */}adBusy=false}
+/* Lucky Spin: 10 ads = 1 spin, max 20 ads/day. Check-in: 2 ads. Credit only on completed ad. */
+let spinDay=localStorage.getItem("mewSpinDay"),spinAds=spinDay===today?(+localStorage.getItem("mewSpinAds")||0):0,spins=spinDay===today?(+localStorage.getItem("mewSpins")||0):0;
+let checkinAds=localStorage.getItem("mewCheckinDay")===today?(+localStorage.getItem("mewCheckinAds")||0):0,checkinClaimed=localStorage.getItem("mewCheckinClaimed")===today;
+function saveAds(){localStorage.setItem("mewSpinDay",today);localStorage.setItem("mewSpinAds",spinAds);localStorage.setItem("mewSpins",spins);
+ localStorage.setItem("mewCheckinDay",today);localStorage.setItem("mewCheckinAds",checkinAds);
+ $("spinProgress").textContent="Ads today: "+spinAds+"/20 · Free spins: "+spins+(spinAds<20?" · "+(10-(spinAds%10))+" more ads = 1 spin":" · daily ad limit reached");
+ $("checkinProgress").textContent=checkinClaimed?"Checked in today ✓":"Ads watched: "+Math.min(checkinAds,2)+"/2"}
+saveAds();
+$("spinAdBtn").onclick=e=>{if(spinAds>=20){toast("Daily limit reached: 20 ads = 2 spins");return}
+ showRewarded(()=>{spinAds++;if(spinAds%10===0){spins++;toast("Free spin earned!")}else toast("Ad counted: "+spinAds+"/20");saveAds()},e.currentTarget)};
+$("spinBtn").onclick=()=>{if(spins<1){toast("No free spin yet. Watch 10 ads to earn one.");return}
+ spins--;const prize=[5,10,15,25,50][Math.floor(Math.random()*5)];coins+=prize;saveCoins();saveAds();toast("Lucky Spin: +"+prize+" MEW Coins")};
+$("checkinAdBtn").onclick=e=>{if(checkinClaimed){toast("Already checked in today");return}if(checkinAds>=2){toast("Tap Claim Check-in");return}
+ showRewarded(()=>{checkinAds++;saveAds();toast(checkinAds>=2?"Check-in ready — tap Claim":"Ad counted: "+checkinAds+"/2")},e.currentTarget)};
+$("checkinClaimBtn").onclick=()=>{if(checkinClaimed){toast("Already checked in today");return}
+ if(checkinAds<2){toast("Watch 2 ads first ("+checkinAds+"/2)");return}
+ checkinClaimed=true;localStorage.setItem("mewCheckinClaimed",today);coins+=10;saveCoins();saveAds();toast("Daily check-in: +10 MEW Coins")};
 /* camera */
 let stream=null,muted=false;
 $("camBtn").onclick=async()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$("cam").srcObject=null;$("camOff").style.display="flex";$("camBtn").textContent="Start Camera";return}
