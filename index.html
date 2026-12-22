@@ -1,847 +1,122 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>MEW LIVE — Meet. Stream. Connect.</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>MEW LIVE — Meet. Stream. Connect.</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--pink:#ff2e63;--violet:#7c3aed;--gold:#f5b301;--bg:#0b0b12;--panel:#161622;--panel2:#1e1e2e;--line:rgba(255,255,255,.09);--muted:#9a9ab0;--green:#22c55e}
-html,body{margin:0;min-height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;color:#fff;background:var(--bg);padding:0 0 104px;overflow-x:hidden}
-body[data-theme=sunset]{--bg:#170b12;--panel:#24121d;--panel2:#2f1826;--pink:#ff5a3c}
-body[data-theme=galaxy]{--bg:#070b1d;--panel:#10172e;--panel2:#16203f;--pink:#4f7cff}
-body[data-theme=ocean]{--bg:#04141a;--panel:#0a222b;--panel2:#0e2e3a;--pink:#06b6d4}
-body[data-theme=black]{--bg:#000;--panel:#111;--panel2:#1a1a1a}
-#customBg{position:fixed;inset:0;background-size:cover;background-position:center;z-index:-2;display:none}
-#bgShade{position:fixed;inset:0;background:#05050a;opacity:.82;z-index:-1;display:none}
-.wrap{max-width:560px;margin:0 auto}
-button{font-family:inherit;cursor:pointer;color:#fff;background:none;border:0}
-img{display:block}
-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(11,11,18,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.logo{font-size:21px;font-weight:900;letter-spacing:.04em}
-.logo span{color:var(--pink)}
-.logo small{display:block;font-size:9px;letter-spacing:.28em;color:var(--muted);font-weight:700}
-.headSpacer{flex:1}
-.pill{display:flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-weight:800;font-size:13px}
-.pill .star{color:var(--gold)}
-.iconBtn{width:38px;height:38px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.iconBtn svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ring{padding:2.5px;border-radius:50%;background:conic-gradient(from 210deg,var(--pink),var(--gold),var(--violet),var(--pink));flex:0 0 auto;cursor:pointer}
-.avatar{border-radius:50%;object-fit:cover;border:2px solid var(--bg);background:linear-gradient(135deg,var(--violet),var(--pink))}
-.avatarFallback{display:flex;align-items:center;justify-content:center;font-weight:900;border-radius:50%;border:2px solid var(--bg);background:linear-gradient(135deg,var(--violet),var(--pink))}
-main{padding:0 14px}
-.view{display:none}.view.on{display:block;animation:fade .25s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-/* stories */
-.stories{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}
-.stories::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
-.story{flex:0 0 auto;text-align:center;width:68px;padding:0}
-.story .ring{width:64px;height:64px;margin:0 auto;position:relative}
-.story img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid var(--bg)}
-.story .liveDot{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);background:var(--pink);color:#fff;font-size:8px;font-weight:900;letter-spacing:.08em;border-radius:4px;padding:2px 5px;border:1.5px solid var(--bg)}
-.story small{display:block;margin-top:7px;font-size:11px;font-weight:600;color:#e8e8f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.story .addStory{width:100%;height:100%;border-radius:50%;background:var(--panel2);border:2px dashed rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--muted)}
-/* hero live banner */
-.heroLive{position:relative;border-radius:22px;overflow:hidden;margin:14px 0 4px;aspect-ratio:16/10;cursor:pointer;background:linear-gradient(135deg,#3b1470,#7a1038);isolation:isolate}
-.heroLive>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-.heroLive .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 42%,rgba(0,0,0,.82))}
-.heroLive .info{position:absolute;left:14px;right:110px;bottom:13px;z-index:2}
-.heroLive .info h2{margin:0 0 3px;font-size:22px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.heroLive .info p{margin:0;color:#dcdce8;font-size:13px}
-.liveTag{background:var(--pink);color:#fff;font-size:10px;font-weight:900;letter-spacing:.09em;border-radius:5px;padding:4px 7px;display:inline-flex;align-items:center;gap:4px}
-.liveTag i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.25}}
-.viewers{background:rgba(0,0,0,.55);backdrop-filter:blur(6px);font-size:11px;font-weight:700;border-radius:99px;padding:4px 9px;display:inline-flex;gap:4px;align-items:center}
-.heroTop{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;justify-content:space-between;align-items:center}
-.watchBtn{position:absolute;right:14px;bottom:14px;z-index:2;background:var(--pink);border-radius:99px;padding:10px 18px;font-weight:800;font-size:13px;box-shadow:0 8px 22px rgba(255,46,99,.5)}
-/* watch & earn strip */
-.earn{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#2a1a05,#1c1408);border:1px solid rgba(245,179,1,.35);border-radius:18px;padding:13px 15px;margin:14px 0 2px}
-.coin{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#f5b301 60%,#b97e00);display:flex;align-items:center;justify-content:center;font-weight:900;color:#5c3d00;font-size:17px;flex:0 0 auto;box-shadow:0 6px 16px rgba(245,179,1,.4)}
-.earn b{font-size:15px}.earn small{color:#cbb27a;display:block;font-size:11px;line-height:1.45}
-.earn .bal{margin-left:auto;text-align:right;flex:0 0 auto}
-.earn .bal b{color:#ffd34d;font-size:19px}.earn .bal small{color:var(--muted)}
-.progress{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:8px}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:99px;transition:width .5s}
-.devBadge{background:rgba(245,179,1,.16);color:#ffd34d;border:1px solid rgba(245,179,1,.4);font-size:8.5px;font-weight:900;letter-spacing:.1em;border-radius:4px;padding:2px 5px;vertical-align:2px}
-/* chips + sections */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
-.chip{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-weight:700;font-size:13px;color:#cfcfe0}
-.chip.sel{background:#fff;color:#111;border-color:#fff}
-.secHead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 11px}
-.secHead h3{margin:0;font-size:18px;font-weight:800}
-.secHead span{color:var(--pink);font-weight:700;font-size:13px;cursor:pointer}
-/* live grid */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.liveCard{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4.1;cursor:pointer;background:linear-gradient(160deg,#3b1470,#7a1038);transition:transform .15s;isolation:isolate}
-.liveCard:active{transform:scale(.975)}
-.liveCard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-.liveCard .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 34%,transparent 58%,rgba(0,0,0,.88))}
-.liveCard .top{position:absolute;top:9px;left:9px;right:9px;z-index:2;display:flex;justify-content:space-between;align-items:center}
-.liveCard .meta{position:absolute;left:11px;right:11px;bottom:10px;z-index:2}
-.liveCard .hostRow{display:flex;align-items:center;gap:7px}
-.liveCard .hostRow img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid #fff}
-.liveCard .hostRow b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-.liveCard .title{font-size:12px;color:#dcdce8;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.levelTag{background:linear-gradient(135deg,#f5b301,#ff7a00);color:#2a1800;font-size:9.5px;font-weight:900;border-radius:4px;padding:2.5px 5px}
-.catTag{position:absolute;left:9px;bottom:64px;z-index:2;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);font-size:10px;font-weight:700;border-radius:99px;padding:3px 8px}
-/* ad slot */
-.adSlot{position:relative;border-radius:18px;overflow:hidden;margin:16px 0;aspect-ratio:16/7;background:linear-gradient(120deg,#1d1030,#33102a)}
-.adSlot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:.55}
-.adSlot .adInfo{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:16px}
-.adSlot .adLabel{position:absolute;top:10px;left:12px;z-index:2;background:rgba(0,0,0,.6);font-size:9px;font-weight:900;letter-spacing:.14em;border-radius:4px;padding:3px 6px;color:#ffd34d}
-.adSlot b{font-size:17px}.adSlot small{color:#cfcfe0;font-size:12px;line-height:1.5;max-width:78%}
-.adSlot button{align-self:flex-start;margin-top:9px;background:var(--gold);color:#2a1800;font-weight:800;font-size:12px;border-radius:99px;padding:8px 14px}
-/* podium */
-.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 12px 14px}
-.pod img{width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0 auto;border:2.5px solid #c0c0d0}
-.pod.first img{width:72px;height:72px;border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,179,1,.2),0 10px 24px rgba(245,179,1,.3)}
-.pod .crown{font-size:11px;font-weight:900;color:var(--gold);letter-spacing:.12em}
-.pod b{display:block;font-size:13px;margin-top:7px}
-.pod small{color:var(--gold);font-weight:700;font-size:12px}
-.pod .rank{font-size:11px;color:var(--muted);font-weight:800}
-/* feature rows */
-.featGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.feat{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/11;cursor:pointer;background:linear-gradient(135deg,#3b1470,#7a1038);text-align:left;padding:0;isolation:isolate}
-.feat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-.feat .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85))}
-.feat .fInfo{position:absolute;left:12px;bottom:11px;z-index:2}
-.feat b{font-size:15px}.feat small{display:block;color:#d5d5e5;font-size:11px;margin-top:2px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0}
-.card h2{margin:0 0 6px;font-size:19px}.card h3{margin:0 0 6px;font-size:16px}
-small,.muted{color:var(--muted);line-height:1.55}
-.act{width:100%;border-radius:14px;padding:14px;font-weight:800;font-size:15px;background:linear-gradient(135deg,var(--pink),var(--violet));margin-top:11px}
-.act.gold{background:linear-gradient(135deg,#f5b301,#ff7a00);color:#2a1800}
-.act.ghost{background:var(--panel2);border:1px solid var(--line)}
-.act.green{background:linear-gradient(135deg,#22c55e,#15803d)}
-.row{display:flex;gap:10px}.row>*{flex:1}
-input,select{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:15px;margin-top:10px;outline:none}
-input::placeholder{color:#6d6d85}
-.searchWrap{position:relative;margin-top:14px}
-.searchWrap input{margin:0;padding-left:42px;border-radius:99px}
-.searchWrap svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-/* live room */
-.roomWrap{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/13;max-height:68vh;width:100%}
-.roomWrap video{width:100%;height:100%;object-fit:cover}
-.roomWrap .roomShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 62%,rgba(0,0,0,.75));pointer-events:none}
-.roomHost{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border-radius:99px;padding:4px 6px 4px 4px}
-.roomHost img{width:36px;height:36px;border-radius:50%;object-fit:cover}
-.roomHost b{font-size:13px;display:block;line-height:1.15}
-.roomHost small{font-size:10.5px;color:#d5d5e5}
-.followBtn{background:var(--pink);border-radius:99px;padding:7px 13px;font-weight:800;font-size:12px;margin-left:4px}
-.roomTopRight{position:absolute;top:14px;right:12px;display:flex;gap:7px;align-items:center}
-.roomComments{position:absolute;left:12px;right:74px;bottom:14px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
-.roomComments div{background:rgba(0,0,0,.45);backdrop-filter:blur(6px);border-radius:12px;padding:6px 10px;font-size:12.5px;align-self:flex-start;max-width:100%}
-.roomComments b{color:#ffb3c8}
-.roomActions{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:14px;align-items:center}
-.roomActions button{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
-.roomActions svg{width:21px;height:21px;fill:#fff}
-.roomActions small{color:#fff;font-size:10px;font-weight:700;margin-top:-9px}
-.camOff{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(70% 55% at 50% 30%,#2b1745,#0b0b12);text-align:center;padding:24px}
-.camOff img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.25)}
-/* PK */
-.pk{display:grid;grid-template-columns:1fr 1fr;gap:3px;position:relative;border-radius:20px;overflow:hidden}
-.pkSide{position:relative;aspect-ratio:3/4.4;background:linear-gradient(160deg,#3b1470,#7a1038);overflow:hidden;isolation:isolate}
-.pkSide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-.pkSide .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 58%,rgba(0,0,0,.85))}
-.pkMeta{position:absolute;left:10px;right:10px;bottom:10px;z-index:2}
-.pkMeta b{font-size:14px;display:block}
-.pkMeta small{color:#ffd34d;font-weight:800;font-size:12px}
-.vs{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--violet));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;border:3px solid #fff;z-index:2;box-shadow:0 10px 26px rgba(0,0,0,.6)}
-.vsBar{height:12px;border-radius:99px;overflow:hidden;display:flex;margin-top:11px;background:#2563eb}
-.vsBar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#ff7a00);width:56%}
-/* audio seats */
-.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;text-align:center;margin-top:8px}
-.seat img{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto;border:2.5px solid var(--violet)}
-.seat.host img{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,179,1,.25)}
-.seat .empty{width:58px;height:58px;border-radius:50%;margin:0 auto;background:var(--panel2);border:2px dashed rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
-.seat small{display:block;font-size:11px;color:#e8e8f2;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seat .role{font-size:9px;font-weight:900;letter-spacing:.1em;color:var(--gold)}
-/* gifts */
-.gifts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
-.gift{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:11px 2px 9px;text-align:center;transition:transform .15s}
-.gift:active{transform:scale(.92)}
-.gift .gIcon{font-size:25px;line-height:1.25}
-.gift b{font-size:10.5px;display:block;margin-top:2px}
-.gift small{color:#ffd34d;font-weight:800;font-size:11px}
-.log{background:rgba(0,0,0,.35);border-radius:14px;padding:11px;font-size:13px;max-height:150px;overflow:auto}
-.log div{margin:5px 0}
-/* reels */
-.reels{scroll-snap-type:y mandatory;overflow-y:auto;height:calc(100vh - 218px);border-radius:22px;scrollbar-width:none}
-.reels::-webkit-scrollbar{display:none}
-.reel{scroll-snap-align:start;position:relative;height:100%;min-height:480px;border-radius:22px;overflow:hidden;margin-bottom:12px;background:linear-gradient(160deg,#3b1470,#7a1038);isolation:isolate}
-.reel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-.reel .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 32%,transparent 60%,rgba(0,0,0,.88))}
-.reel .cap{position:absolute;left:14px;right:76px;bottom:16px;z-index:2}
-.reel .cap .hostRow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
-.reel .cap .hostRow img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff}
-.reel .cap b{font-size:15px}
-.reel .cap p{margin:0;font-size:13px;color:#e6e6f2;line-height:1.45}
-.reelActions{position:absolute;right:12px;bottom:20px;z-index:2;display:flex;flex-direction:column;gap:16px;align-items:center}
-.reelActions button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700}
-.reelActions .rIcon{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
-.reelActions svg{width:22px;height:22px;fill:#fff}
-.reelAd{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(160deg,#241033,#3a0f2b)}
-.reelAd>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:.4}
-.reelAd>*:not(img){position:relative;z-index:2}
-/* messages */
-.msgRow{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left}
-.msgRow:last-child{border-bottom:0}
-.msgRow img{width:52px;height:52px;border-radius:50%;object-fit:cover}
-.msgRow .mTxt{flex:1;min-width:0}
-.msgRow b{font-size:15px}
-.msgRow small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msgRow .mTime{font-size:11px;color:var(--muted)}
-.unread{background:var(--pink);color:#fff;font-size:10px;font-weight:900;border-radius:99px;padding:2px 7px}
-/* profile */
-.profileHero{min-height:128px;position:relative;border-radius:22px;overflow:hidden;margin-top:14px;background:linear-gradient(135deg,#3b1470,#7a1038);isolation:isolate}
-.profileHero .cover{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center;z-index:0}
-.profileHero .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 20%,rgba(11,11,18,.96))}
-.profileInfo{position:relative;margin-top:-46px;text-align:center;padding:0 16px 4px}
-.profileInfo .ring{width:96px;height:96px;margin:0 auto}
-.profileInfo .avatar,.profileInfo .avatarFallback{width:100%;height:100%}
-.profileInfo h2{margin:11px 0 2px;font-size:21px}
-.stats{display:flex;justify-content:space-around;text-align:center;margin:16px 0 4px}
-.stats b{font-size:17px;display:block}
-.stats small{font-size:11px}
-.menuRow{display:flex;align-items:center;gap:13px;width:100%;padding:15px 2px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;font-weight:600}
-.menuRow:last-child{border-bottom:0}
-.menuRow .mIcon{width:38px;height:38px;border-radius:12px;background:var(--panel2);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.menuRow svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.menuRow span{margin-left:auto;color:var(--muted)}
-.themeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
-.themeSwatch{height:72px;border-radius:15px;border:2px solid transparent;font-weight:800;display:flex;align-items:flex-end;padding:9px;font-size:12px;text-align:left}
-.themeSwatch.sel{border-color:#fff}
-/* nav */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,13,20,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.navIn{display:flex;align-items:flex-end;justify-content:space-around;max-width:560px;margin:0 auto}
-nav button{color:#8a8aa2;font-weight:700;font-size:10.5px;flex:1;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav button.sel{color:#fff}
-nav button.sel svg{stroke:var(--pink)}
-#liveBtn{flex:0 0 auto;width:62px;height:62px;border-radius:50%;margin-top:-34px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;border:3.5px solid var(--bg);box-shadow:0 12px 30px rgba(255,46,99,.55);font-size:10px;font-weight:900;letter-spacing:.06em;position:relative;justify-content:center;gap:1px}
-#liveBtn svg{width:22px;height:22px;fill:#fff;stroke:none}
-#liveBtn:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,46,99,.5);animation:pulse 1.7s infinite}
-@keyframes pulse{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.18);opacity:0}}
-.lbRow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
-.lbRow:last-child{border-bottom:none}
-.lbRank{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ff2e63);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;flex:0 0 auto}
-.lbRow b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lbRow span{color:#ffd34d;font-weight:800}
-#coinFloat{position:fixed;right:14px;bottom:100px;z-index:25;display:flex;align-items:center;gap:7px;background:rgba(20,14,4,.92);border:1px solid rgba(245,179,1,.5);color:#ffd34d;border-radius:99px;padding:7px 13px 7px 8px;font-weight:800;font-size:13px;box-shadow:0 10px 26px rgba(0,0,0,.55)}
-#coinFloat .coin{width:24px;height:24px;font-size:12px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:40;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
-.modal.on{display:flex}
-.sheet{background:var(--panel);border:1px solid var(--line);border-radius:26px 26px 0 0;padding:22px;width:100%;max-width:560px;max-height:86vh;overflow:auto;animation:fade .25s ease}
-.sheet h2{margin:0 0 6px}
-#toast{position:fixed;left:50%;bottom:106px;transform:translateX(-50%) translateY(16px);background:rgba(24,24,36,.97);border:1px solid var(--line);border-radius:99px;padding:12px 18px;font-weight:700;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5)}
-#toast.on{opacity:1;transform:translateX(-50%)}
-.burst{position:fixed;left:50%;top:46%;font-size:58px;z-index:60;pointer-events:none;animation:burst 1.1s ease forwards}
-@keyframes burst{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-140%) scale(1.45) rotate(10deg);opacity:0}}
-.pageTitle{font-size:22px;font-weight:900;margin:18px 0 2px}
-</style></head>
-<body>
-<div id="customBg"></div><div id="bgShade"></div>
-<div class="wrap">
-<header>
-  <div class="logo">MEW<span>LIVE</span><small>MEET · STREAM · CONNECT</small></div>
-  <div class="headSpacer"></div>
-  <button class="pill" id="starsPill"><span class="star">★</span><span id="starsBal">0</span></button>
-  <button class="iconBtn" id="themeBtn" title="Themes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6" fill="#fff"/><circle cx="12" cy="7.5" r=".6" fill="#fff"/><circle cx="15.5" cy="10" r=".6" fill="#fff"/><path d="M12 21c4 0 9-3.6 9-9"/></svg></button>
-  <div class="ring" id="profileBtn" title="Profile"></div>
-</header>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}:root{--pink:#ff2e63;--violet:#7c3aed;--gold:#f5b301;--bg:#0b0b12;--panel:#161622;--panel2:#1e1e2e;--line:rgba(255,255,255,.09);--muted:#9a9ab0}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff;background:var(--bg);padding-bottom:104px}
+body[data-theme=sunset]{--bg:#170b12;--panel:#24121d;--panel2:#2f1826;--pink:#ff5a3c}body[data-theme=galaxy]{--bg:#070b1d;--panel:#10172e;--panel2:#16203f;--pink:#4f7cff}body[data-theme=ocean]{--bg:#04141a;--panel:#0a222b;--panel2:#0e2e3a;--pink:#06b6d4}body[data-theme=black]{--bg:#000;--panel:#111;--panel2:#1a1a1a}
+#customBg{position:fixed;inset:0;background-size:cover;background-position:center;z-index:-2;display:none}#bgShade{position:fixed;inset:0;background:#05050a;opacity:.85;z-index:-1;display:none}
+.wrap{max-width:560px;margin:auto}button{font-family:inherit;cursor:pointer;color:#fff;background:none;border:0}header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(11,11,18,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font-size:21px;font-weight:900}.logo span{color:var(--pink)}.logo small{display:block;font-size:9px;letter-spacing:.28em;color:var(--muted)}main{padding:0 14px}.view{display:none}.view.on{display:block}
+.ring{padding:2.5px;border-radius:50%;background:conic-gradient(from 210deg,var(--pink),var(--gold),var(--violet),var(--pink));cursor:pointer}.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;display:block}.avatarFallback{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;background:linear-gradient(135deg,var(--violet),var(--pink))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0}.card h2,.card h3{margin:0 0 6px}small,.muted{color:var(--muted);line-height:1.55}
+.hero{border-radius:24px;padding:24px 20px;margin-top:16px;background:linear-gradient(135deg,#3b1470,#7a1038 60%,#ff2e63);position:relative;overflow:hidden}.hero h1{margin:0 0 6px;font-size:28px}.hero p{margin:0;color:#ffe3ec}
+.act{width:100%;border-radius:14px;padding:14px;font-weight:800;font-size:15px;background:linear-gradient(135deg,var(--pink),var(--violet));margin-top:12px}.act.gold{background:linear-gradient(135deg,#f5b301,#ff7a00);color:#2a1800}.act.ghost{background:var(--panel2);border:1px solid var(--line)}
+.earn{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#2a1a05,#1c1408);border:1px solid rgba(245,179,1,.35);border-radius:18px;padding:13px 15px;margin:14px 0}.coin{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#f5b301 60%,#b97e00);display:flex;align-items:center;justify-content:center;font-weight:900;color:#5c3d00}.earn .bal{margin-left:auto;text-align:right}.earn .bal b{color:#ffd34d;font-size:19px}
+.empty{text-align:center;padding:34px 18px}.empty .big{font-size:44px;margin-bottom:8px}.secHead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 11px}.secHead h3{margin:0;font-size:18px}
+.member{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.member:last-child{border:0}.member img,.member .avatarFallback{width:44px;height:44px}.member b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.member span{color:#ffd34d;font-weight:800}
+.gifts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.gift{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:11px 2px;text-align:center}.gift .gIcon{font-size:25px}.gift b{font-size:10.5px;display:block}.gift small{color:#ffd34d;font-weight:800}
+.roomWrap{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/13;max-height:68vh}.roomWrap video{width:100%;height:100%;object-fit:cover}.camOff{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(70% 55% at 50% 30%,#2b1745,#0b0b12);text-align:center;padding:24px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,13,20,.96);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}.navIn{display:flex;align-items:flex-end;justify-content:space-around;max-width:560px;margin:auto}nav button{color:#8a8aa2;font-weight:700;font-size:10.5px;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}nav button.sel{color:#fff}
+#liveBtn{flex:0 0 auto;width:62px;height:62px;border-radius:50%;margin-top:-34px;background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;border:3.5px solid var(--bg);font-size:10px;font-weight:900;justify-content:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:40;display:none;align-items:flex-end;justify-content:center}.modal.on{display:flex}.sheet{background:var(--panel);border-radius:26px 26px 0 0;padding:22px;width:100%;max-width:560px;max-height:86vh;overflow:auto}
+.themeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.themeSwatch{height:72px;border-radius:15px;border:2px solid transparent;font-weight:800;display:flex;align-items:flex-end;padding:9px}.themeSwatch.sel{border-color:#fff}
+select,input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:#fff;margin-top:10px}
+#coinFloat{position:fixed;right:14px;bottom:100px;z-index:25;background:rgba(20,14,4,.92);border:1px solid rgba(245,179,1,.5);color:#ffd34d;border-radius:99px;padding:8px 13px;font-weight:800}
+#toast{position:fixed;left:50%;bottom:106px;transform:translateX(-50%);background:#181824;border:1px solid var(--line);border-radius:99px;padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}#toast.on{opacity:1}
+.pageTitle{font-size:22px;font-weight:900;margin:18px 0 2px}.menuRow{display:flex;width:100%;padding:15px 2px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;font-weight:600}.menuRow span{margin-left:auto;color:var(--muted)}
+</style></head><body><div id="customBg"></div><div id="bgShade"></div><div class="wrap">
+<header><div class="logo">MEW<span>LIVE</span><small>MEET · STREAM · CONNECT</small></div><div style="flex:1"></div><button class="card" style="margin:0;padding:8px 12px;border-radius:99px" onclick="toast('Stars checkout is handled by the MEW LIVE Telegram bot')">★ <b id="starsBal">0</b></button><div class="ring" id="profileBtn"></div></header>
 <main>
-
 <section class="view on" id="view-home">
-  <div class="stories" id="stories"></div>
-
-  <div class="heroLive" onclick="go('live')" style="background-image:url(https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1000&q=80&auto=format&fit=crop);background-size:cover;background-position:center">
-    <div class="shade"></div>
-    <div class="heroTop"><span class="liveTag"><i></i>LIVE</span><span class="viewers">◉ 48.2k watching</span></div>
-    <div class="info"><h2>Aisha — Friday Night Live</h2><p>Music · Dance · PK Battle at 9 PM</p></div>
-    <button class="watchBtn">Watch</button>
-  </div>
-
-  <div class="earn">
-    <div class="coin">M</div>
-    <div style="flex:1;min-width:0">
-      <b data-i18n="watchEarn">Watch &amp; Earn</b> <span class="devBadge">LIVE REWARDS</span>
-      <small>1 MEW Coin for every minute you watch.</small>
-      <div class="progress"><i id="coinProg"></i></div>
-    </div>
-    <div class="bal"><b id="coinBal">0</b><small id="coinTimer">next in 60s</small><small id="coinCap">0 / 300 today</small></div>
-  </div>
-  <small id="adTimer" style="display:block;margin:8px 2px 0">Free plan: next ad in 7:00 · Remove Ads with Stars</small>
-
-  <div class="chips" id="catChips"></div>
-
-  <div class="secHead"><h3 data-i18n="featured">Trending Live</h3><span onclick="go('discover')">See all</span></div>
-  <div class="grid2" id="featuredGrid"></div>
-
-  <div class="adSlot">
-    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1000&q=80&auto=format&fit=crop" alt="">
-    <span class="adLabel">AD</span>
-    <div class="adInfo"><b>Your ad could be here</b>
-    <small>Reach live audiences on MEW LIVE.</small>
-    <button onclick="openSheet('removeAdsSheet')">Remove Ads · ★99</button></div>
-  </div>
-
-  <div class="secHead"><h3>Weekly Top Gifters</h3><span>Rewards</span></div>
-  <div class="podium">
-    <div class="pod"><div class="rank">2ND</div><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80&auto=format&fit=crop" alt="Marco"><b>Marco</b><small>★ 48,200</small></div>
-    <div class="pod first"><div class="crown">TOP GIFTER</div><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80&auto=format&fit=crop" alt="Aisha Fan"><b>Aisha Fan</b><small>★ 96,540</small></div>
-    <div class="pod"><div class="rank">3RD</div><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&q=80&auto=format&fit=crop" alt="Desi King"><b>Desi King</b><small>★ 39,870</small></div>
-  </div>
-
-  <div class="card">
-    <h3 style="margin:0 0 4px">MEW Coin Leaderboard</h3>
-    <p class="muted" style="margin:0 0 10px">Top earners this season</p>
-    <div id="mewLeaderboard"><p class="muted" style="margin:0">Loading rankings…</p></div>
-    <small style="display:block;margin-top:10px">MEW Coins are in-app points.</small>
-  </div>
-
-  <div class="secHead"><h3>More on MEW LIVE</h3></div>
-  <div class="featGrid">
-    <button class="feat" onclick="go('live')">
-      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=700&q=80&auto=format&fit=crop" alt="PK battle">
-      <div class="shade"></div><div class="fInfo"><b>PK Battle</b><small>Two hosts, gifts decide</small></div>
-    </button>
-    <button class="feat" onclick="go('live');setTimeout(()=>document.getElementById('audioCard').scrollIntoView({behavior:'smooth'}),90)">
-      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&q=80&auto=format&fit=crop" alt="Audio rooms">
-      <div class="shade"></div><div class="fInfo"><b>Audio Rooms</b><small>Voice chat &amp; singing</small></div>
-    </button>
-    <button class="feat" onclick="go('reels')">
-      <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=700&q=80&auto=format&fit=crop" alt="Reels">
-      <div class="shade"></div><div class="fInfo"><b>MEW Reels</b><small>Short videos, swipe up</small></div>
-    </button>
-    <button class="feat" onclick="toast('Lucky Spin: watch 10 ads for 1 free spin, up to 2 spins a day')">
-      <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=700&q=80&auto=format&fit=crop" alt="Lucky spin">
-      <div class="shade"></div><div class="fInfo"><b>Lucky Spin</b><small>10 ads = 1 free spin</small></div>
-    </button>
-  </div>
-  <div style="height:8px"></div>
+ <div class="hero"><h1 id="welcome">Welcome to MEW LIVE</h1><p>Go live, meet people, earn MEW Coins every minute you watch.</p><button class="act" onclick="go('live')">● Go Live Now</button></div>
+ <div class="earn"><div class="coin">M</div><div><b>Watch &amp; Earn</b><br><small>1 MEW Coin every minute · daily cap 300<br><span id="adTimer"></span></small></div><div class="bal"><b id="coinBal">0</b><br><small>MEW Coins</small></div></div>
+ <div class="secHead"><h3>Live Now</h3></div>
+ <div class="card empty"><div class="big">📺</div><h3>No one is live yet</h3><small>Be the first to go live on MEW LIVE.</small><button class="act" onclick="go('live')">Start Your Live</button></div>
+ <div class="secHead"><h3>Members</h3><small id="memberCount"></small></div>
+ <div class="card" id="membersBox"><small>Loading members…</small></div>
+ <div class="secHead"><h3>MEW Coin Leaderboard</h3></div>
+ <div class="card" id="leaderBox"><small>Loading leaderboard…</small></div>
+ <div class="card"><h3>Gifts in Telegram Stars</h3><small>No bank or UPI needed. Stars checkout is handled securely by the MEW LIVE Telegram bot.</small><div class="gifts" id="giftGrid"></div></div>
+ <div class="card"><h3>Lucky Spin</h3><small>Watch 10 ads = 1 free spin · 20 ads = 2 spins per day. Daily check-in: watch 2 ads to claim.</small><button class="act gold" onclick="toast('Ads are connecting — spin unlocks with rewarded ads')">Watch Ads for Spin</button></div>
 </section>
-
-<section class="view" id="view-discover">
-  <h2 class="pageTitle" data-i18n="discover">Discover</h2>
-  <div class="searchWrap">
-    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="searchBox" placeholder="Search creators, rooms, #hashtags">
-  </div>
-  <div class="chips" id="tagChips"></div>
-  <div class="secHead"><h3>Live now</h3><span id="liveCount"></span></div>
-  <div class="grid2" id="discoverGrid"></div>
-  <div class="adSlot">
-    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1000&q=80&auto=format&fit=crop" alt="">
-    <span class="adLabel">AD</span>
-    <div class="adInfo"><b>Sponsored</b><small>Discover brands live on MEW LIVE.</small>
-    <button onclick="openSheet('removeAdsSheet')">Remove Ads</button></div>
-  </div>
+<section class="view" id="view-discover"><div class="pageTitle">Discover</div><p class="muted">Real members and live rooms will appear here.</p><div class="card empty"><div class="big">🔎</div><h3>No live rooms yet</h3><small>When creators go live, their rooms will show here.</small></div><div class="secHead"><h3>Members</h3></div><div class="card" id="membersBox2"><small>Loading…</small></div></section>
+<section class="view" id="view-live"><div class="pageTitle">Go Live</div><p class="muted">Your real camera preview.</p>
+ <div class="roomWrap"><video id="cam" autoplay playsinline muted></video><div class="camOff" id="camOff"><div style="font-size:52px">🎥</div><b>Camera is off</b><small>Tap Start Camera and allow permission.</small></div></div>
+ <button class="act" id="camBtn">Start Camera</button><button class="act ghost" id="micBtn">Mute Mic</button>
+ <div class="card"><h3>PK Battle</h3><small>Challenge another creator when they are live. Gifts in Stars decide the winner.</small></div>
+ <div class="card"><h3>Audio Room</h3><small>Create a voice room and invite speakers. Rooms appear here when hosts start them.</small><button class="act ghost" onclick="toast('Audio rooms open when the first host starts one')">Create Audio Room</button></div>
+ <div class="card"><h3>Send a Gift</h3><div class="gifts" id="giftGrid2"></div></div>
 </section>
-
-<section class="view" id="view-live">
-  <h2 class="pageTitle" data-i18n="goLive">Live Room</h2>
-  <p class="muted" style="margin:2px 0 12px">Start your camera and go live for your fans.</p>
-  <div class="roomWrap">
-    <video id="camVideo" autoplay muted playsinline></video>
-    <div class="camOff" id="camOff">
-      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80&auto=format&fit=crop" alt="">
-      <b style="font-size:18px">Ready to go live?</b>
-      <small style="max-width:280px">Turn on your camera to start your stream.</small>
-    </div>
-    <div class="roomShade"></div>
-    <div class="roomHost">
-      <img id="roomHostImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=80&auto=format&fit=crop" alt="">
-      <div><b id="roomHostName">You</b><small id="roomHostSub">Host · Level 1</small></div>
-      <button class="followBtn" id="followBtn">Follow</button>
-    </div>
-    <div class="roomTopRight"><span class="liveTag" id="roomLiveTag" style="display:none"><i></i>LIVE</span><span class="viewers">◉ <span id="viewerCount">0</span></span></div>
-    <div class="roomComments" id="roomComments"></div>
-    <div class="roomActions">
-      <button onclick="burst('❤️');likeRoom()" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg></button>
-      <small id="likeCount">0</small>
-      <button onclick="document.getElementById('giftCard').scrollIntoView({behavior:'smooth'})" aria-label="Gift"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM11 7h2v13h-2zM12 7a3 3 0 1 1 3-3c0 2-3 3-3 3zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></svg></button>
-      <small>Gift</small>
-      <button onclick="toast('Share link copied for Telegram')" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M13 5.5L20 12l-7 6.5v-4C7 14.5 4.5 16.5 3 20c0-6 3.5-10 10-10.5v-4z"/></svg></button>
-      <small>Share</small>
-    </div>
-  </div>
-  <p class="muted" id="camStatus" style="margin:10px 2px 0"></p>
-  <div class="row">
-    <button class="act ghost" id="camBtn">Start Camera</button>
-    <button class="act ghost" id="micBtn">Mic: On</button>
-  </div>
-  <button class="act" id="liveStartBtn">Go Live</button>
-  <small style="display:block;text-align:center;margin-top:6px">Viewer streaming is connecting — your camera works now.</small>
-
-  <div class="card">
-    <h2>PK Battle</h2>
-    <p class="muted" style="margin:0 0 12px">Side-by-side live video. Gifts in Telegram Stars decide the winner.</p>
-    <div class="pk">
-      <div class="pkSide">
-        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700&q=80&auto=format&fit=crop" alt="Aisha live">
-        <div class="shade"></div>
-        <div class="top" style="position:absolute;top:9px;left:9px"><span class="liveTag"><i></i>LIVE</span></div>
-        <div class="pkMeta"><b>Aisha Live</b><small>★ 12,480 gifts</small></div>
-      </div>
-      <div class="pkSide">
-        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=700&q=80&auto=format&fit=crop" alt="Marco live">
-        <div class="shade"></div>
-        <div class="top" style="position:absolute;top:9px;left:9px"><span class="liveTag"><i></i>LIVE</span></div>
-        <div class="pkMeta"><b>Marco Sings</b><small>★ 9,860 gifts</small></div>
-      </div>
-      <div class="vs">VS</div>
-    </div>
-    <div class="vsBar"><i></i></div>
-    <p class="muted" style="text-align:center;margin:9px 0 0">02:47 left · Winner takes the round</p>
-  </div>
-
-  <div class="card" id="audioCard">
-    <h2>Audio Room</h2>
-    <p class="muted" style="margin:0">Midnight Talks · 1,284 listening</p>
-    <div class="seats" id="seats"></div>
-    <div class="row">
-      <button class="act ghost" id="handBtn">Raise Hand</button>
-      <button class="act ghost" id="muteBtn">Mute</button>
-    </div>
-    <small>Raise your hand to join the conversation.</small>
-  </div>
-
-  <div class="card" id="giftCard">
-    <h2>Send a Gift</h2>
-    <p class="muted" style="margin:0">Gifts are bought with Telegram Stars — no bank account or UPI needed.</p>
-    <small>Stars checkout is handled securely by the MEW LIVE Telegram bot.</small>
-    <div class="gifts" id="giftGrid"></div>
-  </div>
-
-  <div class="card">
-    <h3>Live Comments</h3>
-    <div class="log" id="comments"></div>
-    <input id="commentBox" placeholder="Write a comment">
-    <button class="act ghost" id="commentBtn">Send</button>
-  </div>
+<section class="view" id="view-reels"><div class="pageTitle">MEW Reels</div><div class="card empty"><div class="big">🎬</div><h3>No reels yet</h3><small>Reel upload is coming. Creator reels will appear here — 1 ad after every 5 reels.</small></div></section>
+<section class="view" id="view-messages"><div class="pageTitle">Messages</div><div class="card empty"><div class="big">💬</div><h3>No messages yet</h3><small>When members message you, chats will appear here.</small></div></section>
+<section class="view" id="view-profile"><div class="pageTitle">Profile</div><div class="card" style="text-align:center"><div id="profileAvatar"></div><h2 id="profileName">Guest</h2><small id="profileSub"></small><div style="display:flex;justify-content:space-around;margin-top:16px"><div><b id="pCoins">0</b><br><small>MEW Coins</small></div><div><b>★ 0</b><br><small>Stars</small></div></div></div>
+ <div class="card"><button class="menuRow" onclick="openSheet('themeSheet')">Themes <span>›</span></button><button class="menuRow" onclick="openSheet('langSheet')">Language <span>›</span></button><button class="menuRow" onclick="toast('Remove Ads: 99 Stars / 7 days · 299 / 30 days · 1,499 lifetime')">Remove Ads <span>›</span></button><button class="menuRow" onclick="toast('Owner admin is hidden and server-checked')">Help &amp; Safety <span>›</span></button><p class="muted" id="version" style="text-align:center;margin-top:14px">MEW LIVE · Telegram Mini App</p></div>
 </section>
-
-<section class="view" id="view-reels">
-  <h2 class="pageTitle">MEW Reels</h2>
-  <p class="muted" style="margin:2px 0 12px">Swipe up · 1 ad after every 5 reels</p>
-  <div class="reels" id="reelsBox"></div>
-</section>
-
-<section class="view" id="view-messages">
-  <h2 class="pageTitle" data-i18n="messages">Messages</h2>
-  <div class="card" style="padding:6px 17px" id="msgList"></div>
-  <div class="card">
-    <h3 id="chatTitle">Chat</h3>
-    <div class="log" id="chatLog"><div class="muted">Select a conversation above.</div></div>
-    <input id="chatBox" placeholder="Type a message">
-    <button class="act ghost" id="chatSend">Send</button>
-  </div>
-</section>
-
-<section class="view" id="view-profile">
-  <div class="profileHero">
-    <img class="cover" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1200&q=80&auto=format&fit=crop" alt="">
-    <div class="shade"></div>
-  </div>
-  <div class="profileInfo">
-    <div class="ring" id="profileAvatar"></div>
-    <h2 id="profileName">Guest</h2>
-    <p class="muted" id="profileSub" style="margin:0">Telegram account</p>
-    <div class="stats">
-      <div><b>0</b><small>Following</small></div>
-      <div><b>0</b><small>Followers</small></div>
-      <div><b id="profileCoins">0</b><small>MEW Coins</small></div>
-      <div><b id="profileStars">0</b><small>Stars ★</small></div>
-    </div>
-    <button class="act gold" onclick="openSheet('removeAdsSheet')">VIP · Remove Ads with Stars</button>
-  </div>
-
-  <div class="card" style="padding:4px 17px">
-    <button class="menuRow" onclick="go('live')">
-      <span class="mIcon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
-      Creator Dashboard<span>›</span></button>
-    <button class="menuRow" onclick="starsNote('Buy Telegram Stars')">
-      <span class="mIcon"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></span>
-      My Stars Wallet<span>›</span></button>
-    <button class="menuRow" onclick="go('home')">
-      <span class="mIcon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
-      Watch &amp; Earn<span>›</span></button>
-    <button class="menuRow" onclick="openSheet('themeSheet')">
-      <span class="mIcon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r=".6" fill="#fff"/><circle cx="12" cy="7.5" r=".6" fill="#fff"/><circle cx="15.5" cy="10" r=".6" fill="#fff"/></svg></span>
-      Themes<span>›</span></button>
-  </div>
-
-  <div class="card">
-    <h3>Language</h3>
-    <select id="langSelect"></select>
-    <h3 style="margin-top:20px">Theme</h3>
-    <div class="themeGrid" id="themeGrid"></div>
-    <label class="act ghost" style="display:block;text-align:center">Use My Photo as Background<input type="file" id="bgUpload" accept="image/*" hidden></label>
-    <label class="muted" style="display:block;margin-top:12px">Background darkness
-      <input type="range" id="bgShadeRange" min="55" max="95" value="82"></label>
-    <button class="act ghost" id="bgClear">Remove Custom Background</button>
-  </div>
-  <p class="muted" style="text-align:center" id="versionText">MEW LIVE · Telegram Mini App</p>
-</section>
-</main>
-</div>
-
-<button id="coinFloat"><span class="coin">M</span><span id="coinFloatBal">0</span><span id="coinFloatTimer" style="color:var(--muted);font-weight:600">60s</span></button>
-
+</main></div>
+<div id="coinFloat">M <span id="coinFloatBal">0</span> · <span id="coinNext">60s</span></div>
 <nav><div class="navIn">
-  <button data-go="home" class="sel"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="home">Home</span></button>
-  <button data-go="discover"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="discoverNav">Discover</span></button>
-  <button id="liveBtn" data-go="live"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2.6l4-2.6v10l-4-2.6V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>LIVE</button>
-  <button data-go="reels"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg><span>Reels</span></button>
-  <button data-go="messages"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg><span data-i18n="messagesNav">Messages</span></button>
+<button data-go="home" class="sel">⌂<span>Home</span></button><button data-go="discover">◎<span>Discover</span></button><button id="liveBtn" data-go="live">●<span>LIVE</span></button><button data-go="reels">▷<span>Reels</span></button><button data-go="messages">💬<span>Messages</span></button>
 </div></nav>
-
-<div class="modal" id="removeAdsSheet"><div class="sheet">
-  <h2>Remove Ads</h2>
-  <p class="muted">Paid with Telegram Stars — no bank or UPI needed.</p>
-  <small>Stars checkout is handled securely by the MEW LIVE Telegram bot.</small>
-  <button class="act gold" onclick="starsNote('Remove Ads 7 days — 99 Stars')">7 Days · ★ 99</button>
-  <button class="act gold" onclick="starsNote('Remove Ads 30 days — 299 Stars')">30 Days · ★ 299</button>
-  <button class="act gold" onclick="starsNote('Remove Ads Lifetime — 1,499 Stars')">Lifetime · ★ 1,499</button>
-  <button class="act ghost" onclick="closeSheets()">Close</button>
-</div></div>
-<div class="modal" id="themeSheet"><div class="sheet">
-  <h2>Themes</h2>
-  <div class="themeGrid" id="themeGrid2"></div>
-  <button class="act ghost" onclick="closeSheets();go('profile')">Custom photo background → Profile</button>
-  <button class="act ghost" onclick="closeSheets()">Close</button>
-</div></div>
-<div class="modal" id="adminSheet"><div class="sheet">
-  <h2>Owner Admin</h2>
-  <p class="muted">Owner-only controls. Only the owner can add or remove admins, and AI Admin actions need owner approval.</p>
-  <button class="act ghost" onclick="closeSheets()">Close</button>
-</div></div>
+<div class="modal" id="themeSheet"><div class="sheet"><h2>Themes</h2><div class="themeGrid" id="themeGrid"></div><label class="muted">Your own background photo<input type="file" accept="image/*" id="bgFile"></label><button class="act ghost" onclick="closeSheets()">Close</button></div></div>
+<div class="modal" id="langSheet"><div class="sheet"><h2>Language</h2><select id="langSel"></select><button class="act ghost" onclick="closeSheets()">Close</button></div></div>
 <div id="toast"></div>
-
 <script>
-"use strict";
-const $=id=>document.getElementById(id);
-const tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
-try{tg&&tg.ready();tg&&tg.expand();}catch(e){}
-const tgUser=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||null;
-const user={id:tgUser?tgUser.id:null,
- name:tgUser?([tgUser.first_name,tgUser.last_name].filter(Boolean).join(" ")||tgUser.username||"Telegram User"):"Guest",
- username:tgUser&&tgUser.username?"@"+tgUser.username:(tgUser?"Telegram ID "+tgUser.id:"Open inside Telegram to sign in"),
- photo:tgUser&&tgUser.photo_url?tgUser.photo_url:""};
-function avatarHTML(size){
- if(user.photo)return '<img class="avatar" style="width:'+size+'px;height:'+size+'px" src="'+user.photo+'" alt="">';
- return '<div class="avatarFallback" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.42)+'px">'+user.name.charAt(0).toUpperCase()+'</div>';}
-$("profileBtn").innerHTML=avatarHTML(38);
+const $=id=>document.getElementById(id),tg=window.Telegram&&Telegram.WebApp;try{tg&&tg.ready();tg&&tg.expand()}catch(e){}
+const tgUser=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+const user={id:tgUser?tgUser.id:null,name:tgUser?([tgUser.first_name,tgUser.last_name].filter(Boolean).join(" ")||tgUser.username||"Telegram User"):"Guest",photo:tgUser?tgUser.photo_url:null,username:tgUser&&tgUser.username?"@"+tgUser.username:""};
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function avatarHTML(name,photo,size){size=size||38;return photo?'<img class="avatar" style="width:'+size+'px;height:'+size+'px" src="'+esc(photo)+'" alt="">':'<div class="avatarFallback" style="width:'+size+'px;height:'+size+'px">'+esc((name||"M")[0].toUpperCase())+'</div>'}
+$("profileBtn").innerHTML=avatarHTML(user.name,user.photo,38);$("profileAvatar").innerHTML='<div style="display:flex;justify-content:center">'+avatarHTML(user.name,user.photo,88)+'</div>';
+$("profileName").textContent=user.name;$("profileSub").textContent=user.username||"Telegram account";$("welcome").textContent="Welcome, "+user.name.split(" ")[0];
 $("profileBtn").onclick=()=>go("profile");
-$("profileAvatar").innerHTML=avatarHTML(96);
-$("profileName").textContent=user.name;
-$("profileSub").textContent=user.username;
-$("roomHostName").textContent=user.name;
-if(user.photo)$("roomHostImg").src=user.photo;
-let toastT=null;
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3400);}
-function burst(e){const d=document.createElement("div");d.className="burst";d.textContent=e;document.body.appendChild(d);setTimeout(()=>d.remove(),1150);}
-function openSheet(id){closeSheets();$(id).classList.add("on");}
-function closeSheets(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"));}
-document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeSheets();}));
-function starsNote(w){closeSheets();toast("★ "+w+" — Stars checkout is handled by the MEW LIVE bot.");}
-function go(v){
- document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="view-"+v));
- document.querySelectorAll("nav button[data-go]").forEach(b=>b.classList.toggle("sel",b.dataset.go===v));
- window.scrollTo({top:0,behavior:"smooth"});}
+function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));$("view-"+v).classList.add("on");document.querySelectorAll("nav button[data-go]").forEach(b=>b.classList.toggle("sel",b.dataset.go===v));window.scrollTo(0,0)}
 document.querySelectorAll("nav button[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-
-
-/* Supabase: player profile, MEW Coin sync, leaderboard */
-const SUPABASE_URL="https://iiosxtbgmrmigtxhvawc.supabase.co";
-const SUPABASE_KEY="sb_publishable_AgsNosWgNIXZ7W9Utsw35Q_D3JH2LrH";
-function guestKey(){
- let g=null;try{g=localStorage.getItem("mewGuestId");}catch(e){}
- if(!g){g=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"g"+Date.now()+Math.random().toString(16).slice(2);
-  try{localStorage.setItem("mewGuestId",g);}catch(e){}}
- return g;}
-const playerUsername=user.id?("tg_"+user.id):("guest_"+guestKey().replace(/-/g,"").slice(0,24));
-let playerId=null,coinSyncTimer=null,coinSyncBusy=false,coinSyncPending=false;
-function sbFetch(path,opts){
- opts=opts||{};opts.headers=Object.assign({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},opts.headers||{});
- return fetch(SUPABASE_URL+"/rest/v1/"+path,opts);}
-function escHtml(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function loadLeaderboard(){
- const box=$("mewLeaderboard");if(!box)return;
- try{
-  const r=await sbFetch("leaderboard?season=eq.mew-live&select=username,score,wins&order=score.desc&limit=10");
-  if(!r.ok)throw new Error("leaderboard "+r.status);
-  const rows=await r.json();
-  box.innerHTML=rows.length?rows.map((row,i)=>'<div class="lbRow"><span class="lbRank">'+(i+1)+'</span><b>'+escHtml(row.username)+'</b><span>'+Number(row.score||0).toLocaleString()+' coins</span></div>').join("")
-   :'<p class="muted" style="margin:0">No rankings yet — watch live to earn the first MEW Coins.</p>';
- }catch(e){box.innerHTML='<p class="muted" style="margin:0">Rankings will appear here soon.</p>';}}
-async function syncLeaderboard(){
- if(!playerId)return;
- try{await sbFetch("leaderboard?on_conflict=player_id,season",{method:"POST",
-  headers:{"Prefer":"resolution=merge-duplicates,return=minimal"},
-  body:JSON.stringify({player_id:playerId,username:playerUsername,score:coinState.balance,wins:0,season:"mew-live"})});}catch(e){}}
-async function syncCoinsNow(){
- if(coinSyncBusy){coinSyncPending=true;return;}
- if(!playerId){await initPlayer();if(!playerId)return;}
- coinSyncBusy=true;
- try{
-  await sbFetch("players?id=eq."+encodeURIComponent(playerId),{method:"PATCH",
-   headers:{"Prefer":"return=minimal"},
-   body:JSON.stringify({coins:coinState.balance,display_name:user.name,avatar_url:user.photo||null})});
-  await syncLeaderboard();loadLeaderboard();
- }catch(e){}
- coinSyncBusy=false;
- if(coinSyncPending){coinSyncPending=false;scheduleCoinSync();}}
-function scheduleCoinSync(){
- clearTimeout(coinSyncTimer);
- coinSyncTimer=setTimeout(syncCoinsNow,2500);}
-async function initPlayer(){
- try{
-  const q="players?username=eq."+encodeURIComponent(playerUsername)+"&select=id,coins&limit=1";
-  let r=await sbFetch(q);
-  let rows=r.ok?await r.json():[];
-  if(rows.length){
-   playerId=rows[0].id;
-   const serverCoins=Number(rows[0].coins||0);
-   if(serverCoins>coinState.balance){coinState.balance=serverCoins;
-    try{localStorage.setItem("mewCoins",JSON.stringify(coinState));}catch(e){}
-    renderCoins();}
-  }else{
-   r=await sbFetch("players",{method:"POST",headers:{"Prefer":"return=representation"},
-    body:JSON.stringify({username:playerUsername,display_name:user.name,avatar_url:user.photo||null,coins:coinState.balance})});
-   if(r.ok){rows=await r.json();if(rows.length)playerId=rows[0].id;}
-   if(!playerId){r=await sbFetch(q);rows=r.ok?await r.json():[];if(rows.length)playerId=rows[0].id;}
-  }
-  if(playerId){await syncLeaderboard();loadLeaderboard();
-   if(coinState.balance>0)scheduleCoinSync();}
- }catch(e){}}
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&playerId)syncCoinsNow();});
-window.addEventListener("pagehide",()=>{if(playerId)syncCoinsNow();});
-
-/* Watch & Earn + 7-minute free ad timer */
-const COIN_CAP=300;
-let coinState={};try{coinState=JSON.parse(localStorage.getItem("mewCoins")||"{}");}catch(e){}
-const today=new Date().toDateString();
-if(coinState.day!==today)coinState={day:today,balance:coinState.balance||0,today:0};
-let secondsLeft=60,adLeft=420;
-function renderCoins(){
- $("coinBal").textContent=coinState.balance;
- $("coinFloatBal").textContent=coinState.balance;
- $("profileCoins").textContent=coinState.balance;
- $("coinCap").textContent=coinState.today+" / "+COIN_CAP+" today";
- $("coinProg").style.width=Math.min(100,coinState.today/COIN_CAP*100)+"%";
- $("coinTimer").textContent=coinState.today>=COIN_CAP?"daily cap reached":"next in "+secondsLeft+"s";
- $("coinFloatTimer").textContent=coinState.today>=COIN_CAP?"cap":secondsLeft+"s";
- $("adTimer").textContent="Free plan: next ad in "+Math.floor(adLeft/60)+":"+String(adLeft%60).padStart(2,"0")+" · Remove Ads with Stars";}
-setInterval(()=>{if(document.hidden)return;
- if(coinState.today<COIN_CAP){secondsLeft--;
-  if(secondsLeft<=0){secondsLeft=60;coinState.balance++;coinState.today++;
-   try{localStorage.setItem("mewCoins",JSON.stringify(coinState));}catch(e){}
-   toast("+1 MEW Coin");scheduleCoinSync();}}
- adLeft--;if(adLeft<=0){adLeft=420;}
- renderCoins();},1000);
-renderCoins();
-initPlayer();loadLeaderboard();
-$("coinFloat").onclick=()=>go("home");
-
-/* Creators with real photos */
-const U=id=>"https://images.unsplash.com/photo-"+id+"?w=700&q=80&auto=format&fit=crop";
-const creators=[
- {n:"Aisha Live",img:U("1517841905240-472988babdf9"),t:"Dance & Music Night",v:"12.4k",tag:"#Dance",lv:"Lv 6",cat:"Dance"},
- {n:"Marco Sings",img:U("1492562080023-ab3db95bfbce"),t:"Karaoke & Requests",v:"9.8k",tag:"#Music",lv:"Lv 5",cat:"Music"},
- {n:"Desi Comedy Adda",img:U("1507003211169-0a1dd7228f2d"),t:"Hindi Comedy Live",v:"21k",tag:"#DesiComedy",lv:"Lv 6",cat:"Comedy"},
- {n:"Sofia Talks",img:U("1524504388940-b1c1722653e1"),t:"Chat & Stories",v:"6.2k",tag:"#Chat",lv:"Lv 4",cat:"Chat"},
- {n:"DJ Mew",img:U("1470225620780-dba8ba36b745"),t:"Live DJ Set",v:"15k",tag:"#Music",lv:"Lv 5",cat:"Music"},
- {n:"Chef Zara",img:U("1556910103-1c02745aae4d"),t:"Cooking Live",v:"4.7k",tag:"#Food",lv:"Lv 3",cat:"Food"},
- {n:"Priya Dance",img:U("1547153760-18fc86324498"),t:"Bollywood Dance",v:"8.1k",tag:"#Dance",lv:"Lv 5",cat:"Dance"},
- {n:"Arjun Gaming",img:U("1542751371-adc38448a05e"),t:"Gaming & Chat",v:"11k",tag:"#Gaming",lv:"Lv 4",cat:"Gaming"}];
-function liveCard(c){
- return '<div class="liveCard" onclick="go(\'live\')" style="background-image:url('+c.img+');background-size:cover;background-position:center">'
- +'<div class="shade"></div>'
- +'<div class="top"><span class="liveTag"><i></i>LIVE</span><span class="viewers">◉ '+c.v+'</span></div>'
- +'<span class="catTag">'+c.cat+'</span>'
- +'<div class="meta"><div class="hostRow"><img src="'+c.img+'" alt=""><b>'+c.n+'</b><span class="levelTag">'+c.lv+'</span></div>'
- +'<div class="title">'+c.t+' · '+c.tag+'</div></div></div>';}
-$("featuredGrid").innerHTML=creators.slice(0,4).map(liveCard).join("");
-function renderDiscover(list){
- $("discoverGrid").innerHTML=list.length?list.map(liveCard).join(""):'<p class="muted">No live rooms found.</p>';
- $("liveCount").textContent=list.length+" rooms";}
-renderDiscover(creators);
-$("stories").innerHTML='<button class="story" onclick="go(\'live\')"><span class="ring" style="display:block"><span class="addStory">+</span></span><small>Go Live</small></button>'
- +creators.map(c=>'<button class="story" onclick="go(\'live\')"><span class="ring" style="display:block"><img src="'+c.img+'" alt="'+c.n+'"><span class="liveDot">LIVE</span></span><small>'+c.n.split(" ")[0]+'</small></button>').join("");
-const cats=["All","Trending","Dance","Music","Comedy","Chat","Food","Gaming","New"];
-$("catChips").innerHTML=cats.map((c,i)=>'<button class="chip'+(i===0?" sel":"")+'" data-cat="'+c+'">'+c+'</button>').join("");
-$("tagChips").innerHTML=["#Dance","#Music","#DesiComedy","#Chat","#Food","#Gaming"].map(t=>'<button class="chip" data-tag="'+t+'">'+t+'</button>').join("");
-function filterCreators(q){
- q=(q||"").toLowerCase().replace("#","");
- if(!q||["all","trending","new"].includes(q))return creators;
- return creators.filter(c=>(c.n+" "+c.t+" "+c.tag+" "+c.cat).toLowerCase().includes(q));}
-document.querySelectorAll("#catChips .chip").forEach(ch=>ch.onclick=()=>{
- document.querySelectorAll("#catChips .chip").forEach(x=>x.classList.remove("sel"));ch.classList.add("sel");
- $("featuredGrid").innerHTML=filterCreators(ch.dataset.cat).slice(0,4).map(liveCard).join("")||'<p class="muted">No rooms in this category yet.</p>';});
-document.querySelectorAll("#tagChips .chip").forEach(ch=>ch.onclick=()=>{
- document.querySelectorAll("#tagChips .chip").forEach(x=>x.classList.remove("sel"));ch.classList.add("sel");
- renderDiscover(filterCreators(ch.dataset.tag));});
-$("searchBox").addEventListener("input",e=>renderDiscover(filterCreators(e.target.value)));
-
-/* Gifts in Stars (small icons only) */
-const gifts=[["🌹","Rose",5],["🐾","Cat Paw",10],["❤️","Heart",25],["🎂","Cake",50],["🚀","Rocket",100],
- ["👑","Crown",150],["💎","Diamond",500],["🏰","Castle",1000],["🦄","Unicorn",1500],["🐱","Golden Cat",2500]];
-$("giftGrid").innerHTML=gifts.map(g=>'<button class="gift" onclick="burst(\''+g[0]+'\');starsNote(\''+g[1]+' gift — '+g[2]+' Stars\')"><span class="gIcon">'+g[0]+'</span><b>'+g[1]+'</b><small>★ '+g[2]+'</small></button>').join("");
-$("starsPill").onclick=()=>starsNote("Buy Telegram Stars");
-
-/* Real camera */
-let stream=null,micOn=true,liveOn=false,likes=0;
-function likeRoom(){likes++;$("likeCount").textContent=likes;}
-$("followBtn").onclick=function(){const f=this.textContent==="Follow";this.textContent=f?"Following":"Follow";this.style.background=f?"rgba(255,255,255,.25)":"";};
-$("camBtn").onclick=async()=>{
- if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$("camVideo").srcObject=null;
-  $("camOff").style.display="flex";$("camBtn").textContent="Start Camera";$("camStatus").textContent="Camera off.";return;}
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:true});
-  $("camVideo").srcObject=stream;$("camOff").style.display="none";$("camBtn").textContent="Stop Camera";
-  $("camStatus").textContent="Camera is on — you are ready to go live.";}
- catch(err){$("camStatus").textContent="Camera permission denied or unavailable ("+(err&&err.name?err.name:"error")+"). Allow camera access and try again.";
-  toast("Camera permission needed");}};
-$("micBtn").onclick=()=>{micOn=!micOn;
- if(stream)stream.getAudioTracks().forEach(t=>t.enabled=micOn);
- $("micBtn").textContent=micOn?"Mic: On":"Mic: Off";};
-$("liveStartBtn").onclick=()=>{
- if(!stream){toast("Start your camera first");return;}
- liveOn=!liveOn;
- $("liveStartBtn").textContent=liveOn?"End Live":"Go Live";
- $("roomLiveTag").style.display=liveOn?"inline-flex":"none";
- $("viewerCount").textContent=liveOn?"1":"0";
- toast(liveOn?"Live session started — streaming connecting":"Live ended");};
-
-/* Audio seats with photos */
-const seats=[
- {img:U("1534528741775-53994a69daeb"),n:"Aisha",role:"HOST",host:true},
- {img:U("1492562080023-ab3db95bfbce"),n:"Marco",role:"SPEAKER"},
- {img:U("1524504388940-b1c1722653e1"),n:"Sofia",role:"SPEAKER"},
- {img:U("1507003211169-0a1dd7228f2d"),n:"You",role:"SPEAKER"},
- null,null,null,null];
-$("seats").innerHTML=seats.map(s=>s
- ?'<div class="seat'+(s.host?" host":"")+'"><img src="'+s.img+'" alt="'+s.n+'"><small>'+s.n+'</small><span class="role">'+s.role+'</span></div>'
- :'<div class="seat"><div class="empty">+</div><small>Empty seat</small></div>').join("");
-let handUp=false,muted=false;
-$("handBtn").onclick=()=>{handUp=!handUp;$("handBtn").textContent=handUp?"Hand Raised":"Raise Hand";};
-$("muteBtn").onclick=()=>{muted=!muted;$("muteBtn").textContent=muted?"Unmute":"Mute";};
-
-/* Comments */
-const seedComments=[["Rahul","Amazing live tonight"],["Meera","Hello from India"],["Arjun","PK battle is so close"],["Sara","Gift sent, good luck"]];
-$("roomComments").innerHTML=seedComments.slice(0,3).map(c=>"<div><b>"+c[0]+"</b> "+c[1]+"</div>").join("");
-$("comments").innerHTML=seedComments.map(c=>"<div><b>"+c[0]+":</b> "+c[1]+"</div>").join("");
-$("commentBtn").onclick=()=>{const v=$("commentBox").value.trim();if(!v)return;
- const d=document.createElement("div");d.textContent=user.name+": "+v;$("comments").appendChild(d);
- const r=document.createElement("div");r.innerHTML="<b></b> ";r.querySelector("b").textContent=user.name;
- r.appendChild(document.createTextNode(v));$("roomComments").appendChild(r);
- while($("roomComments").children.length>3)$("roomComments").firstChild.remove();
- $("commentBox").value="";};
-
-/* Messages with photo avatars */
-const chats=[
- {img:U("1517841905240-472988babdf9"),n:"Aisha Live",m:"See you in PK tonight",time:"21:42",unread:2},
- {img:U("1492562080023-ab3db95bfbce"),n:"Marco Sings",m:"Karaoke starts at 9 pm",time:"20:15",unread:0},
- {img:U("1524504388940-b1c1722653e1"),n:"Sofia Talks",m:"Thanks for joining my room",time:"18:03",unread:1},
- {img:U("1514888286974-6c03e2ca1dba"),n:"MEW LIVE Team",m:"Welcome to MEW LIVE",time:"Mon",unread:0}];
-$("msgList").innerHTML=chats.map((c,i)=>'<button class="msgRow" data-i="'+i+'"><img src="'+c.img+'" alt="'+c.n+'">'
- +'<span class="mTxt"><b>'+c.n+'</b><small>'+c.m+'</small></span>'
- +'<span style="text-align:right"><span class="mTime">'+c.time+'</span>'
- +(c.unread?'<br><span class="unread">'+c.unread+'</span>':'')+'</span></button>').join("");
-document.querySelectorAll(".msgRow").forEach(r=>r.onclick=()=>{const c=chats[+r.dataset.i];
- $("chatTitle").textContent=c.n;
- $("chatLog").innerHTML="<div><b>"+c.n+":</b> "+c.m+"</div>";});
-$("chatSend").onclick=()=>{const v=$("chatBox").value.trim();if(!v)return;
- const d=document.createElement("div");d.textContent="You: "+v;$("chatLog").appendChild(d);$("chatBox").value="";};
-
-/* Reels: full-bleed photos, 1 ad after every 5 */
-const reelData=[
- {img:U("1508700115892-45ecd05ae2ad"),n:"Priya Dance",cap:"Bollywood dance challenge — day 12",likes:"128k"},
- {img:U("1516280440614-37939bbacd81"),n:"Aisha Live",cap:"Singing your requests tonight at 9",likes:"96k"},
- {img:U("1493225457124-a3eb161ffa5f"),n:"Marco Sings",cap:"Acoustic cover, full version on my live",likes:"74k"},
- {img:U("1556910103-1c02745aae4d"),n:"Chef Zara",cap:"60-second recipe you asked for",likes:"58k"},
- {img:U("1514888286974-6c03e2ca1dba"),n:"Mew Cat",cap:"Cat of the day",likes:"210k"},
- {img:U("1470225620780-dba8ba36b745"),n:"DJ Mew",cap:"Beat drop from last night's set",likes:"83k"},
- {img:U("1524504388940-b1c1722653e1"),n:"Sofia Talks",cap:"Story time — part 3",likes:"41k"},
- {img:U("1547153760-18fc86324498"),n:"Priya Dance",cap:"New choreography tutorial",likes:"67k"},
- {img:U("1542751371-adc38448a05e"),n:"Arjun Gaming",cap:"Best moment from today's stream",likes:"92k"},
- {img:U("1534528741775-53994a69daeb"),n:"New Creator",cap:"My first live ever — come say hi",likes:"12k"}];
-const heartSVG='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-10.2-9.6C.3 8 2.2 4.5 5.8 4.5c2.1 0 3.6 1.2 4.5 2.6h3.4c.9-1.4 2.4-2.6 4.5-2.6 3.6 0 5.5 3.5 4 6.9C20 16 12 21 12 21z"/></svg>';
-const commentSVG='<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>';
-const giftSVG='<svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM11 7h2v13h-2zM12 7a3 3 0 1 1 3-3c0 2-3 3-3 3zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></svg>';
-const shareSVG='<svg viewBox="0 0 24 24"><path d="M13 5.5L20 12l-7 6.5v-4C7 14.5 4.5 16.5 3 20c0-6 3.5-10 10-10.5v-4z"/></svg>';
-let reelsHTML="";
-reelData.forEach((r,i)=>{
- reelsHTML+='<div class="reel"><img src="'+r.img+'" alt="'+r.n+'" loading="eager" decoding="async"><div class="shade"></div>'
- +'<div class="reelActions">'
- +'<button onclick="burst(\'❤️\');toast(\'Liked\')"><span class="rIcon">'+heartSVG+'</span>'+r.likes+'</button>'
- +'<button onclick="go(\'live\')"><span class="rIcon">'+commentSVG+'</span>1,204</button>'
- +'<button onclick="starsNote(\'Reel gift\')"><span class="rIcon">'+giftSVG+'</span>Gift</button>'
- +'<button onclick="toast(\'Share link copied for Telegram\')"><span class="rIcon">'+shareSVG+'</span>Share</button></div>'
- +'<div class="cap"><div class="hostRow"><img src="'+r.img+'" alt=""><b>'+r.n+'</b>'
- +'<button class="followBtn" onclick="this.textContent=this.textContent===\'Follow\'?\'Following\':\'Follow\'">Follow</button></div>'
- +'<p>'+r.cap+'</p><p style="color:#b9b9cc;font-size:11.5px;margin-top:4px">#MEWLIVE #Live</p></div></div>';
- if((i+1)%5===0){
-  reelsHTML+='<div class="reel reelAd"><img src="'+U("1470225620780-dba8ba36b745")+'" alt="">'
-  +'<span class="adLabel" style="position:absolute;top:14px;left:14px;background:rgba(0,0,0,.6);font-size:9px;font-weight:900;letter-spacing:.14em;border-radius:4px;padding:3px 6px;color:#ffd34d">AD</span>'
-  +'<b style="font-size:22px">Sponsored</b>'
-  +'<p class="muted" style="max-width:300px">Sponsored · Go ad-free with Telegram Stars</p>'
-  +'<button class="act gold" style="width:auto;padding:13px 26px" onclick="openSheet(\'removeAdsSheet\')">Remove Ads · ★99</button></div>';}});
-$("reelsBox").innerHTML=reelsHTML;
-
-/* Themes */
-const themes=[["purple","Purple Neon","linear-gradient(135deg,#7c3aed,#ff2e63)"],
- ["sunset","Sunset","linear-gradient(135deg,#ff7a00,#ff2e63)"],
- ["galaxy","Galaxy","linear-gradient(135deg,#2563eb,#7c3aed)"],
- ["ocean","Ocean","linear-gradient(135deg,#06b6d4,#0e2e3a)"],
- ["black","Midnight","linear-gradient(135deg,#000,#2a2a3a)"]];
-function themeHTML(){return themes.map(t=>'<button class="themeSwatch" data-theme="'+t[0]+'" style="background:'+t[2]+'">'+t[1]+'</button>').join("");}
-$("themeGrid").innerHTML=themeHTML();$("themeGrid2").innerHTML=themeHTML();
-function setTheme(n){document.body.dataset.theme=n==="purple"?"":n;
- try{localStorage.setItem("mewTheme",n);}catch(e){}
- document.querySelectorAll(".themeSwatch").forEach(s=>s.classList.toggle("sel",s.dataset.theme===n));}
-document.querySelectorAll(".themeSwatch").forEach(s=>s.onclick=()=>{setTheme(s.dataset.theme);toast("Theme applied");});
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
+function openSheet(id){$(id).classList.add("on")}function closeSheets(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"))}
+document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{if(e.target===m)closeSheets()});
+const gifts=[["🌹","Rose",5],["🐾","Cat Paw",10],["🎂","Cake",25],["🚀","Rocket",100],["👑","Crown",250],["💎","Diamond",500],["🏰","Castle",1000],["🦄","Unicorn",1500],["🐱","Golden Cat",2500],["⭐","Star Rain",50]];
+const giftHTML=gifts.map(g=>'<button class="gift" onclick="toast(\'Stars checkout is handled securely by the MEW LIVE Telegram bot\')"><div class="gIcon">'+g[0]+'</div><b>'+g[1]+'</b><small>★ '+g[2]+'</small></button>').join("");
+$("giftGrid").innerHTML=giftHTML;$("giftGrid2").innerHTML=giftHTML;
+/* Watch & Earn */
+let coins=+localStorage.getItem("mewCoins")||0,day=localStorage.getItem("mewDay"),today=new Date().toDateString(),earnedToday=day===today?(+localStorage.getItem("mewEarned")||0):0,sec=0,adSec=420;
+function saveCoins(){$("coinBal").textContent=coins;$("coinFloatBal").textContent=coins;$("pCoins").textContent=coins;localStorage.setItem("mewCoins",coins);localStorage.setItem("mewDay",today);localStorage.setItem("mewEarned",earnedToday);scheduleSync()}
+saveCoins();
+setInterval(()=>{if(document.hidden)return;sec++;$("coinNext").textContent=(60-sec)+"s";adSec--;if(adSec<=0){adSec=420;toast("Ad break — Remove Ads with Stars to skip")}$("adTimer").textContent="Free user: next ad in "+Math.floor(adSec/60)+":"+String(adSec%60).padStart(2,"0");
+ if(sec>=60){sec=0;if(earnedToday<300){coins++;earnedToday++;saveCoins();toast("+1 MEW Coin")}}},1000);
+/* Supabase real members + leaderboard */
+const SB="https://iiosxtbgmrmigtxhvawc.supabase.co",KEY="sb_publishable_AgsNosWgNIXZ7W9Utsw35Q_D3JH2LrH";
+const headers={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
+let guestId=localStorage.getItem("mewGuest");if(!guestId){guestId="guest_"+Math.random().toString(36).slice(2,10);localStorage.setItem("mewGuest",guestId)}
+const username=user.id?"tg_"+user.id:guestId;let playerId=null,syncT=null;
+async function sb(path,opts){const r=await fetch(SB+"/rest/v1/"+path,Object.assign({headers},opts||{}));if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()}
+async function initPlayer(){try{let rows=await sb("players?username=eq."+encodeURIComponent(username)+"&select=id,coins");
+ if(rows.length){playerId=rows[0].id;if(rows[0].coins>coins){coins=rows[0].coins;saveCoins()}}
+ else{let created=await sb("players",{method:"POST",headers:Object.assign({},headers,{Prefer:"return=representation"}),body:JSON.stringify({username,display_name:user.name,avatar_url:user.photo||null,coins})});playerId=created[0].id}
+ scheduleSync();loadMembers();loadLeader()}catch(e){$("membersBox").innerHTML="<small>Members will appear here.</small>";$("membersBox2").innerHTML=$("membersBox").innerHTML;$("leaderBox").innerHTML="<small>No coins earned yet. Watch to earn your first MEW Coin.</small>"}}
+function scheduleSync(){if(!playerId)return;clearTimeout(syncT);syncT=setTimeout(async()=>{try{await sb("players?id=eq."+playerId,{method:"PATCH",body:JSON.stringify({coins,display_name:user.name,avatar_url:user.photo||null})});
+ await sb("leaderboard?on_conflict=player_id,season",{method:"POST",headers:Object.assign({},headers,{Prefer:"resolution=merge-duplicates"}),body:JSON.stringify({player_id:playerId,username,score:coins,wins:0,season:"mew-live"})});loadLeader()}catch(e){}},2500)}
+async function loadMembers(){try{const rows=await sb("players?select=username,display_name,avatar_url,coins&order=coins.desc&limit=20");
+ const real=rows.filter(r=>r.username!=="__wiring_test_delete_me__");$("memberCount").textContent=real.length?real.length+" joined":"";
+ const html=real.length?real.map(r=>'<div class="member">'+avatarHTML(r.display_name||r.username,r.avatar_url,44)+'<b>'+esc(r.display_name||r.username)+'</b><span>M '+r.coins+'</span></div>').join(""):"<small>No members yet. You are the first here.</small>";
+ $("membersBox").innerHTML=html;$("membersBox2").innerHTML=html}catch(e){}}
+async function loadLeader(){try{const rows=await sb("leaderboard?season=eq.mew-live&select=username,score&order=score.desc&limit=10");
+ const real=rows.filter(r=>r.username!=="__wiring_test_delete_me__");
+ $("leaderBox").innerHTML=real.length?real.map((r,i)=>'<div class="member"><b>'+(i+1)+'. '+esc(r.username)+'</b><span>M '+r.score+'</span></div>').join(""):"<small>No coins earned yet. Watch to earn your first MEW Coin.</small>"}catch(e){}}
+initPlayer();
+/* camera */
+let stream=null,muted=false;
+$("camBtn").onclick=async()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$("cam").srcObject=null;$("camOff").style.display="flex";$("camBtn").textContent="Start Camera";return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$("cam").srcObject=stream;$("camOff").style.display="none";$("camBtn").textContent="Stop Camera";toast("Camera on — you are ready to go live")}catch(e){toast("Camera permission denied. Allow camera in Telegram settings.")}};
+$("micBtn").onclick=()=>{muted=!muted;if(stream)stream.getAudioTracks().forEach(t=>t.enabled=!muted);$("micBtn").textContent=muted?"Unmute Mic":"Mute Mic"};
+/* themes + languages */
+const themes=[["purple","Purple Neon","linear-gradient(135deg,#3b1470,#ff2e63)"],["sunset","Pink Sunset","linear-gradient(135deg,#7a1038,#ff5a3c)"],["galaxy","Galaxy","linear-gradient(135deg,#0b1e4b,#4f7cff)"],["ocean","Ocean","linear-gradient(135deg,#04222b,#06b6d4)"],["black","Dark Black","linear-gradient(135deg,#000,#333)"]];
+$("themeGrid").innerHTML=themes.map(t=>'<button class="themeSwatch" data-theme="'+t[0]+'" style="background:'+t[2]+'">'+t[1]+'</button>').join("");
+function setTheme(t){if(t==="purple")document.body.removeAttribute("data-theme");else document.body.dataset.theme=t;localStorage.setItem("mewTheme",t);document.querySelectorAll(".themeSwatch").forEach(b=>b.classList.toggle("sel",b.dataset.theme===t))}
+document.querySelectorAll(".themeSwatch").forEach(b=>b.onclick=()=>{setTheme(b.dataset.theme);$("customBg").style.display="none";$("bgShade").style.display="none";localStorage.removeItem("mewBg")});
 setTheme(localStorage.getItem("mewTheme")||"purple");
-$("themeBtn").onclick=()=>openSheet("themeSheet");
-function applyCustomBg(u){
- $("customBg").style.display=u?"block":"none";
- $("bgShade").style.display=u?"block":"none";
- if(u)$("customBg").style.backgroundImage="url("+u+")";}
-applyCustomBg(localStorage.getItem("mewCustomBg")||"");
-$("bgUpload").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
- const r=new FileReader();r.onload=()=>{
-  try{localStorage.setItem("mewCustomBg",r.result);}catch(err){}
-  applyCustomBg(r.result);toast("Your photo is now the background");};
- r.readAsDataURL(f);});
-$("bgShadeRange").addEventListener("input",e=>{$("bgShade").style.opacity=e.target.value/100;});
-$("bgClear").onclick=()=>{try{localStorage.removeItem("mewCustomBg");}catch(e){}applyCustomBg("");toast("Custom background removed");};
-
-/* Languages */
-const LANGS=[["en","English"],["hi","हिन्दी (Hindi)"],["es","Español"],["ar","العربية"],["fr","Français"],
- ["pt","Português"],["ru","Русский"],["id","Bahasa Indonesia"],["bn","বাংলা"],["ur","اردو"]];
-const I18N={
- en:{watchEarn:"Watch & Earn",featured:"Trending Live",discover:"Discover",goLive:"Live Room",messages:"Messages",home:"Home",discoverNav:"Discover",messagesNav:"Messages"},
- hi:{watchEarn:"देखो और कमाओ",featured:"ट्रेंडिंग लाइव",discover:"खोजें",goLive:"लाइव रूम",messages:"संदेश",home:"होम",discoverNav:"खोजें",messagesNav:"संदेश"},
- es:{watchEarn:"Mira y gana",featured:"En vivo en tendencia",discover:"Descubrir",goLive:"Sala en vivo",messages:"Mensajes",home:"Inicio",discoverNav:"Descubrir",messagesNav:"Mensajes"},
- ar:{watchEarn:"شاهد واكسب",featured:"البث الرائج",discover:"اكتشف",goLive:"غرفة البث",messages:"الرسائل",home:"الرئيسية",discoverNav:"اكتشف",messagesNav:"الرسائل"},
- fr:{watchEarn:"Regardez et gagnez",featured:"Lives tendance",discover:"Découvrir",goLive:"Salle live",messages:"Messages",home:"Accueil",discoverNav:"Découvrir",messagesNav:"Messages"},
- pt:{watchEarn:"Assista e ganhe",featured:"Ao vivo em alta",discover:"Descobrir",goLive:"Sala ao vivo",messages:"Mensagens",home:"Início",discoverNav:"Descobrir",messagesNav:"Mensagens"},
- ru:{watchEarn:"Смотри и зарабатывай",featured:"Популярные эфиры",discover:"Обзор",goLive:"Эфирная комната",messages:"Сообщения",home:"Главная",discoverNav:"Обзор",messagesNav:"Сообщения"},
- id:{watchEarn:"Tonton & Dapatkan",featured:"Live Trending",discover:"Jelajahi",goLive:"Ruang Live",messages:"Pesan",home:"Beranda",discoverNav:"Jelajahi",messagesNav:"Pesan"},
- bn:{watchEarn:"দেখুন ও আয় করুন",featured:"ট্রেন্ডিং লাইভ",discover:"আবিষ্কার",goLive:"লাইভ রুম",messages:"বার্তা",home:"হোম",discoverNav:"আবিষ্কার",messagesNav:"বার্তা"},
- ur:{watchEarn:"دیکھیں اور کمائیں",featured:"ٹرینڈنگ لائیو",discover:"دریافت کریں",goLive:"لائیو روم",messages:"پیغامات",home:"ہوم",discoverNav:"دریافت",messagesNav:"پیغامات"}};
-$("langSelect").innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join("");
-function setLang(code){const d=I18N[code]||I18N.en;
- document.querySelectorAll("[data-i18n]").forEach(el=>{if(d[el.dataset.i18n])el.textContent=d[el.dataset.i18n];});
- document.documentElement.lang=code;
- document.documentElement.dir=(code==="ar"||code==="ur")?"rtl":"ltr";
- $("langSelect").value=code;
- try{localStorage.setItem("mewLang",code);}catch(e){}}
-$("langSelect").onchange=e=>{setLang(e.target.value);toast("Language changed");};
-setLang(localStorage.getItem("mewLang")||((tgUser&&tgUser.language_code&&I18N[tgUser.language_code])?tgUser.language_code:"en"));
-
-/* Hidden owner admin: 5 taps on version */
-let versionTaps=0;
-$("versionText").onclick=()=>{versionTaps++;if(versionTaps>=5){versionTaps=0;openSheet("adminSheet");}};
+const savedBg=localStorage.getItem("mewBg");if(savedBg){$("customBg").style.backgroundImage="url("+savedBg+")";$("customBg").style.display="block";$("bgShade").style.display="block"}
+$("bgFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem("mewBg",r.result)}catch(err){}$("customBg").style.backgroundImage="url("+r.result+")";$("customBg").style.display="block";$("bgShade").style.display="block";toast("Background applied")};r.readAsDataURL(f)};
+const langs=[["en","English"],["hi","हिन्दी"],["es","Español"],["ar","العربية"],["fr","Français"],["pt","Português"],["ru","Русский"],["id","Bahasa Indonesia"],["bn","বাংলা"],["ur","اردو"],["de","Deutsch"],["tr","Türkçe"],["ja","日本語"],["ko","한국어"],["zh","中文"],["vi","Tiếng Việt"],["th","ไทย"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"]];
+$("langSel").innerHTML=langs.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join("");$("langSel").value=localStorage.getItem("mewLang")||"en";
+$("langSel").onchange=e=>{localStorage.setItem("mewLang",e.target.value);document.documentElement.lang=e.target.value;document.documentElement.dir=["ar","ur"].includes(e.target.value)?"rtl":"ltr";toast("Language saved")};
+let taps=0;$("version").onclick=()=>{if(++taps>=5){taps=0;toast("Owner admin is hidden and server-checked")}};
 </script></body></html>
