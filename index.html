@@ -23,6 +23,20 @@ select,input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--l
 #coinFloat{position:fixed;right:14px;bottom:100px;z-index:25;background:rgba(20,14,4,.92);border:1px solid rgba(245,179,1,.5);color:#ffd34d;border-radius:99px;padding:8px 13px;font-weight:800}
 #toast{position:fixed;left:50%;bottom:106px;transform:translateX(-50%);background:#181824;border:1px solid var(--line);border-radius:99px;padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}#toast.on{opacity:1}
 .pageTitle{font-size:22px;font-weight:900;margin:18px 0 2px}.menuRow{display:flex;width:100%;padding:15px 2px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;font-weight:600}.menuRow span{margin-left:auto;color:var(--muted)}
+
+.chips{display:flex;gap:8px;overflow:auto;padding:10px 0}.chip{flex:0 0 auto;padding:9px 15px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-weight:700}.chip.sel{background:linear-gradient(135deg,var(--pink),var(--violet))}
+.photoCard{border-radius:20px;overflow:hidden;position:relative;min-height:150px;background-size:cover;background-position:center;margin:12px 0;border:1px solid var(--line)}.photoCard .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}.photoCard .pc{position:absolute;left:16px;right:16px;bottom:14px}
+.pk{display:grid;grid-template-columns:1fr 44px 1fr;align-items:stretch;gap:8px}.pkSide{border-radius:18px;min-height:190px;background-size:cover;background-position:center;position:relative;overflow:hidden;border:1px solid var(--line)}.pkSide .pc{position:absolute;bottom:10px;left:10px;right:10px}.vs{align-self:center;text-align:center;font-weight:900;font-size:20px;color:var(--gold)}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.seat{text-align:center}.seat .avatarFallback{margin:auto;width:54px;height:54px}.seat small{display:block;margin-top:5px}
+.wheelWrap{display:flex;justify-content:center;margin:16px 0}.wheel{width:210px;height:210px;border-radius:50%;border:10px solid #2a1a05;background:conic-gradient(#ff2e63 0 72deg,#f5b301 72deg 144deg,#7c3aed 144deg 216deg,#06b6d4 216deg 288deg,#22c55e 288deg 360deg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;transition:transform 3.2s cubic-bezier(.12,.8,.16,1);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.priceGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.price{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center}.price b{color:#ffd34d}
+.level{display:inline-block;padding:5px 11px;border-radius:99px;background:linear-gradient(135deg,var(--gold),#ff7a00);color:#2a1800;font-weight:900;font-size:12px}
+.gameGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.game{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px 6px;text-align:center;font-weight:800}
+textarea{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:#fff;margin-top:10px;font-family:inherit}
+.reelVid{width:100%;max-height:520px;border-radius:20px;background:#000;object-fit:cover}
+.chatBox{min-height:180px}.bubble{background:var(--panel2);border-radius:16px;padding:11px 13px;margin:8px 0;max-width:85%}.bubble.me{margin-left:auto;background:linear-gradient(135deg,var(--pink),var(--violet))}
+.langBtn{display:flex;width:100%;padding:14px 2px;border-bottom:1px solid var(--line);text-align:left;font-weight:600}
+.statGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}.statGrid div{background:var(--panel2);border-radius:14px;padding:12px 4px}
 </style></head><body><div id="customBg"></div><div id="bgShade"></div><div class="wrap">
 <header><div class="logo">MEW<span>LIVE</span><small>MEET · STREAM · CONNECT</small></div><div style="flex:1"></div><button class="card" style="margin:0;padding:8px 12px;border-radius:99px" onclick="toast('Stars checkout is handled by the MEW LIVE Telegram bot')">★ <b id="starsBal">0</b></button><div class="ring" id="profileBtn"></div></header>
 <main>
@@ -35,22 +49,65 @@ select,input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--l
  <div class="card" id="membersBox"><small>Loading members…</small></div>
  <div class="secHead"><h3>MEW Coin Leaderboard</h3></div>
  <div class="card" id="leaderBox"><small>Loading leaderboard…</small></div>
- <div class="card"><h3>Gifts in Telegram Stars</h3><small>No bank or UPI needed. Stars checkout is handled securely by the MEW LIVE Telegram bot.</small><div class="gifts" id="giftGrid"></div></div>
- <div class="card"><h3>Lucky Spin</h3><small>Watch 10 ads = 1 free spin · 20 ads = 2 spins per day.</small><br><small id="spinProgress"></small><button class="act gold" id="spinAdBtn">Watch Ad for Spin</button><button class="act ghost" id="spinBtn">Use Free Spin</button></div>
+ 
+ <div class="secHead"><h3>Trending Hashtags</h3></div>
+ <div class="card empty"><h3>No trending hashtags yet</h3><small>Hashtags from real live rooms and reels will appear here.</small><div class="chips" style="justify-content:center"><span class="chip">#MEWLIVE</span><span class="chip">#GoLive</span></div></div>
+ <div class="secHead"><h3>Weekly Ranking</h3><small>Real members</small></div>
+ <div class="card" id="weeklyBox"><small>Loading ranking…</small></div>
+ <div class="card"><h3>VIP · Fan Club · Remove Ads</h3><small>Paid with Telegram Stars. No bank or UPI needed.</small>
+ <div class="priceGrid">
+  <button class="price" onclick="starsToast('VIP')"><b>VIP</b><br><small>Ad-free + badge</small><br>★ 499 / month</button>
+  <button class="price" onclick="starsToast('Fan Club')"><b>Fan Club</b><br><small>Support a creator</small><br>★ 99 / month</button>
+  <button class="price" onclick="starsToast('Remove Ads')"><b>Remove Ads</b><br><small>7 days</small><br>★ 99</button>
+  <button class="price" onclick="starsToast('Remove Ads')"><b>Remove Ads</b><br><small>30 days</small><br>★ 299</button>
+  <button class="price" onclick="starsToast('Remove Ads')"><b>Remove Ads</b><br><small>Lifetime</small><br>★ 1,499</button>
+  <button class="price" onclick="starsToast('Priority Message')"><b>Priority Message</b><br><small>Seen first</small><br>★ 25</button>
+ </div></div>
+ <div class="card"><h3>Mini Games</h3><small>Play while you watch. Wins give MEW Coins.</small><div class="gameGrid" style="margin-top:12px">
+ <button class="game" onclick="diceGame()">🎲<br>Dice Duel</button>
+ <button class="game" onclick="guessGame()">🔢<br>Guess Number</button>
+ <button class="game" onclick="tapGame()">👆<br>Tap Race<br><small id="tapCount">Tap!</small></button></div>
+ <p class="muted" id="gameResult"></p></div>
+<div class="card"><h3>Gifts in Telegram Stars</h3><small>Rose ★5 · Cat Paw ★10 · Cake ★25 · Star Rain ★50 · Rocket ★100 · Crown ★250 · Diamond ★500 · Castle ★1,000 · Unicorn ★1,500 · Golden Cat ★2,500</small><small>No bank or UPI needed. Stars checkout is handled securely by the MEW LIVE Telegram bot.</small><div class="gifts" id="giftGrid"></div></div>
+ <div class="card"><h3>Lucky Spin</h3><div class="wheelWrap"><div class="wheel" id="wheel">SPIN</div></div><small>Watch 10 ads = 1 free spin · 20 ads = 2 spins per day.</small><br><small id="spinProgress"></small><button class="act gold" id="spinAdBtn">Watch Ad for Spin</button><button class="act ghost" id="spinBtn">Use Free Spin</button></div>
  <div class="card"><h3>Daily Check-in</h3><small>Watch 2 ads to claim today's reward.</small><br><small id="checkinProgress"></small><button class="act gold" id="checkinAdBtn">Watch Ad for Check-in</button><button class="act ghost" id="checkinClaimBtn">Claim Check-in</button></div>
 </section>
-<section class="view" id="view-discover"><div class="pageTitle">Discover</div><p class="muted">Real members and live rooms will appear here.</p><div class="card empty"><div class="big">🔎</div><h3>No live rooms yet</h3><small>When creators go live, their rooms will show here.</small></div><div class="secHead"><h3>Members</h3></div><div class="card" id="membersBox2"><small>Loading…</small></div></section>
+<section class="view" id="view-discover"><div class="pageTitle">Discover</div><p class="muted">Search real members. Live rooms appear here when creators go live.</p>
+<input id="searchBox" placeholder="Search members…" oninput="filterMembers(this.value)">
+<div class="chips" id="catChips"></div>
+<div class="photoCard" style="background-image:url(https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=900&q=80)"><div class="shade"></div><div class="pc"><b>Live Stage</b><br><small>No one is live yet — be the first.</small></div></div>
+<div class="card empty"><h3>No live rooms yet</h3><small>When creators go live, their rooms will show here.</small><button class="act" onclick="go('live')">Go Live</button></div>
+<div class="secHead"><h3>Members</h3></div><div class="card" id="membersBox2"><small>Loading…</small></div></section>
 <section class="view" id="view-live"><div class="pageTitle">Go Live</div><p class="muted">Your real camera preview.</p>
  <div class="roomWrap"><video id="cam" autoplay playsinline muted></video><div class="camOff" id="camOff"><div style="font-size:52px">🎥</div><b>Camera is off</b><small>Tap Start Camera and allow permission.</small></div></div>
  <button class="act" id="camBtn">Start Camera</button><button class="act ghost" id="micBtn">Mute Mic</button>
- <div class="card"><h3>PK Battle</h3><small>Challenge another creator when they are live. Gifts in Stars decide the winner.</small></div>
- <div class="card"><h3>Audio Room</h3><small>Create a voice room and invite speakers. Rooms appear here when hosts start them.</small><button class="act ghost" onclick="toast('Audio rooms open when the first host starts one')">Create Audio Room</button></div>
+ <div class="card"><h3>PK Battle</h3><small>Two creators, side by side. Stars gifts decide the winner.</small>
+ <div class="pk" style="margin-top:12px"><div class="pkSide" style="background-image:url(https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=700&q=80)"><div class="pc"><b>You</b><br><small>Score 0</small></div></div><div class="vs">VS</div><div class="pkSide" style="background-image:url(https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=700&q=80)"><div class="pc"><b>Waiting…</b><br><small>No opponent yet</small></div></div></div>
+ <button class="act" onclick="toast('PK opens when another creator is live')">Challenge a Creator</button></div>
+ <div class="card"><h3>Audio Rooms</h3><small id="audioStatus">No audio rooms yet. Create the first room.</small>
+ <div class="seats" id="audioSeats"></div>
+ <input id="audioTitle" placeholder="Room title, e.g. Night Talk">
+ <button class="act" id="createAudioBtn">Create Audio Room</button>
+ <button class="act ghost" onclick="toast('Raise hand sent to host')">✋ Raise Hand</button>
+ <button class="act ghost" id="audioMuteBtn">Mute / Unmute</button></div>
+ <div class="card"><h3>Karaoke Battle</h3><small>Sing against another creator. Viewers vote with Stars gifts.</small>
+ <div class="photoCard" style="background-image:url(https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=900&q=80)"><div class="shade"></div><div class="pc"><b>No karaoke battle yet</b><br><small>Start one when you go live.</small></div></div>
+ <button class="act ghost" onclick="toast('Karaoke opens when two singers are live')">Start Karaoke Battle</button></div>
  <div class="card"><h3>Send a Gift</h3><div class="gifts" id="giftGrid2"></div></div>
 </section>
-<section class="view" id="view-reels"><div class="pageTitle">MEW Reels</div><div class="card empty"><div class="big">🎬</div><h3>No reels yet</h3><small>Reel upload is coming. Creator reels will appear here — 1 ad after every 5 reels.</small></div></section>
-<section class="view" id="view-messages"><div class="pageTitle">Messages</div><div class="card empty"><div class="big">💬</div><h3>No messages yet</h3><small>When members message you, chats will appear here.</small></div></section>
-<section class="view" id="view-profile"><div class="pageTitle">Profile</div><div class="card" style="text-align:center"><div id="profileAvatar"></div><h2 id="profileName">Guest</h2><small id="profileSub"></small><div style="display:flex;justify-content:space-around;margin-top:16px"><div><b id="pCoins">0</b><br><small>MEW Coins</small></div><div><b>★ 0</b><br><small>Stars</small></div></div></div>
- <div class="card"><button class="menuRow" onclick="openSheet('themeSheet')">Themes <span>›</span></button><button class="menuRow" onclick="openSheet('langSheet')">Language <span>›</span></button><button class="menuRow" onclick="toast('Remove Ads: 99 Stars / 7 days · 299 / 30 days · 1,499 lifetime')">Remove Ads <span>›</span></button><button class="menuRow" onclick="toast('Owner admin is hidden and server-checked')">Help &amp; Safety <span>›</span></button><p class="muted" id="version" style="text-align:center;margin-top:14px">MEW LIVE · Telegram Mini App</p></div>
+<section class="view" id="view-reels"><div class="pageTitle">MEW Reels</div><p class="muted">1 ad after every 5 reels for free users.</p>
+<div class="card"><h3>Upload a Reel</h3><small>Choose a video from your phone. Preview shows here first.</small>
+<input type="file" accept="video/*" id="reelFile"><video class="reelVid" id="reelPreview" controls playsinline style="display:none;margin-top:12px"></video>
+<input id="reelCaption" placeholder="Caption #MEWLIVE"><button class="act" id="reelPostBtn">Post Reel</button></div>
+<div id="reelFeed"><div class="card empty"><h3>No reels yet</h3><small>Your posted reel will appear here. Creator reels will appear here too.</small></div></div></section>
+<section class="view" id="view-messages"><div class="pageTitle">Messages</div>
+<div class="card"><h3>New Chat</h3><small>Message a real member by name.</small><input id="chatTo" placeholder="Member name"><button class="act" id="newChatBtn">Start Chat</button></div>
+<div class="card"><h3 id="chatTitle">No messages yet</h3><div class="chatBox" id="chatBox"><small>When members message you, chats will appear here.</small></div>
+<textarea id="chatText" rows="2" placeholder="Write a message…"></textarea>
+<button class="act" id="sendChatBtn">Send</button>
+<button class="act gold" onclick="starsToast('Priority Message ★25')">★ Priority Message — 25 Stars</button></div></section>
+<section class="view" id="view-profile"><div class="pageTitle">Profile</div><div class="card" style="text-align:center"><div id="profileAvatar"></div><h2 id="profileName">Guest</h2><small id="profileSub"></small><p><span class="level" id="levelBadge">Lv 1</span></p><div class="statGrid"><div><b id="pCoins">0</b><br><small>MEW Coins</small></div><div><b>★ 0</b><br><small>Stars</small></div><div><b>0</b><br><small>Followers</small></div><div><b>0</b><br><small>Following</small></div><div><b>0</b><br><small>Live Hours</small></div><div><b>0</b><br><small>Reels</small></div><div><b id="pLevel">1</b><br><small>Level</small></div><div><b>Free</b><br><small>Plan</small></div></div></div>
+ <div class="card"><button class="menuRow" onclick="openSheet('themeSheet')">Themes <span>›</span></button><button class="menuRow" onclick="openSheet('langSheet')">Language <span>›</span></button><button class="menuRow" onclick="starsToast('VIP ★499/month')">VIP <span>★ 499/mo ›</span></button><button class="menuRow" onclick="starsToast('Fan Club ★99/month')">Fan Club <span>★ 99/mo ›</span></button><button class="menuRow" onclick="starsToast('Remove Ads')">Remove Ads <span>★ 99 ›</span></button><button class="menuRow" onclick="go('reels')">My Reels <span>›</span></button><button class="menuRow" onclick="go('messages')">Priority Messages <span>★ 25 ›</span></button><button class="menuRow" onclick="toast('Owner admin is hidden and server-checked')">Help &amp; Safety <span>›</span></button><p class="muted" id="version" style="text-align:center;margin-top:14px">MEW LIVE · Telegram Mini App</p></div>
 </section>
 </main></div>
 <div id="coinFloat">M <span id="coinFloatBal">0</span> · <span id="coinNext">60s</span></div>
@@ -58,7 +115,7 @@ select,input{width:100%;padding:14px;border-radius:14px;border:1px solid var(--l
 <button data-go="home" class="sel">⌂<span>Home</span></button><button data-go="discover">◎<span>Discover</span></button><button id="liveBtn" data-go="live">●<span>LIVE</span></button><button data-go="reels">▷<span>Reels</span></button><button data-go="messages">💬<span>Messages</span></button>
 </div></nav>
 <div class="modal" id="themeSheet"><div class="sheet"><h2>Themes</h2><div class="themeGrid" id="themeGrid"></div><label class="muted">Your own background photo<input type="file" accept="image/*" id="bgFile"></label><button class="act ghost" onclick="closeSheets()">Close</button></div></div>
-<div class="modal" id="langSheet"><div class="sheet"><h2>Language</h2><select id="langSel"></select><button class="act ghost" onclick="closeSheets()">Close</button></div></div>
+<div class="modal" id="langSheet"><div class="sheet"><h2>Language</h2><input id="langSearch" placeholder="Search language…" oninput="filterLangs(this.value)"><div id="langList"></div><select id="langSel" style="display:none"></select><button class="act ghost" onclick="closeSheets()">Close</button></div></div>
 <div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id),tg=window.Telegram&&Telegram.WebApp;try{tg&&tg.ready();tg&&tg.expand()}catch(e){}
@@ -152,5 +209,42 @@ $("bgFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new File
 const langs=[["en","English"],["hi","हिन्दी"],["es","Español"],["ar","العربية"],["fr","Français"],["pt","Português"],["ru","Русский"],["id","Bahasa Indonesia"],["bn","বাংলা"],["ur","اردو"],["de","Deutsch"],["tr","Türkçe"],["ja","日本語"],["ko","한국어"],["zh","中文"],["vi","Tiếng Việt"],["th","ไทย"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"]];
 $("langSel").innerHTML=langs.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join("");$("langSel").value=localStorage.getItem("mewLang")||"en";
 $("langSel").onchange=e=>{localStorage.setItem("mewLang",e.target.value);document.documentElement.lang=e.target.value;document.documentElement.dir=["ar","ur"].includes(e.target.value)?"rtl":"ltr";toast("Language saved")};
+
+function starsToast(x){toast(x+": Stars checkout is handled securely by the MEW LIVE Telegram bot")}
+/* Discover categories + search */
+const cats=["All","Music","Dance","Talk","Gaming","Cooking","Comedy","Karaoke","Audio","PK"];
+$("catChips").innerHTML=cats.map((c,i)=>'<button class="chip'+(i===0?' sel':'')+'" onclick="pickCat(this)">'+c+'</button>').join("");
+function pickCat(el){document.querySelectorAll("#catChips .chip").forEach(c=>c.classList.remove("sel"));el.classList.add("sel");toast(el.textContent==="All"?"Showing all":"No "+el.textContent+" rooms live yet")}
+function filterMembers(q){q=(q||"").toLowerCase();document.querySelectorAll("#membersBox2 .member").forEach(m=>m.style.display=m.textContent.toLowerCase().includes(q)?"":"none")}
+/* Weekly ranking mirrors real leaderboard */
+const _loadLeader=loadLeader;loadLeader=async function(){await _loadLeader();$("weeklyBox").innerHTML=$("leaderBox").innerHTML};
+/* Level badge from real coins */
+function updateLevel(){const lv=coins>=1000?6:coins>=500?5:coins>=250?4:coins>=100?3:coins>=25?2:1;$("levelBadge").textContent="Lv "+lv;$("pLevel").textContent=lv}
+setInterval(updateLevel,1000);updateLevel();
+/* Mini games */
+function diceGame(){const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);let r="You rolled "+a+" · Rival rolled "+b;if(a>b){coins+=5;saveCoins();r+=" — you win +5 MEW Coins"}else if(a===b)r+=" — draw";else r+=" — rival wins";$("gameResult").textContent=r}
+function guessGame(){const n=1+Math.floor(Math.random()*5),g=prompt("Guess a number 1 to 5");if(g===null)return;if(+g===n){coins+=10;saveCoins();$("gameResult").textContent="Correct! +10 MEW Coins"}else $("gameResult").textContent="It was "+n+". Try again!"}
+let tapsGame=0,tapStart=0;function tapGame(){const now=Date.now();if(!tapStart||now-tapStart>10000){tapStart=now;tapsGame=0}tapsGame++;$("tapCount").textContent=tapsGame+" taps";if(tapsGame===30){coins+=10;saveCoins();$("gameResult").textContent="Tap Race complete! +10 MEW Coins";tapsGame=0;tapStart=0}}
+/* Audio room local create */
+function renderSeats(host){$("audioSeats").innerHTML=Array.from({length:8},(_,i)=>'<div class="seat">'+avatarHTML(i===0&&host?user.name:"",i===0&&host?user.photo:null,54)+'<small>'+(i===0&&host?"Host":i===0?"Host seat":"Empty")+'</small></div>').join("")}
+renderSeats(false);
+$("createAudioBtn").onclick=()=>{const t=$("audioTitle").value.trim()||"My Audio Room";$("audioStatus").textContent="Room created: "+t+" · You are host · Waiting for listeners";renderSeats(true);toast("Audio room created")};
+let audioMuted=false;$("audioMuteBtn").onclick=()=>{audioMuted=!audioMuted;toast(audioMuted?"Mic muted":"Mic unmuted")};
+/* Reels upload local preview + post */
+let reelURL=null;$("reelFile").onchange=e=>{const f=e.target.files[0];if(!f)return;reelURL=URL.createObjectURL(f);const v=$("reelPreview");v.src=reelURL;v.style.display="block";toast("Reel preview ready")};
+$("reelPostBtn").onclick=()=>{if(!reelURL){toast("Choose a video first");return}const cap=esc($("reelCaption").value||"#MEWLIVE");
+ $("reelFeed").innerHTML='<div class="card"><b>'+esc(user.name)+'</b> <span class="level">Lv '+$("pLevel").textContent+'</span><video class="reelVid" src="'+reelURL+'" controls playsinline style="margin-top:10px"></video><p>'+cap+'</p><small>1 ad after every 5 reels</small></div>';toast("Reel posted")};
+/* Messages local chat */
+let chatName="";$("newChatBtn").onclick=()=>{chatName=$("chatTo").value.trim();if(!chatName){toast("Write a member name");return}$("chatTitle").textContent="Chat with "+chatName;$("chatBox").innerHTML="<small>Say hello to "+esc(chatName)+"</small>"};
+$("sendChatBtn").onclick=()=>{const t=$("chatText").value.trim();if(!t)return;if(!chatName){toast("Start a chat first");return}
+ if($("chatBox").querySelector("small"))$("chatBox").innerHTML="";$("chatBox").innerHTML+='<div class="bubble me">'+esc(t)+'</div>';$("chatText").value=""};
+/* Languages searchable list */
+function renderLangs(q){$("langList").innerHTML=langs.filter(l=>!q||l[1].toLowerCase().includes(q.toLowerCase())).map(l=>'<button class="langBtn" onclick="pickLang(\''+l[0]+'\')">'+l[1]+'</button>').join("")}
+function filterLangs(q){renderLangs(q)}
+function pickLang(code){$("langSel").value=code;$("langSel").dispatchEvent(new Event("change"));closeSheets()}
+renderLangs("");
+/* Wheel animation on spin */
+let wheelDeg=0;const _spin=$("spinBtn").onclick;$("spinBtn").onclick=()=>{if(spins<1){toast("No free spin yet. Watch 10 ads to earn one.");return}
+ wheelDeg+=1440+Math.floor(Math.random()*360);$("wheel").style.transform="rotate("+wheelDeg+"deg)";setTimeout(()=>_spin(),3300)};
 let taps=0;$("version").onclick=()=>{if(++taps>=5){taps=0;toast("Owner admin is hidden and server-checked")}};
 </script></body></html>
