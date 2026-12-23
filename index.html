@@ -41,10 +41,10 @@ radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:
 .story{text-align:center;min-width:68px;font-size:12px;color:#eadcff;cursor:pointer}
 .ring{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(from 20deg,#ff2e88,#f59e0b,#7c3aed,#06b6d4,#ff2e88);margin-bottom:6px;transition:.25s}.story:hover .ring{transform:scale(1.07) rotate(4deg)}
 .ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #0d0519;display:block}
-.heroCard{position:relative;height:430px;border-radius:34px;overflow:hidden;box-shadow:0 26px 60px #0009;border:1px solid #ffffff2a}
+.heroCard{position:relative;height:430px;background:linear-gradient(145deg,#ff2e88,#7c3aed 55%,#06b6d4);border-radius:34px;overflow:hidden;box-shadow:0 26px 60px #0009;border:1px solid #ffffff2a}
 .heroCard img.bgimg,.roomCard img,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ken 12s ease-in-out infinite alternate}
 @keyframes ken{to{transform:scale(1.12) translateY(-8px)}}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,#09031322 25%,#090313d9 78%,#090313f2)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#09031305 30%,#09031399 72%,#090313e6)}
 .liveTag{position:absolute;top:16px;left:16px;background:linear-gradient(135deg,#ff1744,#ff2e88);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:950;letter-spacing:.8px;box-shadow:0 10px 26px #ff174466}
 .viewTag{position:absolute;top:16px;right:16px;background:#00000066;backdrop-filter:blur(8px);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800}
 .heroBody{position:absolute;left:18px;right:18px;bottom:18px}
@@ -54,7 +54,7 @@ radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .secHead{display:flex;justify-content:space-between;align-items:end;margin:24px 2px 13px}.secHead h3{margin:0;font-size:22px}.secHead span{color:#ff8fbf;font-size:13px;font-weight:800;cursor:pointer}
 .rooms{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.roomCard{position:relative;height:238px;border-radius:27px;overflow:hidden;border:1px solid #ffffff24;cursor:pointer;box-shadow:0 18px 42px #0007}
+.roomCard{position:relative;height:238px;background:linear-gradient(150deg,#7c3aed,#ff2e88);border-radius:27px;overflow:hidden;border:1px solid #ffffff24;cursor:pointer;box-shadow:0 18px 42px #0007}
 .roomCard .body{position:absolute;left:13px;right:13px;bottom:13px}.roomCard h4{margin:7px 0 3px;font-size:18px}.roomCard p{margin:0;color:#e6d5ff;font-size:12px;line-height:1.35}
 .miniTag{display:inline-block;background:#ff2e88;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:950;letter-spacing:.6px}
 .banner{position:relative;overflow:hidden;border-radius:28px;padding:20px;background:linear-gradient(135deg,#ff2e88,#7c3aed 55%,#06b6d4);box-shadow:0 22px 50px #7c3aed55}
@@ -78,7 +78,7 @@ radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:
 .liveBar input{flex:1;background:#00000066;border:1px solid #ffffff35;color:#fff;border-radius:999px;padding:13px 16px;outline:0;backdrop-filter:blur(10px)}
 .heart{position:absolute;bottom:150px;right:28px;font-size:27px;pointer-events:none;animation:floatUp 2.4s ease-out forwards;z-index:8}
 @keyframes floatUp{to{transform:translateY(-260px) translateX(-34px) rotate(-16deg) scale(1.35);opacity:0}}
-.reel{position:relative;height:600px;border-radius:34px;overflow:hidden;margin-bottom:16px;border:1px solid #ffffff2a;box-shadow:0 24px 56px #0008}
+.reel{position:relative;height:600px;background:linear-gradient(160deg,#ff2e88,#7c3aed,#06b6d4);border-radius:34px;overflow:hidden;margin-bottom:16px;border:1px solid #ffffff2a;box-shadow:0 24px 56px #0008}
 .reel .body{position:absolute;left:17px;right:76px;bottom:18px}.reel h3{font-size:27px;margin:8px 0}.reel p{color:#eadcff;line-height:1.45}
 .reelActions{position:absolute;right:13px;bottom:20px;display:flex;flex-direction:column;gap:13px;align-items:center;font-size:11px;font-weight:800}
 .profileTop{text-align:center;padding:18px 0 8px}.profileTop .avatar{width:104px;height:104px;margin:auto}
@@ -128,7 +128,7 @@ radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:
 <div class="search">⌕ <input placeholder="Search creators, rooms, #music"></div>
 <div class="stories" id="stories"></div>
 <article class="heroCard">
-<img class="bgimg" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=80" alt="Live concert">
+<img class="bgimg" loading="eager" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=80" alt="Live concert">
 <div class="shade"></div><span class="liveTag">● LIVE</span><span class="viewTag">👁 Rooms opening</span>
 <div class="heroBody"><h2>Tonight feels<br>alive here.</h2><p>No one is live yet — be the first creator and your room will shine here.</p>
 <div class="row"><button class="btn" onclick="showScreen('live');startCamera()">🎥 Go Live</button><button class="btn glass" onclick="showScreen('discover')">Explore Rooms</button></div></div>
@@ -246,7 +246,7 @@ document.querySelectorAll('.navBtn').forEach(b=>b.classList.toggle('active',b.da
 document.getElementById('screens').scrollTo({top:0,behavior:'smooth'});
 }
 document.getElementById('stories').innerHTML=cats.map(c=>'<div class="story" onclick="showScreen(\'discover\')"><div class="ring"><img src="'+c[1]+'" alt="'+c[0]+'"></div>'+c[0]+'</div>').join('');
-function roomCard(c){return '<article class="roomCard" onclick="showScreen(\'live\')"><img src="'+c[1]+'" alt="'+c[0]+'"><div class="shade"></div><span class="liveTag" style="top:12px;left:12px;padding:5px 9px">● LIVE</span><div class="body"><span class="miniTag">'+c[0].toUpperCase()+'</span><h4>'+c[0]+' Room</h4><p>'+c[2]+'</p></div></article>'}
+function roomCard(c){return '<article class="roomCard" onclick="showScreen(\'live\')"><img loading="eager" onerror="this.style.display=\'none\'" src="'+c[1]+'" alt="'+c[0]+'"><div class="shade"></div><span class="liveTag" style="top:12px;left:12px;padding:5px 9px">● LIVE</span><div class="body"><span class="miniTag">'+c[0].toUpperCase()+'</span><h4>'+c[0]+' Room</h4><p>'+c[2]+'</p></div></article>'}
 document.getElementById('homeRooms').innerHTML=cats.slice(0,4).map(roomCard).join('');
 document.getElementById('discoverRooms').innerHTML=cats.map(roomCard).join('');
 document.getElementById('audioRooms').innerHTML=[['Audio Talk',img.audio,'Voice room • camera off'],['Karaoke Night',img.karaoke,'Sing with friends']].map(roomCard).join('');
@@ -255,7 +255,7 @@ function giftHtml(){return gifts.map(g=>'<div class="gift" onclick="sendGift(\''
 document.getElementById('giftRail').innerHTML=giftHtml();
 document.getElementById('giftRail2').innerHTML=giftHtml();
 const reels=[['Dance Energy',img.dance,'Feel the beat. Show your style.'],['Music Mood',img.music,'Songs that touch the heart.'],['Party Night',img.party,'Celebrate with new friends.'],['Stage Star',img.stage,'Your moment is waiting.']];
-document.getElementById('reelsBox').innerHTML=reels.map(r=>'<article class="reel"><img src="'+r[1]+'" alt="'+r[0]+'"><div class="shade"></div><span class="liveTag">REEL</span><div class="body"><span class="miniTag">MEW REELS</span><h3>'+r[0]+'</h3><p>'+r[2]+'</p><button class="btn" onclick="showScreen(\'live\')">Watch Live</button></div><div class="reelActions"><button class="round" onclick="burstHearts()">❤️</button>Like<button class="round" onclick="toast(\'Comments open with accounts\')">💬</button>Chat<button class="round" onclick="showScreen(\'profile\')">🎁</button>Gift</div></article>').join('');
+document.getElementById('reelsBox').innerHTML=reels.map(r=>'<article class="reel"><img loading="eager" onerror="this.style.display=\'none\'" src="'+r[1]+'" alt="'+r[0]+'"><div class="shade"></div><span class="liveTag">REEL</span><div class="body"><span class="miniTag">MEW REELS</span><h3>'+r[0]+'</h3><p>'+r[2]+'</p><button class="btn" onclick="showScreen(\'live\')">Watch Live</button></div><div class="reelActions"><button class="round" onclick="burstHearts()">❤️</button>Like<button class="round" onclick="toast(\'Comments open with accounts\')">💬</button>Chat<button class="round" onclick="showScreen(\'profile\')">🎁</button>Gift</div></article>').join('');
 function sendGift(name,cost){if(coins<cost){toast('Not enough coins. Buy a pack or earn free coins.');showScreen('profile');return}coins-=cost;renderCoins();burstHearts();toast(name+' gift sent 🎁')}
 function buyCoins(){toast('UPI payment will open after Razorpay/Cashfree approval')}
 let earnTimer=null;
