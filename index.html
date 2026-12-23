@@ -136,6 +136,15 @@ body{font-size:14px}.logo{font-size:19px}.headSub{font-size:11px}.mascot{width:4
 .pkVs{display:grid;place-items:center;font-family:Fredoka;font-size:20px;color:#ffc94d}.pkScore{display:flex;height:14px;border-radius:999px;overflow:hidden;background:#2563eb;margin:14px 0 6px}.pkScore i{background:linear-gradient(90deg,#ff2e93,#ffc94d);transition:width .5s}
 .pkTimer{text-align:center;font-family:Fredoka;font-size:30px;margin:6px 0}.tier{display:flex;justify-content:space-between;align-items:center;background:#ffffff0d;border:1px solid #ffffff1e;border-radius:16px;padding:13px 14px;margin:9px 0;font-size:13px}
 input,select{font-size:13px}.menu button span:first-child{display:flex;align-items:center;gap:10px}
+
+.gameGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gameCard{border:1px solid #ffffff22;background:linear-gradient(160deg,#ffffff14,#ffffff06);border-radius:19px;padding:15px;text-align:left;color:#fff;cursor:pointer}
+.gameCard i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#ff2e93,#8b5cf6);font-style:normal;margin-bottom:9px}
+.gameCard:nth-child(2) i{background:linear-gradient(145deg,#f59e0b,#ef4444)}.gameCard:nth-child(3) i{background:linear-gradient(145deg,#06b6d4,#2563eb)}.gameCard:nth-child(4) i{background:linear-gradient(145deg,#22c55e,#0d9488)}.gameCard:nth-child(5) i{background:linear-gradient(145deg,#eab308,#f97316)}.gameCard:nth-child(6) i{background:linear-gradient(145deg,#ec4899,#7c3aed)}
+.gameCard i svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gameCard b{font-size:14px;display:block}.gameCard span{font-size:11px;color:#cdbcf5}
+.wheelWrap{display:grid;place-items:center;padding:8px 0}.wheel{width:190px;height:190px;border-radius:50%;border:8px solid #ffc94d;background:conic-gradient(#ff2e93 0 45deg,#8b5cf6 45deg 90deg,#06b6d4 90deg 135deg,#22c55e 135deg 180deg,#f59e0b 180deg 225deg,#ef4444 225deg 270deg,#ec4899 270deg 315deg,#2563eb 315deg 360deg);display:grid;place-items:center;transition:transform 3.2s cubic-bezier(.15,.9,.25,1);box-shadow:0 22px 50px #ff2e9344}
+.wheel b{background:#170b2e;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:12px;text-align:center}
+.diceBox{font-size:54px;text-align:center;padding:12px;font-family:Fredoka}.quickRow{grid-template-columns:repeat(5,1fr)}
 </style></head><body>
 <div class="aurora"></div>
 <div class="shell">
@@ -240,6 +249,7 @@ input,select{font-size:13px}.menu button span:first-child{display:flex;align-ite
 <div class="secHead"><h3>Gift Shop</h3><span>Animated gifts</span></div>
 <div class="giftRail" id="giftRail2"></div>
 <div class="menu">
+<button onclick="showScreen('games')"><span data-ic="play">Games</span><span>›</span></button>
 <button onclick="showScreen('pk')"><span data-ic="swords">PK Battle</span><span>›</span></button>
 <button onclick="showScreen('agency')"><span data-ic="users">Agency System</span><span>›</span></button>
 <button onclick="showScreen('admin')"><span data-ic="shield">Admin Dashboard</span><span>›</span></button>
@@ -309,6 +319,19 @@ input,select{font-size:13px}.menu button span:first-child{display:flex;align-ite
 <div class="rowLine"><span>Real accounts & wallet</span><span class="pill">NEXT</span></div>
 <div class="rowLine"><span>UPI payment</span><span class="pill">KYC</span></div></div>
 <p class="small">Honest numbers only. This admin preview reads applications saved on this device; full multi-user admin opens with the backend.</p>
+</section>
+
+<!-- GAMES -->
+<section class="screen" id="screen-games">
+<div class="secHead"><h3>Games</h3><span>Win free coins</span></div>
+<div class="gameGrid" id="gameGrid"></div>
+<div class="adminCard" id="gamePlay"><h4>Lucky Spin</h4>
+<div class="wheelWrap"><div class="wheel" id="wheel"><b>MEW<br>SPIN</b></div></div>
+<p class="small" style="text-align:center">Win 5 to 100 free coins. One free spin, then watch ads for more.</p>
+<button class="btn" style="width:100%" onclick="spinWheel()">Spin Free</button>
+<div id="gameResult" style="text-align:center;font-weight:900;margin-top:12px"></div></div>
+<div class="ad"><b>Advertisement</b><div class="small">Watch an ad, get one extra spin</div></div>
+<p class="small">Games give app coins only — not cash, not crypto. No real-money gambling.</p>
 </section>
 </main>
 
@@ -399,7 +422,7 @@ star:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 
 sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'};
 function ic(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||ICONS.star)+'</svg>'}
 document.querySelectorAll('[data-ic]').forEach(e=>{e.insertAdjacentHTML('afterbegin',ic(e.dataset.ic))});
-document.getElementById('quickRow').innerHTML=[['swords','PK Battle','pk'],['users','Agency','agency'],['shield','Admin','admin'],['play','Reels','reels']].map(q=>'<button class="quickTile" onclick="showScreen(\''+q[2]+'\')"><i>'+ic(q[0])+'</i>'+q[1]+'</button>').join('');
+document.getElementById('quickRow').innerHTML=[['play','Games','games'],['swords','PK Battle','pk'],['users','Agency','agency'],['shield','Admin','admin'],['heart','Reels','reels']].map(q=>'<button class="quickTile" onclick="showScreen(\''+q[2]+'\')"><i>'+ic(q[0])+'</i>'+q[1]+'</button>').join('');
 let soundOn=localStorage.getItem('mewSound')!=='off';
 function renderSound(){document.getElementById('soundBtn').innerHTML=ic('volume');document.getElementById('soundBtn').style.opacity=soundOn?1:.4}
 function toggleSound(){soundOn=!soundOn;localStorage.setItem('mewSound',soundOn?'on':'off');renderSound();toast(soundOn?'Gift sound ON':'Gift sound OFF');if(soundOn)playGiftSound(100)}
@@ -417,5 +440,17 @@ function startPK(){if(pkInt)return toast('PK is already running');pkA=0;pkB=0;pk
 function endPK(){if(pkInt){clearInterval(pkInt);pkInt=null}renderPK();playGiftSound(2500);toast(pkA>pkB?'You win the PK Battle':pkB>pkA?'Opponent wins this PK':'PK Battle draw')}
 function applyAgency(){const n=document.getElementById('agencyName').value.trim(),o=document.getElementById('agencyOwner').value.trim(),h=document.getElementById('agencyHosts').value;if(!n||!o)return toast('Write agency name and your name');const list=JSON.parse(localStorage.getItem('mewAgencies')||'[]');list.push({n,o,h,at:new Date().toISOString()});localStorage.setItem('mewAgencies',JSON.stringify(list));renderAdmin();toast('Agency application submitted');showScreen('admin')}
 function renderAdmin(){const list=JSON.parse(localStorage.getItem('mewAgencies')||'[]');document.getElementById('admAgency').textContent=list.length;document.getElementById('admUsers').textContent=localStorage.getItem('mewName')?1:0;if(list.length)document.getElementById('admAgencyList').innerHTML=list.map(a=>'<div class="rowLine"><span><b></b><br><small></small></span><span class="pill">PENDING</span></div>').join(''),list.forEach((a,i)=>{const rows=document.querySelectorAll('#admAgencyList .rowLine');rows[i].querySelector('b').textContent=a.n;rows[i].querySelector('small').textContent=a.o+' • '+a.h+' hosts'})}
-document.querySelectorAll('[data-gic]').forEach(e=>{e.innerHTML=ic(e.dataset.gic)});renderSound();renderPK();renderAdmin();
+document.querySelectorAll('[data-gic]').forEach(e=>{e.innerHTML=ic(e.dataset.gic)});
+document.getElementById('gameGrid').innerHTML=[['sparkle','Lucky Spin','Win up to 100 coins','spin'],['star','Dice Roll','Guess the number','dice'],['gem','Coin Flip','Heads or tails','flip'],['swords','Rock Paper','Beat the computer','rps'],['heart','Scratch Card','Scratch & win','scratch'],['crown','Number Guess','1 to 10 lucky','guess']].map(g=>'<button class="gameCard" onclick="playGame(\''+g[3]+'\')"><i>'+ic(g[0])+'</i><b>'+g[1]+'</b><span>'+g[2]+'</span></button>').join('');
+let wheelDeg=0,spinsLeft=Number(localStorage.getItem('mewSpins')==null?1:localStorage.getItem('mewSpins'));
+function spinWheel(){if(spinsLeft<=0){toast('Free spin finished. Watch & Earn for more coins.');return}spinsLeft--;localStorage.setItem('mewSpins',spinsLeft);const prizes=[5,10,20,50,10,100,20,5];const i=Math.floor(Math.random()*8);wheelDeg+=1440+(i*45);document.getElementById('wheel').style.transform='rotate('+wheelDeg+'deg)';playGiftSound(500);setTimeout(()=>{coins+=prizes[i];renderCoins();playGiftSound(2500);document.getElementById('gameResult').textContent='You won '+prizes[i]+' coins';toast('+'+prizes[i]+' coins won')},3300)}
+function gameWin(n,msg){coins+=n;renderCoins();playGiftSound(n>20?2500:500);document.getElementById('gameResult').textContent=msg+' +'+n+' coins'}
+function playGame(kind){const box=document.getElementById('gameResult');document.getElementById('gamePlay').scrollIntoView({behavior:'smooth'});
+if(kind==='spin'){box.textContent='Tap Spin Free below';return}
+if(kind==='dice'){const d=1+Math.floor(Math.random()*6);box.innerHTML='<div class="diceBox">'+d+'</div>';if(d>=5)gameWin(d*2,'Dice '+d+'!');else{playGiftSound(50);box.innerHTML+='Dice '+d+' — try again'}return}
+if(kind==='flip'){const h=Math.random()<.5;box.textContent=h?'Heads':'Tails';if(h)gameWin(10,'Heads wins!');else playGiftSound(50);return}
+if(kind==='rps'){const opts=['Rock','Paper','Scissors'];const mine=opts[Math.floor(Math.random()*3)],cpu=opts[Math.floor(Math.random()*3)];box.textContent='You: '+mine+' vs Computer: '+cpu;if(mine!==cpu)gameWin(15,'Nice game!');return}
+if(kind==='scratch'){const n=[0,5,10,20,50][Math.floor(Math.random()*5)];if(n)gameWin(n,'Scratch card win!');else box.textContent='Scratch card: better luck next time';return}
+if(kind==='guess'){const n=1+Math.floor(Math.random()*10);box.textContent='Lucky number was '+n;if(n===7)gameWin(70,'Jackpot 7!');else if(n>7)gameWin(10,'High number!');return}}
+renderSound();renderPK();renderAdmin();
 </script></body></html>
