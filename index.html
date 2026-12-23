@@ -145,6 +145,13 @@ input,select{font-size:13px}.menu button span:first-child{display:flex;align-ite
 .wheelWrap{display:grid;place-items:center;padding:8px 0}.wheel{width:190px;height:190px;border-radius:50%;border:8px solid #ffc94d;background:conic-gradient(#ff2e93 0 45deg,#8b5cf6 45deg 90deg,#06b6d4 90deg 135deg,#22c55e 135deg 180deg,#f59e0b 180deg 225deg,#ef4444 225deg 270deg,#ec4899 270deg 315deg,#2563eb 315deg 360deg);display:grid;place-items:center;transition:transform 3.2s cubic-bezier(.15,.9,.25,1);box-shadow:0 22px 50px #ff2e9344}
 .wheel b{background:#170b2e;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:12px;text-align:center}
 .diceBox{font-size:54px;text-align:center;padding:12px;font-family:Fredoka}.quickRow{grid-template-columns:repeat(5,1fr)}
+
+.seatGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.seat{text-align:center;font-size:10.5px;color:#cdbcf5}.seat i{width:58px;height:58px;margin:0 auto 5px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff1c,#ffffff08);border:2px dashed #ff2e9377;font-style:normal}.seat i svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
+.msgRow{display:flex;gap:11px;align-items:center;padding:12px 2px;border-top:1px solid #ffffff14}.msgRow img{width:46px;height:46px;border-radius:50%;object-fit:cover}.msgRow b{font-size:13.5px}.msgRow span{display:block;font-size:11.5px;color:#cdbcf5}
+.callStage{position:relative;border-radius:24px;overflow:hidden;min-height:430px;background:linear-gradient(160deg,#2a0a4a,#0b0614)}.callStage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.callInfo{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.8));text-align:center}.callBtns{display:flex;justify-content:center;gap:14px;margin-top:12px}
+.filterRow{display:flex;gap:8px;overflow:auto;padding:4px 0 10px}.filterRow button{white-space:nowrap}
+.lbRow{display:flex;align-items:center;gap:11px;padding:11px 2px;border-top:1px solid #ffffff14;font-size:13px}.lbRow .rank{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#ffc94d,#f59e0b);color:#3a2400;font-weight:900}
 </style></head><body>
 <div class="aurora"></div>
 <div class="shell">
@@ -180,7 +187,7 @@ input,select{font-size:13px}.menu button span:first-child{display:flex;align-ite
 <section class="screen active" id="screen-home">
 <div class="search">⌕ <input placeholder="Search creators, rooms, #music"></div>
 <div class="marquee"><div><span>Rose 10</span><span>Cat Paw 50</span><span>Crown 500</span><span>Rocket 1,000</span><span>Diamond 2,500</span><span>Lion 10,000</span><span>Rose 10</span><span>Cat Paw 50</span><span>Crown 500</span><span>Rocket 1,000</span><span>Diamond 2,500</span><span>Lion 10,000</span></div></div><div class="stories" id="stories"></div>
-<div class="quickRow" id="quickRow"></div><article class="heroCard">
+<div class="quickRow" id="quickRow"></div><div class="quickRow" id="quickRow2"></div><article class="heroCard">
 <img class="bgimg" loading="eager" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=80" alt="Live concert">
 <div class="shade"></div><span class="liveTag">● LIVE</span><span class="viewTag">Rooms opening</span>
 <div class="heroBody"><h2>Tonight feels<br>alive here.</h2><p>No one is live yet — be the first creator and your room will shine here.</p>
@@ -333,6 +340,62 @@ input,select{font-size:13px}.menu button span:first-child{display:flex;align-ite
 <div class="ad"><b>Advertisement</b><div class="small">Watch an ad, get one extra spin</div></div>
 <p class="small">Games give app coins only — not cash, not crypto. No real-money gambling.</p>
 </section>
+
+<!-- MESSAGES -->
+<section class="screen" id="screen-messages">
+<div class="secHead"><h3>Messages</h3><span>Chats & groups</span></div>
+<div class="search">Search chats</div>
+<div class="adminCard"><h4>Interest Groups</h4>
+<div class="rowLine"><span>Music Lovers</span><button class="coinBtn" onclick="toast('Group opens with real accounts')">Join</button></div>
+<div class="rowLine"><span>Dance Party</span><button class="coinBtn" onclick="toast('Group opens with real accounts')">Join</button></div>
+<div class="rowLine"><span>Karaoke Night</span><button class="coinBtn" onclick="toast('Group opens with real accounts')">Join</button></div>
+<div class="rowLine"><span>Comedy Club</span><button class="coinBtn" onclick="toast('Group opens with real accounts')">Join</button></div></div>
+<div class="adminCard"><h4>Private Chats</h4><p class="small">No chats yet. Follow a creator and start a friendly chat when accounts open.</p></div>
+</section>
+
+<!-- VIDEO CALL -->
+<section class="screen" id="screen-call">
+<div class="secHead"><h3>Video Call</h3><span>1-to-1</span></div>
+<div class="filterRow" id="countryFilters"></div>
+<div class="callStage"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Video call">
+<span class="liveTag">VIDEO CALL</span><span class="viewTag">60 coins / min</span>
+<div class="callInfo"><b style="font-size:17px">Find a verified creator</b><p class="small">Camera preview works now. Real 1-to-1 calls open with the streaming server and verified accounts.</p>
+<div class="callBtns"><button class="btn" onclick="showScreen('live');startCamera()">Camera Preview</button><button class="btn glass" onclick="toast('Call matching opens with verified creators')">Start Call</button></div></div></div>
+<div class="adminCard"><h4>Call Safety</h4><div class="rowLine"><span>Verified creators only</span><span class="pill">ON</span></div><div class="rowLine"><span>Report & block in call</span><span class="pill">ON</span></div><div class="rowLine"><span>18+ only</span><span class="pill">ON</span></div></div>
+</section>
+
+<!-- PARTY -->
+<section class="screen" id="screen-party">
+<div class="secHead"><h3>Party Room</h3><span>Multi-guest live</span></div>
+<div class="banner"><h3>8 seats. One party.</h3><p>Host invites guests on stage. Gifts, music and PK inside the party.</p><button class="btn" onclick="showScreen('live');startCamera()">Create Party</button></div>
+<div class="adminCard"><h4>Guest Seats</h4><div class="seatGrid" id="seatGrid"></div></div>
+<div class="adminCard"><h4>Audio Party</h4><p class="small">Voice-only rooms for talk, singing and late-night chats. Camera off, mic on.</p><button class="btn glass" onclick="toast('Audio party opens with streaming server')">Join Audio Room</button></div>
+</section>
+
+<!-- EVENTS -->
+<section class="screen" id="screen-events">
+<div class="secHead"><h3>Events & Challenges</h3><span>Win rewards</span></div>
+<div class="banner"><h3>Monthly Diamond Challenge</h3><p>Creators collect diamonds from gifts. Top creators win bonus coins and front-page feature.</p><button class="btn" onclick="toast('Challenge starts with live rooms')">Join Challenge</button></div>
+<div class="adminCard"><h4>Daily Tasks</h4>
+<div class="rowLine"><span>Watch live 10 minutes</span><b>+20 coins</b></div>
+<div class="rowLine"><span>Send 3 gifts</span><b>+30 coins</b></div>
+<div class="rowLine"><span>Play 2 games</span><b>+15 coins</b></div>
+<div class="rowLine"><span>Daily check-in</span><b>+10 coins</b></div></div>
+<div class="adminCard"><h4>Creator Leaderboard</h4><div id="leaderboard"></div><p class="small">Real rankings appear when creators go live. No fake names.</p></div>
+<div class="adminCard"><h4>VIP Levels</h4>
+<div class="rowLine"><span>VIP 1 — special badge</span><b>1,000 coins</b></div>
+<div class="rowLine"><span>VIP 2 — entry effect</span><b>5,000 coins</b></div>
+<div class="rowLine"><span>VIP 3 — golden frame</span><b>20,000 coins</b></div></div>
+</section>
+
+<!-- WALLET -->
+<section class="screen" id="screen-wallet">
+<div class="secHead"><h3>My Wallet</h3><span>Coins & history</span></div>
+<div class="statGrid"><div class="statCard"><b id="walletCoins">0</b><span>MEW Coins</span></div><div class="statCard"><b>0</b><span>Diamonds earned</span></div></div>
+<div class="adminCard"><h4>Transaction History</h4><div class="rowLine"><span>No transactions yet</span><span class="pill">EMPTY</span></div></div>
+<button class="btn" style="width:100%" onclick="showScreen('profile')">Buy Coin Pack</button>
+<p class="small">Creator diamond withdrawal opens after payment KYC and minimum balance.</p>
+</section>
 </main>
 
 <nav class="bottomNav">
@@ -452,5 +515,11 @@ if(kind==='flip'){const h=Math.random()<.5;box.textContent=h?'Heads':'Tails';if(
 if(kind==='rps'){const opts=['Rock','Paper','Scissors'];const mine=opts[Math.floor(Math.random()*3)],cpu=opts[Math.floor(Math.random()*3)];box.textContent='You: '+mine+' vs Computer: '+cpu;if(mine!==cpu)gameWin(15,'Nice game!');return}
 if(kind==='scratch'){const n=[0,5,10,20,50][Math.floor(Math.random()*5)];if(n)gameWin(n,'Scratch card win!');else box.textContent='Scratch card: better luck next time';return}
 if(kind==='guess'){const n=1+Math.floor(Math.random()*10);box.textContent='Lucky number was '+n;if(n===7)gameWin(70,'Jackpot 7!');else if(n>7)gameWin(10,'High number!');return}}
+
+document.getElementById('quickRow2').innerHTML=[['heart','Messages','messages'],['mic','Video Call','call'],['users','Party','party'],['crown','Events','events'],['gem','Wallet','wallet']].map(q=>'<button class="quickTile" onclick="showScreen(\''+q[2]+'\')"><i>'+ic(q[0])+'</i>'+q[1]+'</button>').join('');
+document.getElementById('countryFilters').innerHTML=['All','India','Pakistan','Philippines','Vietnam','Indonesia','Nearby','Following'].map((c,i)=>'<button class="coinBtn" style="'+(i===0?'background:linear-gradient(135deg,#ff2e88,#7c3aed);border:0':'')+'" onclick="toast(\''+c+' creators\')">'+c+'</button>').join('');
+document.getElementById('seatGrid').innerHTML=Array.from({length:8},(_,i)=>'<div class="seat"><i>'+ic(i===0?'crown':'user')+'</i>'+(i===0?'Host':'Seat '+(i+1))+'</div>').join('');
+document.getElementById('leaderboard').innerHTML=[1,2,3].map(i=>'<div class="lbRow"><span class="rank">'+i+'</span><span>Waiting for first creator</span><span class="spacer"></span><b>0</b></div>').join('');
+const _rc=renderCoins;renderCoins=function(){_rc();const w=document.getElementById('walletCoins');if(w)w.textContent=coins.toLocaleString()};renderCoins();
 renderSound();renderPK();renderAdmin();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('installBtn');if(b)b.style.display='block'});function installApp(){if(deferredInstall){deferredInstall.prompt()}else toast('Browser menu se Add to Home Screen tap karo')}
 </script></body></html>
