@@ -1,132 +1,273 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MEW LIVE — Live, Laugh, Connect</title>
-<meta name="description" content="MEW LIVE is a free live-streaming and social video website. Watch live rooms, join audio rooms, send gifts, earn coins and meet creators.">
-<meta name="theme-color" content="#12071f">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23ff2e88'/><text x='50' y='63' font-size='42' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>M</text></svg>">
+<meta name="description" content="MEW LIVE — free live streaming, audio rooms, reels, gifts and creator earning in your browser.">
+<meta name="theme-color" content="#0b0316">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0d0518;color:#fff;overflow-x:hidden}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 15% -5%,#ff2e8866,transparent 60%),radial-gradient(900px 600px at 90% 0,#7c3aed66,transparent 60%),radial-gradient(700px 500px at 50% 110%,#06b6d455,transparent 60%),#0d0518}
-.wrap{max-width:1180px;margin:auto;padding:0 18px}
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:#12071fcc;border-bottom:1px solid #ffffff1f}
-.nav{display:flex;align-items:center;gap:18px;padding:13px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px;font-size:22px}
-.logoMark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#ff2e88,#7c3aed);box-shadow:0 10px 30px #ff2e8855}
-.links{display:flex;gap:18px;margin-left:12px;color:#e9d5ff;font-size:15px}.spacer{flex:1}
-.pill{border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer}
-.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff2e88,#7c3aed);box-shadow:0 12px 32px #ff2e8844}
-.btn.secondary{background:#ffffff18;border:1px solid #ffffff33;box-shadow:none}
-.hero{position:relative;border-radius:34px;overflow:hidden;margin:22px 0;padding:54px 34px;min-height:520px;display:flex;align-items:flex-end;background:linear-gradient(90deg,#12071fee 0%,#12071f99 48%,#12071f22),url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1600&q=80') center/cover;box-shadow:0 30px 80px #0008}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff1f;border:1px solid #ffffff33;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.dot{width:9px;height:9px;border-radius:50%;background:#ff3355;box-shadow:0 0 0 6px #ff335533;animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 2px #ff335533}}
-h1{font-size:clamp(42px,7vw,82px);line-height:.95;margin:18px 0 14px;max-width:760px}
-h1 span{background:linear-gradient(90deg,#ff7ab6,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(17px,2.4vw,22px);line-height:1.55;color:#f3e8ff;max-width:650px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stat{background:#ffffff17;border:1px solid #ffffff2b;backdrop-filter:blur(10px);border-radius:18px;padding:13px 16px;min-width:145px}.stat b{font-size:21px;display:block}.stat small{color:#e9d5ff}
-section{padding:34px 0}.head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
-h2{font-size:clamp(28px,4vw,42px);margin:0}.sub{color:#d8b4fe;line-height:1.55;max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{position:relative;border-radius:26px;overflow:hidden;min-height:300px;background:#1e1033;border:1px solid #ffffff22;box-shadow:0 20px 50px #0006}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}.card:hover img{transform:scale(1.06)}
-.card .shade{position:absolute;inset:0;background:linear-gradient(transparent 35%,#090313e8)}
-.card .body{position:absolute;left:0;right:0;bottom:0;padding:18px}.tag{display:inline-block;background:#ff2e88;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:900}
-.card h3{margin:10px 0 5px;font-size:23px}.card p{margin:0;color:#e9d5ff;line-height:1.45}
-.panel{background:linear-gradient(160deg,#ffffff17,#ffffff08);border:1px solid #ffffff26;border-radius:28px;padding:24px;box-shadow:0 24px 60px #0005}
-.empty{text-align:center;padding:42px 20px;border:1.5px dashed #ffffff38;border-radius:26px;background:#ffffff0d}.empty h3{font-size:27px;margin:8px 0}.empty p{color:#e9d5ff}
-.liveBox{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
-video{width:100%;aspect-ratio:16/10;background:#05020c;border-radius:24px;object-fit:cover;border:1px solid #ffffff2b}
-input,select{width:100%;background:#0d0518;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:13px 14px;margin:7px 0 13px}
-label{font-size:14px;color:#e9d5ff;font-weight:700}
-.coinRow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffff12;border:1px solid #ffffff24;border-radius:18px;padding:15px;margin:11px 0}
-.price{font-size:24px;font-weight:900}.small{font-size:13px;color:#d8b4fe;line-height:1.5}
-.gifts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.gift{background:#ffffff12;border:1px solid #ffffff24;border-radius:22px;padding:18px 10px;text-align:center;cursor:pointer;transition:.25s}.gift:hover{transform:translateY(-4px);border-color:#ff7ab6}
-.gift .icon{font-size:38px}.gift b{display:block;margin:8px 0 3px}.gift span{color:#f9a8d4;font-size:13px;font-weight:800}
-.adSlot{min-height:120px;display:grid;place-items:center;text-align:center;border:1.5px dashed #f9a8d466;background:#ff2e8812;border-radius:24px;color:#fbcfe8;padding:20px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.step{background:#ffffff10;border:1px solid #ffffff22;border-radius:24px;padding:20px}.num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ff2e88,#7c3aed);font-weight:900}
-footer{border-top:1px solid #ffffff22;padding:34px 0 96px;color:#d8b4fe}.bottomNav{display:none}
-.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#fff;color:#1e1033;font-weight:800;border-radius:999px;padding:13px 18px;z-index:99;transition:.3s;box-shadow:0 18px 50px #0008;max-width:92vw;text-align:center}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#07020f;color:#fff;overflow-x:hidden}
+button,input{font:inherit}a{color:inherit;text-decoration:none}
+.aurora{position:fixed;inset:-20%;z-index:-2;background:
+radial-gradient(42% 34% at 18% 12%,#ff2e8877,transparent 65%),
+radial-gradient(40% 36% at 86% 8%,#7c3aed88,transparent 65%),
+radial-gradient(36% 32% at 72% 88%,#06b6d466,transparent 65%),
+radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3%,2%) scale(1.06) rotate(2deg)}}
+.shell{max-width:1220px;margin:auto;padding:18px;display:grid;grid-template-columns:1fr 430px;gap:34px;align-items:center;min-height:100vh}
+.pitch h1{font-size:clamp(48px,7vw,92px);line-height:.92;margin:16px 0}
+.pitch h1 span{background:linear-gradient(92deg,#ff5da2,#c4b5fd 45%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pitch p{font-size:20px;line-height:1.6;color:#eadcff;max-width:620px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:999px;background:#ffffff16;border:1px solid #ffffff2e;font-weight:800;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:#ff3355;box-shadow:0 0 0 6px #ff335533;animation:pulse 1.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 2px #ff335533}}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:28px;max-width:640px}
+.feat{background:#ffffff10;border:1px solid #ffffff20;border-radius:22px;padding:17px;backdrop-filter:blur(14px)}
+.feat b{display:block;font-size:17px;margin-bottom:5px}.feat span{color:#dcc7ff;font-size:14px;line-height:1.45}
+.phone{width:min(430px,100%);height:min(880px,calc(100vh - 28px));min-height:640px;margin:auto;background:#0d0519;border:1px solid #ffffff30;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 42px 110px #000c,0 0 0 10px #ffffff08,0 0 80px #ff2e8840;display:flex;flex-direction:column}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:112px;height:24px;background:#05020c;border-radius:999px;z-index:30}
+.appHead{padding:42px 18px 10px;display:flex;align-items:center;gap:11px;z-index:5}
+.avatar{width:46px;height:46px;border-radius:50%;padding:2px;background:conic-gradient(from 40deg,#ff2e88,#f59e0b,#7c3aed,#06b6d4,#ff2e88)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #0d0519}
+.logo{font-size:23px;font-weight:950;letter-spacing:.4px}.logo em{font-style:normal;color:#ff5da2}
+.headSub{font-size:12px;color:#cbb4f5}.spacer{flex:1}
+.coinBtn,.iconBtn{border:1px solid #ffffff2c;background:#ffffff13;color:#fff;border-radius:999px;padding:9px 12px;font-weight:850;cursor:pointer;backdrop-filter:blur(10px)}
+.iconBtn{width:42px;height:42px;padding:0;font-size:18px}
+.screens{flex:1;overflow-y:auto;scrollbar-width:none;padding:4px 16px 104px}.screens::-webkit-scrollbar{display:none}
+.screen{display:none;animation:screenIn .38s ease}.screen.active{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.99)}}
+.search{display:flex;gap:9px;align-items:center;background:#ffffff12;border:1px solid #ffffff20;border-radius:999px;padding:12px 15px;color:#dcc7ff;margin:8px 0 16px}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff}.search input::placeholder{color:#bda6e8}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}.stories::-webkit-scrollbar{display:none}
+.story{text-align:center;min-width:68px;font-size:12px;color:#eadcff;cursor:pointer}
+.ring{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(from 20deg,#ff2e88,#f59e0b,#7c3aed,#06b6d4,#ff2e88);margin-bottom:6px;transition:.25s}.story:hover .ring{transform:scale(1.07) rotate(4deg)}
+.ring img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #0d0519;display:block}
+.heroCard{position:relative;height:430px;border-radius:34px;overflow:hidden;box-shadow:0 26px 60px #0009;border:1px solid #ffffff2a}
+.heroCard img.bgimg,.roomCard img,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ken 12s ease-in-out infinite alternate}
+@keyframes ken{to{transform:scale(1.12) translateY(-8px)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#09031322 25%,#090313d9 78%,#090313f2)}
+.liveTag{position:absolute;top:16px;left:16px;background:linear-gradient(135deg,#ff1744,#ff2e88);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:950;letter-spacing:.8px;box-shadow:0 10px 26px #ff174466}
+.viewTag{position:absolute;top:16px;right:16px;background:#00000066;backdrop-filter:blur(8px);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800}
+.heroBody{position:absolute;left:18px;right:18px;bottom:18px}
+.heroBody h2{font-size:34px;line-height:1.02;margin:0 0 8px}.heroBody p{color:#eadcff;line-height:1.45;margin:0 0 15px}
+.btn{border:0;border-radius:999px;padding:13px 19px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff2e88,#7c3aed);box-shadow:0 14px 34px #ff2e8850;transition:.2s}.btn:active{transform:scale(.96)}
+.btn.glass{background:#ffffff1c;border:1px solid #ffffff35;box-shadow:none;backdrop-filter:blur(10px)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.secHead{display:flex;justify-content:space-between;align-items:end;margin:24px 2px 13px}.secHead h3{margin:0;font-size:22px}.secHead span{color:#ff8fbf;font-size:13px;font-weight:800;cursor:pointer}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.roomCard{position:relative;height:238px;border-radius:27px;overflow:hidden;border:1px solid #ffffff24;cursor:pointer;box-shadow:0 18px 42px #0007}
+.roomCard .body{position:absolute;left:13px;right:13px;bottom:13px}.roomCard h4{margin:7px 0 3px;font-size:18px}.roomCard p{margin:0;color:#e6d5ff;font-size:12px;line-height:1.35}
+.miniTag{display:inline-block;background:#ff2e88;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:950;letter-spacing:.6px}
+.banner{position:relative;overflow:hidden;border-radius:28px;padding:20px;background:linear-gradient(135deg,#ff2e88,#7c3aed 55%,#06b6d4);box-shadow:0 22px 50px #7c3aed55}
+.banner:after{content:"🪙";position:absolute;right:8px;top:-22px;font-size:105px;opacity:.24;transform:rotate(16deg)}
+.banner h3{font-size:25px;margin:0 0 6px}.banner p{margin:0 0 14px;color:#fff3; color:#ffe4f1;line-height:1.45;max-width:280px}
+.banner .btn{background:#fff;color:#6d28d9;box-shadow:none}
+.giftRail{display:flex;gap:11px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.giftRail::-webkit-scrollbar{display:none}
+.gift{min-width:92px;text-align:center;background:linear-gradient(165deg,#ffffff1a,#ffffff08);border:1px solid #ffffff24;border-radius:24px;padding:15px 8px;cursor:pointer;transition:.22s}.gift:hover{transform:translateY(-5px);border-color:#ff8fbf}
+.gift .ic{font-size:38px;filter:drop-shadow(0 10px 16px #0008)}.gift b{display:block;margin:7px 0 2px;font-size:13px}.gift span{color:#f9a8d4;font-size:11px;font-weight:850}
+.ad{border:1.5px dashed #f9a8d466;background:#ff2e8810;border-radius:24px;padding:18px;text-align:center;color:#fbcfe8}
+.small{font-size:12.5px;color:#cbb4f5;line-height:1.5}
+.liveStage{position:relative;height:560px;border-radius:34px;overflow:hidden;background:#05020c;border:1px solid #ffffff2a}
+.liveStage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.liveStage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.chat{position:absolute;left:14px;right:74px;bottom:86px;display:flex;flex-direction:column;gap:8px}
+.bubble{align-self:flex-start;background:#00000055;backdrop-filter:blur(10px);border:1px solid #ffffff22;border-radius:16px;padding:9px 12px;font-size:13px;max-width:92%}
+.bubble b{color:#ff8fbf}
+.liveActions{position:absolute;right:13px;bottom:92px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.round{width:50px;height:50px;border-radius:50%;border:1px solid #ffffff35;background:#00000055;backdrop-filter:blur(10px);color:#fff;font-size:21px;cursor:pointer}
+.liveBar{position:absolute;left:13px;right:13px;bottom:14px;display:flex;gap:9px}
+.liveBar input{flex:1;background:#00000066;border:1px solid #ffffff35;color:#fff;border-radius:999px;padding:13px 16px;outline:0;backdrop-filter:blur(10px)}
+.heart{position:absolute;bottom:150px;right:28px;font-size:27px;pointer-events:none;animation:floatUp 2.4s ease-out forwards;z-index:8}
+@keyframes floatUp{to{transform:translateY(-260px) translateX(-34px) rotate(-16deg) scale(1.35);opacity:0}}
+.reel{position:relative;height:600px;border-radius:34px;overflow:hidden;margin-bottom:16px;border:1px solid #ffffff2a;box-shadow:0 24px 56px #0008}
+.reel .body{position:absolute;left:17px;right:76px;bottom:18px}.reel h3{font-size:27px;margin:8px 0}.reel p{color:#eadcff;line-height:1.45}
+.reelActions{position:absolute;right:13px;bottom:20px;display:flex;flex-direction:column;gap:13px;align-items:center;font-size:11px;font-weight:800}
+.profileTop{text-align:center;padding:18px 0 8px}.profileTop .avatar{width:104px;height:104px;margin:auto}
+.profileTop h2{margin:13px 0 4px}.level{height:10px;background:#ffffff18;border-radius:999px;overflow:hidden;margin:14px 0}.level i{display:block;height:100%;width:38%;background:linear-gradient(90deg,#ff2e88,#f59e0b,#06b6d4);border-radius:999px}
+.menu{display:grid;gap:11px;margin-top:16px}.menu button{display:flex;justify-content:space-between;align-items:center;background:#ffffff10;border:1px solid #ffffff20;color:#fff;border-radius:20px;padding:16px;font-weight:800;cursor:pointer;text-align:left}
+.pack{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(160deg,#ffffff17,#ffffff07);border:1px solid #ffffff24;border-radius:22px;padding:16px;margin:11px 0}
+.pack .price{font-size:23px;font-weight:950}
+.bottomNav{position:absolute;left:13px;right:13px;bottom:13px;z-index:40;display:flex;justify-content:space-around;align-items:center;background:#170a2bd9;backdrop-filter:blur(18px);border:1px solid #ffffff2c;border-radius:28px;padding:9px 6px;box-shadow:0 22px 50px #000a}
+.navBtn{background:none;border:0;color:#cbb4f5;font-size:11px;font-weight:800;cursor:pointer;padding:4px 8px;border-radius:16px}.navBtn b{display:block;font-size:20px;color:#fff;margin-bottom:2px}
+.navBtn.active{color:#ff8fbf}.navBtn.active b{color:#ff5da2}
+.goBtn{width:62px;height:62px;border-radius:50%;border:4px solid #2a1247;background:linear-gradient(135deg,#ff2e88,#7c3aed);color:#fff;font-size:25px;font-weight:950;cursor:pointer;box-shadow:0 16px 38px #ff2e8877;transform:translateY(-16px);animation:goPulse 2s infinite}
+@keyframes goPulse{50%{box-shadow:0 16px 48px #ff2e88bb,0 0 0 10px #ff2e8822}}
+.modal{position:fixed;inset:0;background:#05020ccc;z-index:90;display:none;place-items:center;padding:18px}.modal.open{display:grid}
+.modalCard{width:min(480px,100%);background:linear-gradient(165deg,#251040,#12071f);border:1px solid #ffffff30;border-radius:30px;padding:26px;box-shadow:0 34px 90px #000}
+.modalCard input,.modalCard select{width:100%;background:#07020f;border:1px solid #ffffff30;color:#fff;border-radius:15px;padding:13px;margin:7px 0 13px}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,18px);opacity:0;background:#fff;color:#21103d;font-weight:900;border-radius:999px;padding:13px 18px;z-index:99;transition:.3s;pointer-events:none;max-width:92vw;text-align:center;box-shadow:0 20px 50px #0009}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.modal{position:fixed;inset:0;background:#05020ccc;z-index:80;display:none;place-items:center;padding:18px}.modal.open{display:grid}
-.modalCard{width:min(520px,100%);background:#1b0b30;border:1px solid #ffffff30;border-radius:28px;padding:26px;box-shadow:0 30px 90px #000}
-@media(max-width:900px){.links{display:none}.grid{grid-template-columns:repeat(2,1fr)}.grid3,.steps{grid-template-columns:1fr 1fr}.liveBox{grid-template-columns:1fr}.gifts{grid-template-columns:repeat(3,1fr)}.hero{padding:38px 22px;min-height:560px}}
-@media(max-width:560px){.grid,.grid3,.steps{grid-template-columns:1fr}.card{min-height:260px}.nav .pill{display:none}.bottomNav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#1b0b30e8;backdrop-filter:blur(16px);border:1px solid #ffffff2b;border-radius:24px;padding:9px;justify-content:space-around}.bottomNav a{font-size:12px;text-align:center;color:#e9d5ff}.bottomNav b{display:block;font-size:19px;color:#fff}}
-</style></head><body><div class="bg"></div>
-<header><div class="wrap nav"><a class="logo" href="#top"><span class="logoMark">M</span>MEW&nbsp;LIVE</a>
-<nav class="links"><a href="#discover">Discover</a><a href="#live">Live</a><a href="#gifts">Gifts</a><a href="#earn">Earn</a><a href="#safety">Safety</a></nav>
-<div class="spacer"></div><button class="pill" id="coinPill">🪙 0 Coins</button><button class="btn" onclick="openJoin()">Join Free</button></div></header>
-<main class="wrap" id="top">
-<section class="hero"><div>
-<div class="eyebrow"><span class="dot"></span> Free live-streaming website • No app download</div>
+@media(max-width:900px){.shell{grid-template-columns:1fr;padding:0}.pitch{display:none}.phone{width:100%;height:100dvh;min-height:100dvh;border-radius:0;border:0;box-shadow:none}}
+</style></head><body>
+<div class="aurora"></div>
+<div class="shell">
+<section class="pitch">
+<div class="badge"><span class="dot"></span> MEW LIVE WEBSITE • FREE TO JOIN</div>
 <h1>Live, Laugh,<br><span>Connect.</span></h1>
-<p class="lead">Watch live rooms, join audio conversations, send beautiful gifts, earn free coins and support creators — directly from your phone or computer browser.</p>
-<div class="actions"><button class="btn" onclick="document.querySelector('#live').scrollIntoView({behavior:'smooth'})">▶ Start Watching</button>
-<button class="btn secondary" onclick="startCamera()">🎥 Go Live</button>
-<button class="btn secondary" onclick="document.querySelector('#gifts').scrollIntoView({behavior:'smooth'})">🎁 Send a Gift</button></div>
-<div class="stats"><div class="stat"><b>Free</b><small>Join and watch</small></div><div class="stat"><b>UPI Ready</b><small>Coin packs coming</small></div><div class="stat"><b>18+</b><small>Safe community</small></div><div class="stat"><b>Any Device</b><small>Phone, tablet, PC</small></div></div>
-</div></section>
-<section id="discover"><div class="head"><div><h2>Discover Rooms</h2><p class="sub">Choose your mood. Real rooms will appear here when creators go live — no fake viewers, no fake creators.</p></div></div>
-<div class="grid">
-<article class="card"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80" alt="Music"><div class="shade"></div><div class="body"><span class="tag">MUSIC</span><h3>Music &amp; Karaoke</h3><p>Sing, request songs and battle live.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Friends talking"><div class="shade"></div><div class="body"><span class="tag">TALK</span><h3>Talk &amp; Friends</h3><p>Friendly rooms and real conversations.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=900&q=80" alt="Dance"><div class="shade"></div><div class="body"><span class="tag">DANCE</span><h3>Dance &amp; Talent</h3><p>Show your talent to the world.</p></div></article>
-<article class="card"><img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=80" alt="Audio room"><div class="shade"></div><div class="body"><span class="tag">AUDIO</span><h3>Audio Rooms</h3><p>Voice rooms when camera is off.</p></div></article>
-</div></section>
-<section id="live"><div class="head"><div><h2>Live Now</h2><p class="sub">This is the real live area. When a creator starts streaming, their room will show here.</p></div><button class="btn" onclick="startCamera()">Go Live</button></div>
-<div class="liveBox"><div class="panel"><video id="preview" autoplay muted playsinline></video>
-<div class="actions"><button class="btn" onclick="startCamera()">Turn Camera On</button><button class="btn secondary" onclick="stopCamera()">Turn Off</button></div>
-<p class="small">Camera preview works in your browser. Public streaming to viewers will open after the free streaming server is connected.</p></div>
-<div><div class="empty"><div style="font-size:52px">📺</div><h3>No one is live yet</h3><p>Be the first creator today. Your live room will appear here for everyone.</p><button class="btn" onclick="openJoin()">Create Free Account</button></div>
-<div class="adSlot" style="margin-top:16px"><div><b>Advertisement</b><br><span class="small">Ad space — Monetag / AdSense ready</span></div></div></div></div></section>
-<section id="gifts"><div class="head"><div><h2>Gifts &amp; Coins</h2><p class="sub">People buy MEW Coins first, then send gifts in live rooms. Free coins can also be earned by watching ads and daily check-in.</p></div></div>
-<div class="gifts" id="giftGrid"></div>
-<div class="grid3" style="margin-top:18px">
-<div class="panel"><h3>Coin Packs</h3>
-<div class="coinRow"><div><b>100 Coins</b><div class="small">Starter pack</div></div><div class="price">₹49</div></div>
-<div class="coinRow"><div><b>550 Coins</b><div class="small">Popular pack</div></div><div class="price">₹199</div></div>
-<div class="coinRow"><div><b>1,500 Coins</b><div class="small">Creator supporter</div></div><div class="price">₹499</div></div>
+<p>A stylish live-streaming app in your browser. Watch rooms, join audio chats, send animated gifts, earn free coins and support creators — no download needed.</p>
+<div class="feats">
+<div class="feat"><b>🎥 Live Rooms</b><span>Music, dance, talk, comedy and karaoke rooms.</span></div>
+<div class="feat"><b>🎁 Animated Gifts</b><span>Buy coin packs with UPI and send gifts live.</span></div>
+<div class="feat"><b>🪙 Watch &amp; Earn</b><span>Earn free coins from ads and daily rewards.</span></div>
+<div class="feat"><b>🛡️ Safe 18+</b><span>No fake viewers. Report and block controls.</span></div>
+</div>
+</section>
+
+<div class="phone" id="app">
+<div class="notch"></div>
+<header class="appHead">
+<div class="avatar"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80" alt="Profile"></div>
+<div><div class="logo">MEW <em>LIVE</em></div><div class="headSub" id="helloText">Live • Laugh • Connect</div></div>
+<div class="spacer"></div>
+<button class="coinBtn" id="coinBtn" onclick="showScreen('profile')">🪙 0</button>
+<button class="iconBtn" onclick="toast('No new notifications')">🔔</button>
+</header>
+
+<main class="screens" id="screens">
+<!-- HOME -->
+<section class="screen active" id="screen-home">
+<div class="search">⌕ <input placeholder="Search creators, rooms, #music"></div>
+<div class="stories" id="stories"></div>
+<article class="heroCard">
+<img class="bgimg" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=80" alt="Live concert">
+<div class="shade"></div><span class="liveTag">● LIVE</span><span class="viewTag">👁 Rooms opening</span>
+<div class="heroBody"><h2>Tonight feels<br>alive here.</h2><p>No one is live yet — be the first creator and your room will shine here.</p>
+<div class="row"><button class="btn" onclick="showScreen('live');startCamera()">🎥 Go Live</button><button class="btn glass" onclick="showScreen('discover')">Explore Rooms</button></div></div>
+</article>
+<div class="secHead"><h3>Trending Rooms</h3><span onclick="showScreen('discover')">See all ›</span></div>
+<div class="rooms" id="homeRooms"></div>
+<div class="secHead"><h3>Send a Gift</h3><span onclick="showScreen('profile')">Buy coins ›</span></div>
+<div class="giftRail" id="giftRail"></div>
+<div class="banner" style="margin-top:18px"><h3>Watch &amp; Earn Coins</h3><p>Watch, enjoy and collect free MEW Coins every day.</p><button class="btn" onclick="earnCoin()">Start Earning</button></div>
+<div class="ad" style="margin-top:16px"><b>Advertisement</b><div class="small">Ad space — Monetag / AdSense ready</div></div>
+</section>
+
+<!-- DISCOVER -->
+<section class="screen" id="screen-discover">
+<div class="search">⌕ <input placeholder="Search #dance #karaoke #talk"></div>
+<div class="row" id="chips"></div>
+<div class="secHead"><h3>Discover</h3><span>Fresh rooms</span></div>
+<div class="rooms" id="discoverRooms"></div>
+<div class="banner" style="margin-top:18px"><h3>PK Battle Arena</h3><p>Two creators. One stage. Gifts decide the winner.</p><button class="btn" onclick="toast('PK Battle opens with live streaming server')">Enter Arena</button></div>
+<div class="secHead"><h3>Audio Rooms</h3><span>Voice only</span></div>
+<div class="rooms" id="audioRooms"></div>
+</section>
+
+<!-- LIVE -->
+<section class="screen" id="screen-live">
+<div class="liveStage" id="liveStage">
+<img class="poster" id="livePoster" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1000&q=80" alt="Live stage">
+<video id="preview" autoplay muted playsinline style="display:none"></video>
+<div class="shade"></div><span class="liveTag">● LIVE</span><span class="viewTag">👁 0 watching</span>
+<div class="chat" id="chatBox">
+<div class="bubble"><b>MEW LIVE</b> Welcome! Be kind and enjoy ❤️</div>
+<div class="bubble"><b>System</b> Camera preview is ready. Public streaming opens soon.</div>
+</div>
+<div class="liveActions">
+<button class="round" onclick="burstHearts()">❤️</button>
+<button class="round" onclick="showScreen('profile')">🎁</button>
+<button class="round" onclick="toast('Share link copied soon')">↗</button>
+</div>
+<div class="liveBar"><input id="chatInput" placeholder="Say something nice…" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn" onclick="startCamera()">🎥 Camera On</button><button class="btn glass" onclick="stopCamera()">Camera Off</button><button class="btn glass" onclick="burstHearts()">Send Hearts</button></div>
+<p class="small">Honest status: camera preview works now. Viewers will join after the free streaming server is connected.</p>
+</section>
+
+<!-- REELS -->
+<section class="screen" id="screen-reels">
+<div id="reelsBox"></div>
+<div class="ad"><b>Advertisement</b><div class="small">One ad after every 5 reels</div></div>
+</section>
+
+<!-- PROFILE -->
+<section class="screen" id="screen-profile">
+<div class="profileTop">
+<div class="avatar"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80" alt="Profile"></div>
+<h2 id="profileName">Guest User</h2><div class="small">Level 1 • New Creator • 18+</div>
+<div class="level"><i></i></div>
+<div class="row" style="justify-content:center"><button class="btn" onclick="openJoin()">Join Free</button><button class="btn glass" onclick="earnCoin()">Earn Coins</button></div>
+</div>
+<div class="secHead"><h3>Coin Packs</h3><span>UPI / Card</span></div>
+<div class="pack"><div><b>🪙 100 Coins</b><div class="small">Starter pack</div></div><div class="price">₹49</div></div>
+<div class="pack"><div><b>🪙 550 Coins</b><div class="small">Popular pack</div></div><div class="price">₹199</div></div>
+<div class="pack"><div><b>🪙 1,500 Coins</b><div class="small">Creator supporter</div></div><div class="price">₹499</div></div>
 <button class="btn" style="width:100%" onclick="buyCoins()">Buy with UPI / Card</button>
-<p class="small">Payment opens after Razorpay/Cashfree KYC approval. No money is charged on this page today.</p></div>
-<div class="panel"><h3>How buying works</h3><p class="small">1. Choose a coin pack<br>2. Pay by UPI, card or netbanking<br>3. Coins add to your wallet<br>4. Send gifts in any live room<br>5. Creator receives gift points</p><button class="btn secondary" onclick="toast('UPI, cards and netbanking will open after payment approval')">Payment Options</button></div>
-<div class="panel"><h3>Free Coins</h3><p class="small">Watch ads, complete daily check-in and join events to earn free MEW Coins. Free coins are app points only.</p><button class="btn" onclick="earnCoin()">Watch &amp; Earn</button><p class="small">Earn 1 coin for every minute watched, up to 300/day.</p></div>
-</div></section>
-<section id="earn"><div class="head"><div><h2>Creator Earning</h2><p class="sub">Creators can earn from gifts and website ads. Earnings depend on real viewers and advertisers — never guaranteed.</p></div></div>
-<div class="steps">
-<div class="step"><div class="num">1</div><h3>Go Live</h3><p class="small">Create your free creator profile and start a room.</p></div>
-<div class="step"><div class="num">2</div><h3>Get Gifts</h3><p class="small">Viewers send coins and gifts during your live.</p></div>
-<div class="step"><div class="num">3</div><h3>Ads Run</h3><p class="small">Website ads support free watching and rewards.</p></div>
-<div class="step"><div class="num">4</div><h3>Withdraw</h3><p class="small">Payout by bank/UPI after KYC and minimum balance.</p></div>
-</div></section>
-<section><div class="adSlot"><div><b>Advertisement</b><br><span class="small">Responsive banner ad space</span></div></div></section>
-<section id="safety"><div class="panel"><h2>Safe &amp; Honest</h2>
-<p class="sub">MEW LIVE is for adults 18+. No fake viewers, no fake gifts and no guaranteed income. Report or block anyone who breaks the rules. Never share your password, OTP or bank PIN with anyone.</p>
-<div class="actions"><button class="btn secondary" onclick="toast('Report system will open with creator accounts')">Report</button><button class="btn secondary" onclick="toast('Privacy: we never sell your personal data')">Privacy</button><button class="btn secondary" onclick="toast('Terms: be respectful, no abuse, no scams')">Terms</button></div>
-</div></section></main>
-<footer><div class="wrap"><b>MEW LIVE</b> — Live, Laugh, Connect.<br><span class="small">Free website • Made for creators and viewers • Contact: kankanmanisharma66@gmail.com</span></div></footer>
-<nav class="bottomNav"><a href="#top"><b>⌂</b>Home</a><a href="#discover"><b>◎</b>Discover</a><a href="#live"><b>●</b>Live</a><a href="#gifts"><b>🎁</b>Gifts</a><a href="#earn"><b>🪙</b>Earn</a></nav>
-<div class="modal" id="joinModal"><div class="modalCard"><h2>Join MEW LIVE</h2><p class="sub">Create your free profile on this device.</p>
-<label>Your name</label><input id="joinName" placeholder="Example: Priya">
-<label>I am</label><select id="joinType"><option>Viewer</option><option>Creator</option></select>
-<label><input type="checkbox" id="ageCheck" style="width:auto"> I am 18 years or older</label>
-<div class="actions"><button class="btn" onclick="saveJoin()">Join Free</button><button class="btn secondary" onclick="closeJoin()">Close</button></div></div></div>
+<p class="small">Payment opens after Razorpay/Cashfree KYC approval. No money is charged today.</p>
+<div class="secHead"><h3>Gift Shop</h3><span>Animated gifts</span></div>
+<div class="giftRail" id="giftRail2"></div>
+<div class="menu">
+<button onclick="toast('Creator earning opens with live rooms')"><span>💰 Creator Earning</span><span>›</span></button>
+<button onclick="toast('Daily check-in: watch 2 ads, get 10 coins')"><span>🎁 Daily Check-in</span><span>›</span></button>
+<button onclick="toast('Lucky Spin: 10 ads = 1 spin')"><span>🎡 Lucky Spin</span><span>›</span></button>
+<button onclick="toast('Report and block keep MEW LIVE safe')"><span>🛡️ Safety &amp; Report</span><span>›</span></button>
+<button onclick="toast('Privacy: we never sell your personal data')"><span>🔒 Privacy &amp; Terms</span><span>›</span></button>
+</div>
+</section>
+</main>
+
+<nav class="bottomNav">
+<button class="navBtn active" data-nav="home" onclick="showScreen('home')"><b>⌂</b>Home</button>
+<button class="navBtn" data-nav="discover" onclick="showScreen('discover')"><b>◎</b>Discover</button>
+<button class="goBtn" onclick="showScreen('live');startCamera()" aria-label="Go live">＋</button>
+<button class="navBtn" data-nav="reels" onclick="showScreen('reels')"><b>▣</b>Reels</button>
+<button class="navBtn" data-nav="profile" onclick="showScreen('profile')"><b>◉</b>Profile</button>
+</nav>
+</div>
+</div>
+
+<div class="modal" id="joinModal"><div class="modalCard">
+<h2 style="margin-top:0">Join MEW LIVE ✨</h2><p class="small">Create your free profile on this device.</p>
+<label class="small">Your name</label><input id="joinName" placeholder="Example: Priya">
+<label class="small">I am</label><select id="joinType"><option>Viewer</option><option>Creator</option></select>
+<label class="small"><input type="checkbox" id="ageCheck" style="width:auto"> I am 18 years or older</label>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="saveJoin()">Join Free</button><button class="btn glass" onclick="closeJoin()">Close</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
+
 <script>
-const gifts=[['🌹','Rose',10],['🐾','Cat Paw',50],['❤️','Heart',100],['🎤','Mic',250],['👑','Crown',500],['🚀','Rocket',1000],['💎','Diamond',2500],['🏰','Castle',5000],['🦁','Lion',10000],['🌌','Galaxy',25000],['🏆','Trophy',50000],['👑','MEW King',100000]];
+const img={
+music:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80',
+talk:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80',
+dance:'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80',
+audio:'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80',
+comedy:'https://images.unsplash.com/photo-1527224538127-2104bb71c51b?auto=format&fit=crop&w=800&q=80',
+karaoke:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
+party:'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80',
+stage:'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=80'};
+const cats=[['Music',img.music,'Sing & request songs'],['Talk',img.talk,'Real friendly chats'],['Dance',img.dance,'Show your moves'],['Comedy',img.comedy,'Laugh together'],['Karaoke',img.karaoke,'Battle with songs'],['Party',img.party,'Celebrate live']];
+const gifts=[['🌹','Rose',10],['🐾','Cat Paw',50],['❤️','Heart',100],['🎤','Mic',250],['👑','Crown',500],['🚀','Rocket',1000],['💎','Diamond',2500],['🏰','Castle',5000],['🦁','Lion',10000],['🌌','Galaxy',25000]];
 let coins=Number(localStorage.getItem('mewCoins')||0);
-function renderCoins(){document.getElementById('coinPill').textContent='🪙 '+coins.toLocaleString()+' Coins';localStorage.setItem('mewCoins',coins)}
-document.getElementById('giftGrid').innerHTML=gifts.map(g=>'<div class="gift" onclick="sendGift(\''+g[1]+'\','+g[2]+')"><div class="icon">'+g[0]+'</div><b>'+g[1]+'</b><span>'+g[2].toLocaleString()+' coins</span></div>').join('');
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
-function sendGift(name,cost){if(coins<cost){toast('Not enough coins. Buy a pack or earn free coins.');return}coins-=cost;renderCoins();toast(name+' gift sent 🎁')}
+function renderCoins(){document.getElementById('coinBtn').textContent='🪙 '+coins.toLocaleString();localStorage.setItem('mewCoins',coins)}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
+function showScreen(name){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById('screen-'+name).classList.add('active');
+document.querySelectorAll('.navBtn').forEach(b=>b.classList.toggle('active',b.dataset.nav===name));
+document.getElementById('screens').scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('stories').innerHTML=cats.map(c=>'<div class="story" onclick="showScreen(\'discover\')"><div class="ring"><img src="'+c[1]+'" alt="'+c[0]+'"></div>'+c[0]+'</div>').join('');
+function roomCard(c){return '<article class="roomCard" onclick="showScreen(\'live\')"><img src="'+c[1]+'" alt="'+c[0]+'"><div class="shade"></div><span class="liveTag" style="top:12px;left:12px;padding:5px 9px">● LIVE</span><div class="body"><span class="miniTag">'+c[0].toUpperCase()+'</span><h4>'+c[0]+' Room</h4><p>'+c[2]+'</p></div></article>'}
+document.getElementById('homeRooms').innerHTML=cats.slice(0,4).map(roomCard).join('');
+document.getElementById('discoverRooms').innerHTML=cats.map(roomCard).join('');
+document.getElementById('audioRooms').innerHTML=[['Audio Talk',img.audio,'Voice room • camera off'],['Karaoke Night',img.karaoke,'Sing with friends']].map(roomCard).join('');
+document.getElementById('chips').innerHTML=['All','Music','Dance','Talk','Comedy','Karaoke','PK','Audio'].map((c,i)=>'<button class="coinBtn" style="'+(i===0?'background:linear-gradient(135deg,#ff2e88,#7c3aed);border:0':'')+'" onclick="toast(\''+c+' rooms\')">'+c+'</button>').join('');
+function giftHtml(){return gifts.map(g=>'<div class="gift" onclick="sendGift(\''+g[1]+'\','+g[2]+')"><div class="ic">'+g[0]+'</div><b>'+g[1]+'</b><span>'+g[2].toLocaleString()+' coins</span></div>').join('')}
+document.getElementById('giftRail').innerHTML=giftHtml();
+document.getElementById('giftRail2').innerHTML=giftHtml();
+const reels=[['Dance Energy',img.dance,'Feel the beat. Show your style.'],['Music Mood',img.music,'Songs that touch the heart.'],['Party Night',img.party,'Celebrate with new friends.'],['Stage Star',img.stage,'Your moment is waiting.']];
+document.getElementById('reelsBox').innerHTML=reels.map(r=>'<article class="reel"><img src="'+r[1]+'" alt="'+r[0]+'"><div class="shade"></div><span class="liveTag">REEL</span><div class="body"><span class="miniTag">MEW REELS</span><h3>'+r[0]+'</h3><p>'+r[2]+'</p><button class="btn" onclick="showScreen(\'live\')">Watch Live</button></div><div class="reelActions"><button class="round" onclick="burstHearts()">❤️</button>Like<button class="round" onclick="toast(\'Comments open with accounts\')">💬</button>Chat<button class="round" onclick="showScreen(\'profile\')">🎁</button>Gift</div></article>').join('');
+function sendGift(name,cost){if(coins<cost){toast('Not enough coins. Buy a pack or earn free coins.');showScreen('profile');return}coins-=cost;renderCoins();burstHearts();toast(name+' gift sent 🎁')}
 function buyCoins(){toast('UPI payment will open after Razorpay/Cashfree approval')}
 let earnTimer=null;
-function earnCoin(){if(earnTimer){toast('Watch & Earn is already running');return}toast('Watch & Earn started — 1 coin after 1 minute');earnTimer=setTimeout(()=>{coins+=1;renderCoins();toast('+1 MEW Coin earned 🪙');earnTimer=null},60000)}
+function earnCoin(){if(earnTimer)return toast('Watch & Earn is already running');toast('Watch & Earn started — 1 coin after 1 minute');earnTimer=setTimeout(()=>{coins+=1;renderCoins();toast('+1 MEW Coin earned 🪙');earnTimer=null},60000)}
+function burstHearts(){const stage=document.getElementById('liveStage');for(let i=0;i<14;i++){const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💖','💜','✨'][i%4];h.style.right=(18+Math.random()*90)+'px';h.style.animationDelay=(Math.random()*.5)+'s';stage.appendChild(h);setTimeout(()=>h.remove(),3200)}}
+function sendChat(){const inp=document.getElementById('chatInput');const v=inp.value.trim();if(!v)return;const d=document.createElement('div');d.className='bubble';d.innerHTML='<b>You</b> ';d.appendChild(document.createTextNode(v));document.getElementById('chatBox').appendChild(d);inp.value='';burstHearts()}
 let stream=null;
-async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});document.getElementById('preview').srcObject=stream;toast('Camera is on. You look ready to go live!');document.querySelector('#live').scrollIntoView({behavior:'smooth'})}catch(e){toast('Camera permission was not allowed')}}
-function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;document.getElementById('preview').srcObject=null;toast('Camera turned off')}}
+async function startCamera(){try{stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});const v=document.getElementById('preview');v.srcObject=stream;v.style.display='block';document.getElementById('livePoster').style.display='none';toast('Camera on — you look ready ✨')}catch(e){toast('Camera permission was not allowed')}}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}document.getElementById('preview').style.display='none';document.getElementById('livePoster').style.display='block';toast('Camera off')}
 function openJoin(){document.getElementById('joinModal').classList.add('open')}
 function closeJoin(){document.getElementById('joinModal').classList.remove('open')}
-function saveJoin(){const name=document.getElementById('joinName').value.trim();if(!name)return toast('Please write your name');if(!document.getElementById('ageCheck').checked)return toast('Please confirm you are 18+');localStorage.setItem('mewName',name);localStorage.setItem('mewType',document.getElementById('joinType').value);closeJoin();toast('Welcome to MEW LIVE, '+name+' ❤️')}
+function saveJoin(){const n=document.getElementById('joinName').value.trim();if(!n)return toast('Please write your name');if(!document.getElementById('ageCheck').checked)return toast('Please confirm you are 18+');localStorage.setItem('mewName',n);document.getElementById('profileName').textContent=n;document.getElementById('helloText').textContent='Hello, '+n+' ✨';closeJoin();toast('Welcome to MEW LIVE, '+n+' ❤️')}
+const saved=localStorage.getItem('mewName');if(saved){document.getElementById('profileName').textContent=saved;document.getElementById('helloText').textContent='Hello, '+saved+' ✨'}
 renderCoins();
 </script></body></html>
