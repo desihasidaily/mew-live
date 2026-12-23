@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEW LIVE Room</title>
+<style>body{margin:0;background:#0b0614;color:#fff;font-family:sans-serif;text-align:center}
+#videos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
+video{width:46%;max-height:60vh;background:#000;border-radius:14px}
+button{background:linear-gradient(90deg,#ff2e93,#8b5cf6);color:#fff;border:0;padding:14px 22px;border-radius:14px;font-size:16px;margin:6px}
+#status{padding:10px;color:#ffc94d}</style></head><body>
+<h2>MEW LIVE Room</h2><div id="status">Connecting...</div><div id="videos"></div>
+<button onclick="toggleMic()">Mic On/Off</button><button onclick="toggleCam()">Camera On/Off</button>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+<script>
+const q=new URLSearchParams(location.search);
+const room=q.get('room')||'mew-main', name=q.get('name')||'Guest';
+let lkRoom;
+async function start(){
+ try{
+  const r=await fetch('https://god-ai-server.onrender.com/api/mew/token?room='+encodeURIComponent(room)+'&name='+encodeURIComponent(name));
+  const d=await r.json(); if(!d.token) throw new Error(d.error||'no token');
+  lkRoom=new LivekitClient.Room();
+  lkRoom.on(LivekitClient.RoomEvent.TrackSubscribed,(track)=>{
+    if(track.kind==='video'||track.kind==='audio'){const el=track.attach();document.getElementById('videos').appendChild(el);}
+  });
+  lkRoom.on(LivekitClient.RoomEvent.ParticipantConnected,p=>{status(p.identity+' joined');});
+  await lkRoom.connect(d.url,d.token);
+  await lkRoom.localParticipant.enableCameraAndMicrophone();
+  const pub=[...lkRoom.localParticipant.videoTrackPublications.values()][0];
+  if(pub&&pub.track){const el=pub.track.attach();el.muted=true;document.getElementById('videos').prepend(el);}
+  status('You are LIVE in '+room);
+ }catch(e){status('Error: '+e.message+' (server waking up, retry in 30 sec)');}
+}
+function status(t){document.getElementById('status').textContent=t;}
+async function toggleMic(){if(lkRoom)await lkRoom.localParticipant.setMicrophoneEnabled(!lkRoom.localParticipant.isMicrophoneEnabled);}
+async function toggleCam(){if(lkRoom)await lkRoom.localParticipant.setCameraEnabled(!lkRoom.localParticipant.isCameraEnabled);}
+start();
+</script></body></html>
