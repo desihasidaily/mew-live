@@ -165,7 +165,7 @@ input,select{font-size:13px}.menu button span:first-child{display:flex;align-ite
 <div class="splash" id="splash"><div class="bigMascot"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M14 26 10 10l16 8M50 26l4-16-16 8" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="36" r="20" fill="#ffffff22" stroke="#fff" stroke-width="4"/><circle cx="25" cy="34" r="3" fill="#fff"/><circle cx="39" cy="34" r="3" fill="#fff"/><path d="M28 43q4 4 8 0M14 40H6M15 46l-7 3M50 40h8M49 46l7 3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div><h1>MEW <span>LIVE</span></h1><p>Meet. Stream. Connect.</p>
 <div class="chipRow"><span>Live Rooms + PK</span><span>Gifts & Coins</span><span>Video Chat</span><span>Watch & Earn</span></div>
 <button class="btn" style="font-size:18px;padding:16px 34px" onclick="document.getElementById('splash').classList.add('hide')">Get Started</button>
-<button class="btn glass" style="margin-top:12px" onclick="document.getElementById('splash').classList.add('hide');openJoin()">Join Free</button>
+<button class="btn glass" style="margin-top:12px" onclick="document.getElementById('splash').classList.add('hide');openJoin()">Join Free</button><button class="btn glass" id="installBtn" style="margin-top:10px" onclick="installApp()">Install App</button>
 <p class="small" style="margin-top:18px">18+ • No fake viewers • Free to join</p></div>
 <header class="appHead">
 <div class="mascot"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M14 26 10 10l16 8M50 26l4-16-16 8" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="36" r="20" fill="#ffffff22" stroke="#fff" stroke-width="4"/><circle cx="25" cy="34" r="3" fill="#fff"/><circle cx="39" cy="34" r="3" fill="#fff"/><path d="M28 43q4 4 8 0M14 40H6M15 46l-7 3M50 40h8M49 46l7 3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg></div>
@@ -452,5 +452,5 @@ if(kind==='flip'){const h=Math.random()<.5;box.textContent=h?'Heads':'Tails';if(
 if(kind==='rps'){const opts=['Rock','Paper','Scissors'];const mine=opts[Math.floor(Math.random()*3)],cpu=opts[Math.floor(Math.random()*3)];box.textContent='You: '+mine+' vs Computer: '+cpu;if(mine!==cpu)gameWin(15,'Nice game!');return}
 if(kind==='scratch'){const n=[0,5,10,20,50][Math.floor(Math.random()*5)];if(n)gameWin(n,'Scratch card win!');else box.textContent='Scratch card: better luck next time';return}
 if(kind==='guess'){const n=1+Math.floor(Math.random()*10);box.textContent='Lucky number was '+n;if(n===7)gameWin(70,'Jackpot 7!');else if(n>7)gameWin(10,'High number!');return}}
-renderSound();renderPK();renderAdmin();
+renderSound();renderPK();renderAdmin();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');let deferredInstall=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=document.getElementById('installBtn');if(b)b.style.display='block'});function installApp(){if(deferredInstall){deferredInstall.prompt()}else toast('Browser menu se Add to Home Screen tap karo')}
 </script></body></html>
