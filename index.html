@@ -3,7 +3,7 @@
 <title>MEW LIVE — Live, Laugh, Connect</title>
 <meta name="description" content="MEW LIVE — free live streaming, audio rooms, reels, gifts and creator earning in your browser.">
 <meta name="theme-color" content="#0b0316">
-<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://images.unsplash.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0}
 body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#07020f;color:#fff;overflow-x:hidden}
@@ -28,7 +28,7 @@ radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:
 .appHead{padding:42px 18px 10px;display:flex;align-items:center;gap:11px;z-index:5}
 .avatar{width:46px;height:46px;border-radius:50%;padding:2px;background:conic-gradient(from 40deg,#ff2e88,#f59e0b,#7c3aed,#06b6d4,#ff2e88)}
 .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #0d0519}
-.logo{font-size:23px;font-weight:950;letter-spacing:.4px}.logo em{font-style:normal;color:#ff5da2}
+.logo{font-family:Fredoka,Inter,sans-serif;font-size:25px;font-weight:950;letter-spacing:.4px}.logo em{font-style:normal;color:#ff5da2}
 .headSub{font-size:12px;color:#cbb4f5}.spacer{flex:1}
 .coinBtn,.iconBtn{border:1px solid #ffffff2c;background:#ffffff13;color:#fff;border-radius:999px;padding:9px 12px;font-weight:850;cursor:pointer;backdrop-filter:blur(10px)}
 .iconBtn{width:42px;height:42px;padding:0;font-size:18px}
@@ -48,11 +48,11 @@ radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:
 .liveTag{position:absolute;top:16px;left:16px;background:linear-gradient(135deg,#ff1744,#ff2e88);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:950;letter-spacing:.8px;box-shadow:0 10px 26px #ff174466}
 .viewTag{position:absolute;top:16px;right:16px;background:#00000066;backdrop-filter:blur(8px);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800}
 .heroBody{position:absolute;left:18px;right:18px;bottom:18px}
-.heroBody h2{font-size:34px;line-height:1.02;margin:0 0 8px}.heroBody p{color:#eadcff;line-height:1.45;margin:0 0 15px}
+.heroBody h2{font-family:Fredoka,Inter,sans-serif;font-size:38px;line-height:1.02;margin:0 0 8px}.heroBody p{color:#eadcff;line-height:1.45;margin:0 0 15px}
 .btn{border:0;border-radius:999px;padding:13px 19px;font-weight:900;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff2e88,#7c3aed);box-shadow:0 14px 34px #ff2e8850;transition:.2s}.btn:active{transform:scale(.96)}
 .btn.glass{background:#ffffff1c;border:1px solid #ffffff35;box-shadow:none;backdrop-filter:blur(10px)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.secHead{display:flex;justify-content:space-between;align-items:end;margin:24px 2px 13px}.secHead h3{margin:0;font-size:22px}.secHead span{color:#ff8fbf;font-size:13px;font-weight:800;cursor:pointer}
+.secHead{display:flex;justify-content:space-between;align-items:end;margin:24px 2px 13px}.secHead h3{margin:0;font-size:24px;font-family:Fredoka,Inter,sans-serif}.secHead span{color:#ff8fbf;font-size:13px;font-weight:800;cursor:pointer}
 .rooms{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .roomCard{position:relative;height:238px;background:linear-gradient(150deg,#7c3aed,#ff2e88);border-radius:27px;overflow:hidden;border:1px solid #ffffff24;cursor:pointer;box-shadow:0 18px 42px #0007}
 .roomCard .body{position:absolute;left:13px;right:13px;bottom:13px}.roomCard h4{margin:7px 0 3px;font-size:18px}.roomCard p{margin:0;color:#e6d5ff;font-size:12px;line-height:1.35}
@@ -97,6 +97,18 @@ radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,18px);opacity:0;background:#fff;color:#21103d;font-weight:900;border-radius:999px;padding:13px 18px;z-index:99;transition:.3s;pointer-events:none;max-width:92vw;text-align:center;box-shadow:0 20px 50px #0009}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){.shell{grid-template-columns:1fr;padding:0}.pitch{display:none}.phone{width:100%;height:100dvh;min-height:100dvh;border-radius:0;border:0;box-shadow:none}}
+
+.mascot{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:linear-gradient(145deg,#ff2e93,#8b5cf6);box-shadow:0 14px 34px #ff2e9366;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-3deg)}}
+.marquee{overflow:hidden;border:1px solid #ffc94d55;background:linear-gradient(90deg,#ffc94d22,#ff2e9322,#8b5cf622);border-radius:999px;padding:10px 0;margin:4px 0 14px}
+.marquee div{display:flex;gap:34px;white-space:nowrap;font-weight:900;color:#ffe9a8;animation:marq 16s linear infinite;width:max-content}
+@keyframes marq{to{transform:translateX(-50%)}}
+.splash{position:absolute;inset:0;z-index:70;background:radial-gradient(70% 45% at 50% 18%,#ff2e9366,transparent 65%),linear-gradient(180deg,#2a0a4a,#0b0614);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;transition:.45s}
+.splash.hide{opacity:0;pointer-events:none;transform:scale(1.04)}
+.splash .bigMascot{width:150px;height:150px;border-radius:48px;display:grid;place-items:center;font-size:92px;background:linear-gradient(145deg,#ff2e93,#8b5cf6);box-shadow:0 34px 90px #ff2e9388;animation:bob 2.6s ease-in-out infinite}
+.splash h1{font-family:Fredoka,Inter,sans-serif;font-size:54px;margin:24px 0 4px}.splash h1 span{color:#ff5da2}
+.splash p{color:#e6d5ff;font-size:18px;margin:4px 0 20px}
+.chipRow{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:26px}.chipRow span{background:#ffffff14;border:1px solid #ffffff2c;border-radius:999px;padding:9px 13px;font-size:13px;font-weight:800}
 </style></head><body>
 <div class="aurora"></div>
 <div class="shell">
@@ -114,8 +126,13 @@ radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:
 
 <div class="phone" id="app">
 <div class="notch"></div>
+<div class="splash" id="splash"><div class="bigMascot">🐱</div><h1>MEW <span>LIVE</span></h1><p>Meet. Stream. Connect.</p>
+<div class="chipRow"><span>● Live Rooms + PK</span><span>🎁 Gifts & Coins</span><span>🎥 Video Chat</span><span>🪙 Watch & Earn</span></div>
+<button class="btn" style="font-size:18px;padding:16px 34px" onclick="document.getElementById('splash').classList.add('hide')">Get Started ✨</button>
+<button class="btn glass" style="margin-top:12px" onclick="document.getElementById('splash').classList.add('hide');openJoin()">Join Free</button>
+<p class="small" style="margin-top:18px">18+ • No fake viewers • Free to join</p></div>
 <header class="appHead">
-<div class="avatar"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80" alt="Profile"></div>
+<div class="mascot">🐱</div>
 <div><div class="logo">MEW <em>LIVE</em></div><div class="headSub" id="helloText">Live • Laugh • Connect</div></div>
 <div class="spacer"></div>
 <button class="coinBtn" id="coinBtn" onclick="showScreen('profile')">🪙 0</button>
@@ -126,7 +143,7 @@ radial-gradient(30% 28% at 12% 86%,#f59e0b44,transparent 65%),#07020f;animation:
 <!-- HOME -->
 <section class="screen active" id="screen-home">
 <div class="search">⌕ <input placeholder="Search creators, rooms, #music"></div>
-<div class="stories" id="stories"></div>
+<div class="marquee"><div><span>🎁 Rose 10</span><span>🐾 Cat Paw 50</span><span>👑 Crown 500</span><span>🚀 Rocket 1,000</span><span>💎 Diamond 2,500</span><span>🦁 Lion 10,000</span><span>🎁 Rose 10</span><span>🐾 Cat Paw 50</span><span>👑 Crown 500</span><span>🚀 Rocket 1,000</span><span>💎 Diamond 2,500</span><span>🦁 Lion 10,000</span></div></div><div class="stories" id="stories"></div>
 <article class="heroCard">
 <img class="bgimg" loading="eager" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=80" alt="Live concert">
 <div class="shade"></div><span class="liveTag">● LIVE</span><span class="viewTag">👁 Rooms opening</span>
