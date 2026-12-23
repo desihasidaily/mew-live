@@ -381,7 +381,7 @@ document.getElementById('homeRooms').innerHTML=cats.slice(0,4).map(roomCard).joi
 document.getElementById('discoverRooms').innerHTML=cats.map(roomCard).join('');
 document.getElementById('audioRooms').innerHTML=[['Audio Talk',img.audio,'Voice room • camera off'],['Karaoke Night',img.karaoke,'Sing with friends']].map(roomCard).join('');
 document.getElementById('chips').innerHTML=['All','Music','Dance','Talk','Comedy','Karaoke','PK','Audio'].map((c,i)=>'<button class="coinBtn" style="'+(i===0?'background:linear-gradient(135deg,#ff2e88,#7c3aed);border:0':'')+'" onclick="toast(\''+c+' rooms\')">'+c+'</button>').join('');
-function giftHtml(){return gifts.map(g=>'<div class="gift" onclick="sendGift(\''+g[1]+'\','+g[2]+')"><div class="ic">'+g[0]+'</div><b>'+g[1]+'</b><span>'+g[2].toLocaleString()+' coins</span></div>').join('')}
+function giftHtml(){return gifts.map(g=>'<div class="gift" onclick="sendGift(\''+g[1]+'\','+g[2]+')"><div class="ic" data-gic="'+g[0]+'"></div><b>'+g[1]+'</b><span>'+g[2].toLocaleString()+' coins</span></div>').join('')}
 document.getElementById('giftRail').innerHTML=giftHtml();
 document.getElementById('giftRail2').innerHTML=giftHtml();document.getElementById('giftRailPK').innerHTML=giftHtml();
 const reels=[['Dance Energy',img.dance,'Feel the beat. Show your style.'],['Music Mood',img.music,'Songs that touch the heart.'],['Party Night',img.party,'Celebrate with new friends.'],['Stage Star',img.stage,'Your moment is waiting.']];
