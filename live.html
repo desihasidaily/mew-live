@@ -1,35 +1,905 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MEW LIVE Room</title>
-<style>body{margin:0;background:#0b0614;color:#fff;font-family:sans-serif;text-align:center}
-#videos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}
-video{width:46%;max-height:60vh;background:#000;border-radius:14px}
-button{background:linear-gradient(90deg,#ff2e93,#8b5cf6);color:#fff;border:0;padding:14px 22px;border-radius:14px;font-size:16px;margin:6px}
-#status{padding:10px;color:#ffc94d}</style></head><body>
-<h2>MEW LIVE Room</h2><div id="status">Connecting...</div><div id="videos"></div>
-<button onclick="toggleMic()">Mic On/Off</button><button onclick="toggleCam()">Camera On/Off</button>
-<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #0b0614;
+    color: #fff;
+    font-family: sans-serif;
+    text-align: center;
+    padding: 10px 10px 24px;
+  }
+  h2 { margin: 6px 0 2px; font-size: 20px; }
+  #status { padding: 8px 6px; color: #ffc94d; font-size: 15px; min-height: 38px; }
+  #log { color: #c9b8e8; font-size: 13px; min-height: 18px; padding-bottom: 6px; }
+
+  /* Main preview = the exact canvas that gets published to viewers. */
+  #stage {
+    width: min(92vw, 380px);
+    aspect-ratio: 9 / 16;
+    max-height: 62vh;
+    margin: 0 auto;
+    background: #000;
+    border-radius: 16px;
+    display: block;
+  }
+  /* Raw camera video: hidden/small, only a source for the canvas. */
+  #cam {
+    position: absolute;
+    width: 2px; height: 2px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #videos {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; padding: 10px 0 2px;
+  }
+  #videos video {
+    width: 30%; max-width: 130px; max-height: 22vh;
+    background: #000; border-radius: 12px;
+  }
+  #videos audio { display: none; }
+
+  .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  button {
+    background: linear-gradient(90deg, #ff2e93, #8b5cf6);
+    color: #fff; border: 0;
+    padding: 12px 18px; border-radius: 14px;
+    font-size: 15px; cursor: pointer;
+  }
+  button.off { background: #3a2b55; color: #c9b8e8; }
+
+  #filters {
+    display: flex; gap: 10px; overflow-x: auto; padding: 10px 4px;
+    max-width: 460px; margin: 8px auto 0; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #filters::-webkit-scrollbar { display: none; }
+  #filters button {
+    background: none; color: #e6dcff; border: 0; padding: 0;
+    font-size: 11px; flex: 0 0 auto; width: 64px; text-align: center;
+  }
+  #filters .thumb {
+    width: 60px; height: 76px; border-radius: 12px; margin: 0 auto 4px;
+    border: 2px solid transparent;
+    background: linear-gradient(180deg,#ffd98a 0%,#ff9a6b 38%,#7a4fd0 72%,#2b1a55 100%);
+    position: relative; overflow: hidden;
+  }
+  #filters .thumb::after {
+    content: ""; position: absolute; left: 50%; top: 34%;
+    width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
+    background: #ffe3c2; box-shadow: 0 22px 0 6px #ff5e8a;
+  }
+  #filters button.active { color: #fff; font-weight: bold; }
+  #filters button.active .thumb { border-color: #ff2e93; box-shadow: 0 0 0 2px #8b5cf6; }
+
+  #strengthWrap { max-width: 420px; margin: 14px auto 0; text-align: left; }
+  #strengthWrap label { font-size: 14px; color: #e6dcff; }
+  #strength { width: 100%; accent-color: #ff2e93; height: 32px; }
+  #seats { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; max-width:420px; margin:12px auto 0; }
+  .seat { background:#1d1233; border:1px solid #8b5cf6; border-radius:14px; min-height:120px;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; }
+  .seat video { width:100%; height:150px; object-fit:cover; background:#000; }
+  .seat .who { font-size:13px; padding:5px; color:#ffc94d; font-weight:bold; }
+  .seat .wait { color:#c9b8e8; font-size:14px; padding:26px 6px; }
+  #fx, #guestBox { max-width:420px; margin:14px auto 0; }
+  #fx { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  #fx button { background:#1d1233; color:#e6dcff; border:1px solid #8b5cf6; padding:11px 4px; font-size:14px; }
+  #fx button.active { background:linear-gradient(90deg,#ff2e93,#8b5cf6); color:#fff; border-color:transparent; font-weight:bold; }
+  .req { display:flex; gap:8px; align-items:center; justify-content:space-between;
+         background:#1d1233; border-radius:12px; padding:8px 10px; margin-top:8px; font-size:14px; }
+  .req button { padding:8px 14px; font-size:13px; }
+  .note { color: #c9b8e8; font-size: 13px; margin: 10px auto 0; max-width: 420px; }
+</style>
+</head>
+<body>
+<h2>MEW LIVE Room</h2>
+<div id="status">Connecting...</div>
+<div id="log"></div>
+
+<video id="cam" autoplay muted playsinline></video>
+<canvas id="stage" width="540" height="960"></canvas>
+
+<div id="seats"></div>
+<div id="guestBox"></div>
+<div id="videos"></div>
+
+
+<div class="row" id="safetyBar">
+  <button class="off" onclick="reportRoom()">Report</button>
+  <button class="off" onclick="blockRoom()">Block Host</button>
+  <button class="off" onclick="leaveRoom()">Leave</button>
+</div>
+<p class="note">18+ only. No nudity, sexual content, abuse, scams, or sharing phone numbers/OTP. Gifts are entertainment only and never buy private or sexual services. Report or block anyone who breaks the rules.</p>
 <script>
-const q=new URLSearchParams(location.search);
-const room=q.get('room')||'mew-main', name=q.get('name')||'Guest';
-let lkRoom;
-async function start(){
- try{
-  const r=await fetch('https://god-ai-server.onrender.com/api/mew/token?room='+encodeURIComponent(room)+'&name='+encodeURIComponent(name));
-  const d=await r.json(); if(!d.token) throw new Error(d.error||'no token');
-  lkRoom=new LivekitClient.Room();
-  lkRoom.on(LivekitClient.RoomEvent.TrackSubscribed,(track)=>{
-    if(track.kind==='video'||track.kind==='audio'){const el=track.attach();document.getElementById('videos').appendChild(el);}
-  });
-  lkRoom.on(LivekitClient.RoomEvent.ParticipantConnected,p=>{status(p.identity+' joined');});
-  await lkRoom.connect(d.url,d.token);
-  await lkRoom.localParticipant.enableCameraAndMicrophone();
-  const pub=[...lkRoom.localParticipant.videoTrackPublications.values()][0];
-  if(pub&&pub.track){const el=pub.track.attach();el.muted=true;document.getElementById('videos').prepend(el);}
-  status('You are LIVE in '+room);
- }catch(e){status('Error: '+e.message+' (server waking up, retry in 30 sec)');}
+function mewName(){try{return (window.MEW&&window.MEW.name)||"Guest";}catch(e){return "Guest";}}
+function reportRoom(){
+  var reasons=["Underage user (child safety)","Nudity / sexual content","Sexual solicitation","Harassment / abuse","Scam / OTP or money request","Spam","Other"];
+  var pick=prompt("Report this room. Type a number:\n"+reasons.map(function(r,i){return (i+1)+". "+r;}).join("\n"));
+  var i=parseInt(pick,10)-1; if(!(i>=0&&i<reasons.length))return;
+  var msg="[REPORT] reporter="+mewName()+" reported=live room reason="+reasons[i];
+  fetch("https://oygkaaamjfwcakblhxbk.supabase.co/rest/v1/mew_chat",{method:"POST",
+    headers:{"Content-Type":"application/json","apikey":"sb_publishable_VR8t70OLxSGkKpc-wbgZTQ_9pGB0H7G","Authorization":"Bearer sb_publishable_VR8t70OLxSGkKpc-wbgZTQ_9pGB0H7G"},
+    body:JSON.stringify({sender:"[REPORT] "+mewName(),message:msg})})
+   .then(function(r){alert(r.ok?"Report sent. The admin will review it and can warn, mute, remove, or ban the account.":"Report could not reach the server. Please try again with internet.");})
+   .catch(function(){alert("Report could not reach the server. Please try again with internet.");});
 }
-function status(t){document.getElementById('status').textContent=t;}
-async function toggleMic(){if(lkRoom)await lkRoom.localParticipant.setMicrophoneEnabled(!lkRoom.localParticipant.isMicrophoneEnabled);}
-async function toggleCam(){if(lkRoom)await lkRoom.localParticipant.setCameraEnabled(!lkRoom.localParticipant.isCameraEnabled);}
+function blockRoom(){try{localStorage.setItem("mewBlockedHost","1");}catch(e){}
+  alert("Host blocked on this device. Leaving the room now.");leaveRoom();}
+function leaveRoom(){try{if(window.room)window.room.disconnect();}catch(e){}
+  document.body.innerHTML="<h2 style='padding:40px 16px'>You left the live room.</h2><p class='note'>Close this screen or press Back to return to MEW LIVE.</p>";}
+</script>
+<div class="row">
+  <button id="micBtn" onclick="toggleMic()">Mic: On</button>
+  <button id="camBtn" onclick="toggleCam()">Camera: On</button>
+</div>
+
+<div id="fx"></div>
+<p class="note">Face effect face ke saath ghumta hai, viewer ko bhi dikhta hai. Face na mile toh effect chhup jata hai. Halka lag ho sakta hai.</p>
+<div id="filters"></div>
+
+<div id="strengthWrap">
+  <label for="strength">Filter strength: <span id="strengthVal">100%</span></label>
+  <input id="strength" type="range" min="0" max="100" step="1" value="100">
+</div>
+
+<p class="note">Note: Frame live ke beech me nahi badlega — frame join se pehle select hota hai.</p>
+
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------ *
+ * Injected config. The native app (v13) reads this file from APK
+ * assets, replaces the __...__ placeholders, and loads it in a
+ * WebView via loadDataWithBaseURL(https base).
+ * When opened directly on the website the placeholders are NOT
+ * replaced: the unquoted filter/amt placeholders are then undefined
+ * identifiers and the assignment throws, so we catch it and fall
+ * back to defaults + the old query-param token fetch below.
+ * NOTE: each placeholder text appears exactly ONCE in this file (in
+ * the assignment below), so native replacement works whether it
+ * replaces the first occurrence or all of them. The "not replaced"
+ * checks further down build the placeholder text by concatenation
+ * so replacement can never rewrite those checks themselves.
+ * ------------------------------------------------------------------ */
+try {
+  window.MEW = {token:"__TOKEN__",url:"__URL__",room:"__ROOM__",name:"__NAME__",filter:__FILTER__,amt:__AMT__,frame:"__FRAME__",face:__FACE__,role:"__ROLE__"};
+} catch (e) {
+  window.MEW = {token:"",url:"",room:"",name:"",filter:0,amt:1,frame:"",face:0,role:"guest"};
+}
+var UNREPLACED = "__"; /* prefix of an un-replaced placeholder */
+
+/* ---------------- Beauty filters (same order/name as native) ----------------
+ * amt = strength 0..1. Scaling approach: every CSS filter number is
+ * interpolated from its neutral value (brightness/saturate/contrast = 1,
+ * sepia/hue-rotate = 0) toward the full-strength target by amt, and the
+ * tint overlay alpha is multiplied by amt. So amt=1 gives exactly the
+ * values below, amt=0 gives the plain camera picture.
+ */
+var FILTERS = [
+  { name: "Natural", b: 1.00, s: 1.00, c: 1.00, sep: 0.00, hue: 0, g: 0, blur: 0, tint: null },
+  { name: "Glow", b: 1.15, s: 1.20, c: 1.00, sep: 0.00, hue: 0, g: 0, blur: 0, tint: [255, 242, 204, 0.18] },
+  { name: "Smooth", b: 1.08, s: 1.10, c: 0.92, sep: 0.00, hue: 0, g: 0, blur: 0, tint: [255, 233, 242, 0.16] },
+  { name: "Warm", b: 1.05, s: 1.30, c: 1.00, sep: 0.35, hue: 0, g: 0, blur: 0, tint: [255, 154, 60, 0.16] },
+  { name: "Cool", b: 1.05, s: 1.15, c: 1.00, sep: 0.00, hue: -12, g: 0, blur: 0, tint: [77, 184, 255, 0.16] },
+  { name: "Pink Party", b: 1.08, s: 1.45, c: 1.00, sep: 0.00, hue: -18, g: 0, blur: 0, tint: [255, 46, 147, 0.16] },
+  { name: "Bright Pop", b: 1.12, s: 1.50, c: 1.15, sep: 0.00, hue: 0, g: 0, blur: 0, tint: [255, 255, 255, 0.08] },
+  { name: "Warm Vintage", b: 1.03, s: 1.10, c: 0.95, sep: 0.45, hue: 0, g: 0, blur: 0, tint: [255, 180, 90, 0.14] },
+  { name: "Mono Ink", b: 1.02, s: 1.00, c: 1.25, sep: 0.00, hue: 0, g: 1, blur: 0, tint: null },
+  { name: "Faded Film", b: 1.08, s: 0.65, c: 0.85, sep: 0.20, hue: 0, g: 0, blur: 0, tint: [255, 240, 214, 0.12] },
+  { name: "Ocean Blue", b: 1.02, s: 1.20, c: 1.05, sep: 0.00, hue: -18, g: 0, blur: 0, tint: [40, 140, 255, 0.15] },
+  { name: "Golden Hour", b: 1.10, s: 1.35, c: 1.02, sep: 0.30, hue: 0, g: 0, blur: 0, tint: [255, 190, 60, 0.22] },
+  { name: "Rose Soft", b: 1.12, s: 1.05, c: 0.90, sep: 0.00, hue: 0, g: 0, blur: 0, tint: [255, 170, 200, 0.18] },
+  { name: "Teal Orange", b: 1.05, s: 1.40, c: 1.15, sep: 0.10, hue: -8, g: 0, blur: 0, tint: [0, 180, 180, 0.12] },
+  { name: "Retro Sepia", b: 1.02, s: 0.80, c: 1.05, sep: 0.85, hue: 0, g: 0, blur: 0, tint: [180, 120, 60, 0.14] },
+  { name: "Punch Contrast", b: 0.98, s: 1.25, c: 1.45, sep: 0.00, hue: 0, g: 0, blur: 0, tint: null },
+  { name: "Dream Glow", b: 1.18, s: 1.10, c: 0.90, sep: 0.00, hue: 0, g: 0, blur: 1.2, tint: [255, 255, 255, 0.20] },
+  { name: "Neon Night", b: 0.95, s: 1.70, c: 1.30, sep: 0.00, hue: -25, g: 0, blur: 0, tint: [150, 60, 255, 0.16] },
+  { name: "Pastel Air", b: 1.15, s: 0.75, c: 0.88, sep: 0.00, hue: 0, g: 0, blur: 0, tint: [220, 200, 255, 0.16] },
+  { name: "Midnight Drama", b: 0.82, s: 1.10, c: 1.40, sep: 0.00, hue: 0, g: 0, blur: 0, tint: [30, 50, 120, 0.18] },
+  { name: "Fresh Leaf", b: 1.06, s: 1.30, c: 1.02, sep: 0.00, hue: 12, g: 0, blur: 0, tint: [80, 220, 120, 0.13] },
+  { name: "Sunset Glow", b: 1.08, s: 1.45, c: 1.05, sep: 0.25, hue: -10, g: 0, blur: 0, tint: [255, 110, 60, 0.20] },
+  { name: "Silver Mono", b: 1.15, s: 1.00, c: 0.95, sep: 0.00, hue: 0, g: 1, blur: 0, tint: [220, 225, 235, 0.10] },
+  { name: "Cream Matte", b: 1.10, s: 0.85, c: 0.82, sep: 0.15, hue: 0, g: 0, blur: 0, tint: [255, 244, 220, 0.15] }
+];
+
+function clampAmt(a) {
+  a = Number(a);
+  if (!isFinite(a)) return 1;
+  if (a > 1 && a <= 100) a = a / 100; /* tolerate a percent value */
+  return Math.min(1, Math.max(0, a));
+}
+function clampFilter(i) {
+  i = Math.round(Number(i));
+  if (!isFinite(i)) return 0;
+  return Math.min(FILTERS.length - 1, Math.max(0, i));
+}
+
+var curFilter = clampFilter(window.MEW.filter);
+var curAmt = clampAmt(window.MEW.amt);
+
+function cssFilter(f, a) {
+  if (a <= 0) return "none";
+  var parts = [];
+  var b = 1 + (f.b - 1) * a;
+  var s = 1 + (f.s - 1) * a;
+  var c = 1 + (f.c - 1) * a;
+  if (b !== 1) parts.push("brightness(" + b.toFixed(3) + ")");
+  if (s !== 1) parts.push("saturate(" + s.toFixed(3) + ")");
+  if (c !== 1) parts.push("contrast(" + c.toFixed(3) + ")");
+  if (f.sep) parts.push("sepia(" + (f.sep * a).toFixed(3) + ")");
+  if (f.hue) parts.push("hue-rotate(" + (f.hue * a).toFixed(2) + "deg)");
+  if (f.g) parts.push("grayscale(" + (f.g * a).toFixed(3) + ")");
+  if (f.blur) parts.push("blur(" + (f.blur * a).toFixed(2) + "px)");
+  return parts.length ? parts.join(" ") : "none";
+}
+
+/* ---------------- Frame overlay (selected before joining) ---------------- */
+var frameImg = null;
+(function loadFrame() {
+  var src = window.MEW.frame;
+  if (!src || src.indexOf("data:") !== 0) return;
+  var img = new Image();
+  img.onload = function () { frameImg = img; };
+  img.onerror = function () { frameImg = null; };
+  img.src = src;
+})();
+
+/* ---------------- DOM / state ---------------- */
+var canvas = document.getElementById("stage");
+var ctx = canvas.getContext("2d");
+var camVideo = document.getElementById("cam");
+
+var lkRoom = null;
+var canvasTrackGlobal = null;
+var mode = "none";            /* "canvas" | "fallback" */
+var camStream = null;         /* getUserMedia stream (canvas mode) */
+var micTrack = null;          /* raw mic MediaStreamTrack (canvas mode) */
+var drawTimer = null;
+var camOn = true;
+var micOn = true;
+
+function status(t) { document.getElementById("status").textContent = t; }
+function logLine(t) { document.getElementById("log").textContent = t; }
+
+/* ---------------- Filter UI (live change = viewer sees it too) ---------------- */
+var filterBtns = [];
+(function buildFilterUI() {
+  var wrap = document.getElementById("filters");
+  FILTERS.forEach(function (f, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    var th = document.createElement("div");
+    th.className = "thumb";
+    th.style.filter = cssFilter(f, 1);
+    if (f.tint) th.style.boxShadow = "inset 0 0 0 999px rgba(" + f.tint[0] + "," + f.tint[1] + "," + f.tint[2] + "," + f.tint[3] + ")";
+    var lb = document.createElement("div");
+    lb.textContent = f.name;
+    btn.appendChild(th); btn.appendChild(lb);
+    btn.onclick = function () { setFilter(i); };
+    wrap.appendChild(btn);
+    filterBtns.push(btn);
+  });
+  var slider = document.getElementById("strength");
+  slider.value = String(Math.round(curAmt * 100));
+  slider.addEventListener("input", function () {
+    curAmt = clampAmt(Number(slider.value) / 100);
+    document.getElementById("strengthVal").textContent = slider.value + "%";
+  });
+  document.getElementById("strengthVal").textContent = slider.value + "%";
+  paintFilterUI();
+})();
+
+function paintFilterUI() {
+  filterBtns.forEach(function (btn, i) {
+    btn.className = (i === curFilter) ? "active" : "";
+  });
+  var act = filterBtns[curFilter];
+  if (act && act.scrollIntoView) act.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}
+function setFilter(i) {
+  curFilter = clampFilter(i);
+  paintFilterUI();
+  /* Draw loop reads curFilter/curAmt every frame, so the published
+     canvas track changes immediately for viewers too. */
+}
+
+/* ---------------- Face effects (MediaPipe FaceMesh, CDN) ----------------
+ * Effect canvas par bake hota hai, isliye viewer ko bhi dikhta hai.
+ * Face na mile / model load na ho toh effect chhup jata hai, stream
+ * bina ruke chalta hai. Detection ~10fps (halka lag possible hai). */
+var FACEFX = ["None", "Cat Ears", "Crown", "Heart Glasses", "Flower Crown"];
+var curFace = Math.min(FACEFX.length - 1, Math.max(0, Math.round(Number(window.MEW.face)) || 0));
+var isHost = (window.MEW.role === "host");
+var faceLm = null;          /* last smoothed landmarks */
+var faceMesh = null, faceBusy = false, faceTimer = null, faceFailed = false;
+
+(function buildFxUI() {
+  var wrap = document.getElementById("fx");
+  FACEFX.forEach(function (name, i) {
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.textContent = name;
+    btn.className = (i === curFace) ? "active" : "";
+    btn.onclick = function () {
+      curFace = i;
+      Array.prototype.forEach.call(wrap.children, function (b, j) {
+        b.className = (j === curFace) ? "active" : "";
+      });
+      if (curFace > 0) startFaceMesh();
+    };
+    wrap.appendChild(btn);
+  });
+})();
+
+function startFaceMesh() {
+  if (faceMesh || faceFailed) return;
+  if (typeof FaceMesh === "undefined") {
+    faceFailed = true;
+    logLine("Face effect load nahi hua (internet check karo) - live bina effect chalega");
+    return;
+  }
+  try {
+    faceMesh = new FaceMesh({ locateFile: function (f) {
+      return "https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/" + f;
+    }});
+    faceMesh.setOptions({ maxNumFaces: 1, refineLandmarks: false,
+      minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+    faceMesh.onResults(function (res) {
+      faceBusy = false;
+      var lm = res.multiFaceLandmarks && res.multiFaceLandmarks[0];
+      if (!lm) { faceLm = null; return; }   /* face nahi mila -> effect gayab */
+      if (!faceLm) { faceLm = lm; return; }
+      for (var i = 0; i < lm.length; i++) {   /* smooth movement */
+        faceLm[i].x += (lm[i].x - faceLm[i].x) * 0.55;
+        faceLm[i].y += (lm[i].y - faceLm[i].y) * 0.55;
+      }
+    });
+    faceTimer = setInterval(function () {
+      if (curFace === 0 || faceBusy || !camOn) return;
+      if (!camVideo.videoWidth) return;
+      faceBusy = true;
+      faceMesh.send({ image: camVideo }).catch(function () { faceBusy = false; });
+    }, 100);
+  } catch (e) {
+    faceFailed = true;
+    logLine("Face effect band hai (" + e.message + ") - live chal raha hai");
+  }
+}
+
+/* Landmark -> canvas point. Video cover-crop hota hai, wahi transform. */
+function lmPoint(lm, idx, dx, dy, dw, dh) {
+  var p = lm[idx];
+  return { x: dx + p.x * dw, y: dy + p.y * dh };
+}
+function drawHeart(x, y, s, color) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath();
+  ctx.moveTo(0, 0.35);
+  ctx.bezierCurveTo(-0.9, -0.25, -0.45, -1.0, 0, -0.45);
+  ctx.bezierCurveTo(0.45, -1.0, 0.9, -0.25, 0, 0.35);
+  ctx.closePath(); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+}
+function drawFaceEffect(dx, dy, dw, dh) {
+  if (curFace === 0 || !faceLm) return;
+  var lm = faceLm;
+  var top = lmPoint(lm, 10, dx, dy, dw, dh);        /* forehead */
+  var left = lmPoint(lm, 234, dx, dy, dw, dh);      /* left temple */
+  var right = lmPoint(lm, 454, dx, dy, dw, dh);     /* right temple */
+  var eyeL = lmPoint(lm, 33, dx, dy, dw, dh);
+  var eyeR = lmPoint(lm, 263, dx, dy, dw, dh);
+  var fw = Math.max(40, Math.abs(right.x - left.x)); /* face width */
+  var cx = (left.x + right.x) / 2;
+  var tilt = Math.atan2(right.y - left.y, right.x - left.x);
+  ctx.save();
+  ctx.translate(cx, top.y); ctx.rotate(tilt); ctx.translate(-cx, -top.y);
+  if (curFace === 1) {            /* Cat ears */
+    [-1, 1].forEach(function (side) {
+      var ex = cx + side * fw * 0.36, ey = top.y - fw * 0.06;
+      ctx.beginPath();
+      ctx.moveTo(ex - fw * 0.20, ey + fw * 0.10);
+      ctx.lineTo(ex, ey - fw * 0.42);
+      ctx.lineTo(ex + fw * 0.20, ey + fw * 0.10);
+      ctx.closePath(); ctx.fillStyle = "#2a1450"; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(ex - fw * 0.10, ey + fw * 0.06);
+      ctx.lineTo(ex, ey - fw * 0.26);
+      ctx.lineTo(ex + fw * 0.10, ey + fw * 0.06);
+      ctx.closePath(); ctx.fillStyle = "#ff8fc7"; ctx.fill();
+    });
+  } else if (curFace === 2) {     /* Crown */
+    var cw = fw * 0.95, ch = fw * 0.55, cy = top.y - ch * 0.55;
+    ctx.beginPath();
+    ctx.moveTo(cx - cw / 2, cy + ch);
+    ctx.lineTo(cx - cw / 2, cy + ch * 0.25);
+    ctx.lineTo(cx - cw * 0.25, cy + ch * 0.65);
+    ctx.lineTo(cx, cy);
+    ctx.lineTo(cx + cw * 0.25, cy + ch * 0.65);
+    ctx.lineTo(cx + cw / 2, cy + ch * 0.25);
+    ctx.lineTo(cx + cw / 2, cy + ch);
+    ctx.closePath();
+    ctx.fillStyle = "#ffc94d"; ctx.fill();
+    ctx.strokeStyle = "#b8860b"; ctx.lineWidth = 3; ctx.stroke();
+    ["#ff2e93", "#8b5cf6", "#4db8ff"].forEach(function (col, i) {
+      ctx.beginPath();
+      ctx.arc(cx + (i - 1) * cw * 0.28, cy + ch * 0.78, fw * 0.055, 0, 7);
+      ctx.fillStyle = col; ctx.fill();
+    });
+  } else if (curFace === 3) {     /* Heart glasses */
+    drawHeart(eyeL.x, eyeL.y, fw * 0.30, "rgba(255,46,147,0.92)");
+    drawHeart(eyeR.x, eyeR.y, fw * 0.30, "rgba(255,46,147,0.92)");
+    ctx.beginPath();
+    ctx.moveTo(eyeL.x, eyeL.y); ctx.lineTo(eyeR.x, eyeR.y);
+    ctx.strokeStyle = "#ff2e93"; ctx.lineWidth = Math.max(3, fw * 0.03); ctx.stroke();
+  } else if (curFace === 4) {     /* Flower crown */
+    var cols = ["#ff8fc7", "#ffc94d", "#c4a6ff", "#ff6b6b", "#ffffff"];
+    for (var i = 0; i < 7; i++) {
+      var a = Math.PI * (0.08 + 0.84 * i / 6);
+      var fx = cx - Math.cos(a) * fw * 0.52;
+      var fy = top.y + fw * 0.10 - Math.sin(a) * fw * 0.30;
+      for (var p = 0; p < 5; p++) {
+        var pa = p / 5 * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(fx + Math.cos(pa) * fw * 0.055, fy + Math.sin(pa) * fw * 0.055, fw * 0.05, 0, 7);
+        ctx.fillStyle = cols[i % cols.length]; ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(fx, fy, fw * 0.04, 0, 7);
+      ctx.fillStyle = "#ffc94d"; ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+/* ---------------- Canvas draw loop (~24fps) ---------------- */
+function drawFrame() {
+  var W = canvas.width, H = canvas.height; /* 540x960 */
+
+  if (!camOn) {
+    ctx.filter = "none";
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#c9b8e8";
+    ctx.font = "28px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Camera Off", W / 2, H / 2);
+    if (frameImg) ctx.drawImage(frameImg, 0, 0, W, H);
+    return;
+  }
+
+  var vw = camVideo.videoWidth, vh = camVideo.videoHeight;
+  if (!vw || !vh) {
+    ctx.filter = "none";
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, W, H);
+    return;
+  }
+
+  var f = FILTERS[curFilter];
+
+  /* Cover-crop: scale the camera picture to fill 540x960, centre it. */
+  var scale = Math.max(W / vw, H / vh);
+  var dw = vw * scale, dh = vh * scale;
+  var dx = (W - dw) / 2, dy = (H - dh) / 2;
+
+  ctx.filter = cssFilter(f, curAmt);
+  ctx.drawImage(camVideo, dx, dy, dw, dh);
+  ctx.filter = "none";
+
+  /* Tint overlay */
+  if (f.tint && curAmt > 0) {
+    ctx.fillStyle = "rgba(" + f.tint[0] + "," + f.tint[1] + "," + f.tint[2] + "," +
+                    (f.tint[3] * curAmt).toFixed(4) + ")";
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  /* Face effect (baked into stream) */
+  drawFaceEffect(dx, dy, dw, dh);
+
+  /* Frame on top, full canvas */
+  if (frameImg) ctx.drawImage(frameImg, 0, 0, W, H);
+}
+
+function startDrawLoop() {
+  if (drawTimer) return;
+  drawFrame();
+  drawTimer = setInterval(drawFrame, Math.round(1000 / 24));
+}
+function stopDrawLoop() {
+  if (drawTimer) { clearInterval(drawTimer); drawTimer = null; }
+}
+
+/* ---------------- Camera + canvas stream setup ---------------- */
+async function setupCanvasStream() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    throw new Error("getUserMedia not available");
+  }
+  if (!canvas.captureStream) {
+    throw new Error("canvas.captureStream not available");
+  }
+  camStream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 1280 } },
+    audio: true
+  });
+  camVideo.srcObject = camStream;
+  await camVideo.play();
+
+  var audioTracks = camStream.getAudioTracks();
+  micTrack = audioTracks.length ? audioTracks[0] : null;
+  if (!micTrack) throw new Error("mic track nahi mila");
+
+  startDrawLoop();
+
+  var canvasStream = canvas.captureStream(24);
+  var videoTracks = canvasStream.getVideoTracks();
+  if (!videoTracks.length) throw new Error("canvas video track nahi mila");
+  return videoTracks[0];
+}
+
+function cleanupCanvasStream() {
+  stopDrawLoop();
+  if (camStream) {
+    camStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    camStream = null;
+  }
+  micTrack = null;
+  camVideo.srcObject = null;
+}
+
+/* ---------------- Token: injected, or old fetch on the website ---------------- */
+async function resolveToken() {
+  if (window.MEW.token && window.MEW.token.indexOf(UNREPLACED) !== 0) {
+    return {
+      token: window.MEW.token,
+      url: window.MEW.url,
+      room: (window.MEW.room && window.MEW.room.indexOf(UNREPLACED) !== 0) ? window.MEW.room : "mew-main"
+    };
+  }
+  /* Direct website open: old behaviour, room/name from query params. */
+  var q = new URLSearchParams(location.search);
+  var room = q.get("room") || "mew-main";
+  var name = q.get("name") || "Guest";
+  var r = await fetch("https://god-ai-server.onrender.com/api/mew/token?room=" +
+                      encodeURIComponent(room) + "&name=" + encodeURIComponent(name));
+  var d = await r.json();
+  if (!d.token) throw new Error(d.error || "no token");
+  return { token: d.token, url: d.url, room: room };
+}
+
+/* ---------------- Publish: canvas (filter baked in) or fallback ---------------- */
+async function publishCanvas(canvasTrack) {
+  var Source = (LivekitClient.Track && LivekitClient.Track.Source) || {};
+  var videoTrack = new LivekitClient.LocalVideoTrack(canvasTrack);
+  var audioTrack = new LivekitClient.LocalAudioTrack(micTrack);
+  var published = [];
+  try {
+    await lkRoom.localParticipant.publishTrack(videoTrack,
+      { name: "camera", source: Source.Camera });
+    published.push(videoTrack);
+    await lkRoom.localParticipant.publishTrack(audioTrack,
+      { name: "microphone", source: Source.Microphone });
+    published.push(audioTrack);
+  } catch (e) {
+    /* Undo a half-published pair so the fallback starts clean. */
+    for (var i = 0; i < published.length; i++) {
+      try { await lkRoom.localParticipant.unpublishTrack(published[i]); } catch (e2) {}
+    }
+    throw e;
+  }
+}
+
+async function publishFallback(reason) {
+  cleanupCanvasStream();
+  mode = "fallback";
+  await lkRoom.localParticipant.enableCameraAndMicrophone();
+  var pub = Array.from(lkRoom.localParticipant.videoTrackPublications.values())[0];
+  if (pub && pub.track) {
+    var el = pub.track.attach();
+    el.muted = true;
+    el.setAttribute("playsinline", "");
+    document.getElementById("videos").prepend(el);
+  }
+  canvas.style.display = "none";
+  /* Honest status: no filter claim in fallback mode. */
+  status("LIVE hai, lekin Filter stream me nahi gaya, normal camera live hai" +
+         (reason ? " (" + reason + ")" : ""));
+}
+
+/* ---------------- Live guests (host + max 4 guest seats) ----------------
+ * Real LiveKit participants only. Khali seat par "Waiting" dikhta hai,
+ * koi fake guest nahi. Guest pehle request bhejta hai (data channel),
+ * host accept kare tab guest ka camera stage par publish hota hai.
+ * Host guest ko remove bhi kar sakta hai. */
+var MAX_GUESTS = 4;
+var stageGuests = {};       /* identity -> true (accepted, publishing) */
+var guestRequests = {};     /* identity -> name (host side) */
+var myStageState = isHost ? "host" : "viewer";  /* viewer|requested|guest */
+var seatEls = {};           /* identity -> seat div */
+
+function sendData(obj) {
+  if (!lkRoom) return;
+  try {
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    lkRoom.localParticipant.publishData(bytes, { reliable: true });
+  } catch (e) { logLine("Message nahi gaya: " + e.message); }
+}
+function guestCount() { return Object.keys(stageGuests).length; }
+
+function renderSeats() {
+  var wrap = document.getElementById("seats");
+  var ids = Object.keys(seatEls);
+  /* remove seats of people who left / were removed */
+  ids.forEach(function (id) {
+    if (!stageGuests[id] && id !== "__host__") {
+      seatEls[id].remove(); delete seatEls[id];
+    }
+  });
+  for (var i = guestCount(); i < MAX_GUESTS; i++) {
+    var waitId = "__wait" + i;
+    if (!seatEls[waitId]) {
+      var d = document.createElement("div");
+      d.className = "seat";
+      d.innerHTML = "<div class='wait'>Waiting for guest</div>";
+      wrap.appendChild(d); seatEls[waitId] = d;
+    }
+  }
+  Object.keys(seatEls).forEach(function (id) {
+    if (id.indexOf("__wait") === 0 &&
+        Number(id.slice(6)) >= MAX_GUESTS - guestCount() + guestCount()) { /* noop guard */ }
+  });
+  /* trim extra waiting seats */
+  var waits = Object.keys(seatEls).filter(function (id) { return id.indexOf("__wait") === 0; });
+  while (waits.length > MAX_GUESTS - guestCount()) {
+    var wid = waits.pop(); seatEls[wid].remove(); delete seatEls[wid];
+  }
+  renderGuestBox();
+}
+function seatFor(identity, name) {
+  if (seatEls[identity]) return seatEls[identity];
+  var d = document.createElement("div");
+  d.className = "seat";
+  var who = document.createElement("div");
+  who.className = "who"; who.textContent = name || identity;
+  d.appendChild(who);
+  document.getElementById("seats").appendChild(d);
+  seatEls[identity] = d;
+  return d;
+}
+function renderGuestBox() {
+  var box = document.getElementById("guestBox");
+  box.innerHTML = "";
+  if (isHost) {
+    var h = document.createElement("p");
+    h.className = "note";
+    h.textContent = "Tum host ho. Guests: " + guestCount() + "/" + MAX_GUESTS +
+      ". Request aaye toh Accept dabao, guest stage par aa jayega.";
+    box.appendChild(h);
+    Object.keys(guestRequests).forEach(function (id) {
+      var row = document.createElement("div"); row.className = "req";
+      var label = document.createElement("span");
+      label.textContent = guestRequests[id] + " stage par aana chahta hai";
+      var ok = document.createElement("button"); ok.textContent = "Accept";
+      ok.onclick = function () {
+        if (guestCount() >= MAX_GUESTS) { logLine("Stage full hai (4 guest)"); return; }
+        var gname = guestRequests[id];
+        delete guestRequests[id];
+        stageGuests[id] = true;
+        sendData({ type: "guest-accept", to: id });
+        seatFor(id, gname);
+        renderSeats();
+      };
+      var no = document.createElement("button"); no.textContent = "Decline"; no.className = "off";
+      no.onclick = function () {
+        delete guestRequests[id];
+        sendData({ type: "guest-decline", to: id });
+        renderGuestBox();
+      };
+      row.appendChild(label); row.appendChild(ok); row.appendChild(no);
+      box.appendChild(row);
+    });
+    Object.keys(stageGuests).forEach(function (id) {
+      var row = document.createElement("div"); row.className = "req";
+      var label = document.createElement("span");
+      label.textContent = "Stage par: " + id;
+      var rm = document.createElement("button"); rm.textContent = "Remove"; rm.className = "off";
+      rm.onclick = function () {
+        delete stageGuests[id];
+        sendData({ type: "guest-remove", to: id });
+        renderSeats();
+      };
+      row.appendChild(label); row.appendChild(rm);
+      box.appendChild(row);
+    });
+  } else {
+    var p = document.createElement("p"); p.className = "note";
+    if (myStageState === "viewer") {
+      p.textContent = "Tum viewer ho. Stage par aana hai toh request bhejo - host accept karega tab camera chalega.";
+      box.appendChild(p);
+      var b = document.createElement("button");
+      b.textContent = "Request guest seat";
+      b.onclick = function () {
+        myStageState = "requested";
+        sendData({ type: "guest-request", name: window.MEW.name || "Guest" });
+        renderGuestBox();
+      };
+      box.appendChild(b);
+    } else if (myStageState === "requested") {
+      p.textContent = "Request bhej di. Host ke accept ka wait karo...";
+      box.appendChild(p);
+    } else if (myStageState === "guest") {
+      p.textContent = "Tum stage par ho! Filter/face effect viewer ko dikh raha hai.";
+      box.appendChild(p);
+      var leave = document.createElement("button");
+      leave.textContent = "Leave stage"; leave.className = "off";
+      leave.onclick = function () { leaveStage(); };
+      box.appendChild(leave);
+    }
+  }
+}
+async function joinStage() {
+  /* Guest accepted: publish canvas (filter+face baked) like host. */
+  myStageState = "guest";
+  renderGuestBox();
+  if (canvasTrackGlobal) {
+    try {
+      await publishCanvas(canvasTrackGlobal);
+      mode = "canvas";
+      status("Stage par LIVE ho - filter/face effect sabko dikh raha hai");
+      return;
+    } catch (e) { logLine("Canvas publish fail: " + e.message); }
+  }
+  try {
+    await publishFallback("canvas nahi chala");
+  } catch (e) { status("Stage join fail: " + e.message); }
+}
+async function leaveStage() {
+  myStageState = "viewer";
+  if (lkRoom) {
+    try {
+      var pubs = Array.from(lkRoom.localParticipant.trackPublications.values());
+      for (var i = 0; i < pubs.length; i++) {
+        if (pubs[i].track) await lkRoom.localParticipant.unpublishTrack(pubs[i].track);
+      }
+    } catch (e) {}
+  }
+  status("Stage se utar gaye. Tum viewer ho.");
+  renderGuestBox();
+}
+function onDataMessage(payload, participant) {
+  var msg;
+  try { msg = JSON.parse(new TextDecoder().decode(payload)); } catch (e) { return; }
+  var from = participant ? participant.identity : "";
+  var me = lkRoom ? lkRoom.localParticipant.identity : "";
+  if (isHost && msg.type === "guest-request") {
+    guestRequests[from] = msg.name || from;
+    logLine((msg.name || from) + " ne guest request bheji");
+    renderGuestBox();
+  } else if (!isHost && msg.to === me && msg.type === "guest-accept") {
+    joinStage();
+  } else if (!isHost && msg.to === me && msg.type === "guest-decline") {
+    myStageState = "viewer";
+    status("Host ne abhi stage par nahi bulaya. Viewer banke dekho, phir try kar sakte ho.");
+    renderGuestBox();
+  } else if (!isHost && msg.to === me && msg.type === "guest-remove") {
+    leaveStage();
+    status("Host ne tumhe stage se utara. Tum viewer ho.");
+  }
+}
+
+/* ---------------- Start ---------------- */
+async function start() {
+  var canvasTrack = null;
+  var canvasError = null;
+
+  /* Preview first, so the user sees the filtered picture while connecting. */
+  status("Camera khul raha hai...");
+  try {
+    canvasTrack = await setupCanvasStream();
+  } catch (e) {
+    canvasError = e;
+  }
+
+  try {
+    status("Connecting...");
+    var cred = await resolveToken();
+
+    lkRoom = new LivekitClient.Room();
+    lkRoom.on(LivekitClient.RoomEvent.DataReceived, onDataMessage);
+    lkRoom.on(LivekitClient.RoomEvent.TrackSubscribed, function (track, pub, participant) {
+      if (track.kind === "video") {
+        var id = participant ? participant.identity : "guest";
+        if (isHost && !stageGuests[id]) stageGuests[id] = true;
+        var seat = seatFor(id, participant ? (participant.name || id) : id);
+        var el = track.attach();
+        el.setAttribute("playsinline", "");
+        seat.insertBefore(el, seat.firstChild);
+        renderSeats();
+      } else if (track.kind === "audio") {
+        var ael = track.attach();
+        ael.setAttribute("playsinline", "");
+        document.getElementById("videos").appendChild(ael);
+      }
+    });
+    lkRoom.on(LivekitClient.RoomEvent.TrackUnsubscribed, function (track) {
+      track.detach().forEach(function (el) { el.remove(); });
+    });
+    lkRoom.on(LivekitClient.RoomEvent.ParticipantConnected, function (p) {
+      logLine(p.identity + " joined");
+    });
+    lkRoom.on(LivekitClient.RoomEvent.ParticipantDisconnected, function (p) {
+      logLine(p.identity + " left");
+      delete stageGuests[p.identity];
+      delete guestRequests[p.identity];
+      renderSeats();
+    });
+
+    await lkRoom.connect(cred.url, cred.token);
+    canvasTrackGlobal = canvasTrack;
+    if (curFace > 0) startFaceMesh();
+    renderSeats();
+
+    if (!isHost) {
+      /* Viewer: camera stage par tabhi jayega jab host accept kare. */
+      status("Live dekh rahe ho (room: " + cred.room + "). Stage ke liye request bhejo.");
+      return;
+    }
+    if (canvasTrack) {
+      try {
+        await publishCanvas(canvasTrack);
+        mode = "canvas";
+        status("LIVE hai host banke — filter/face effect viewer ko dikh raha hai (room: " + cred.room + ")");
+        return;
+      } catch (e) {
+        canvasError = e;
+      }
+    }
+
+    /* captureStream / getUserMedia / canvas publish failed: old route. */
+    await publishFallback(canvasError ? canvasError.message : "");
+  } catch (e) {
+    status("Error: " + e.message + " (server waking up, retry in 30 sec)");
+  }
+}
+
+/* ---------------- Mic / Camera toggles ---------------- */
+function paintToggleUI() {
+  var micBtn = document.getElementById("micBtn");
+  var camBtn = document.getElementById("camBtn");
+  micBtn.textContent = "Mic: " + (micOn ? "On" : "Off");
+  camBtn.textContent = "Camera: " + (camOn ? "On" : "Off");
+  micBtn.className = micOn ? "" : "off";
+  camBtn.className = camOn ? "" : "off";
+}
+
+async function toggleMic() {
+  micOn = !micOn;
+  if (mode === "canvas" && micTrack) {
+    micTrack.enabled = micOn;
+  } else if (mode === "fallback" && lkRoom) {
+    await lkRoom.localParticipant.setMicrophoneEnabled(micOn);
+  }
+  paintToggleUI();
+}
+
+async function toggleCam() {
+  camOn = !camOn;
+  if (mode === "fallback" && lkRoom) {
+    await lkRoom.localParticipant.setCameraEnabled(camOn);
+  }
+  /* Canvas mode: drawFrame() paints a black "Camera Off" frame,
+     so viewers see black instead of a frozen last frame. */
+  drawFrame();
+  paintToggleUI();
+}
+
+paintToggleUI();
 start();
-</script></body></html>
+</script>
+</body>
+</html>
