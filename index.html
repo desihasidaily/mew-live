@@ -272,6 +272,27 @@ window.GROWTH_CONFIG={ga4MeasurementId:"G-N7T7FJ9ZJ7"};
 <div class="level"><i></i></div>
 <div class="row" style="justify-content:center"><button class="btn" onclick="openJoin()">Join Free</button><button class="btn glass" onclick="earnCoin()">Earn Coins</button></div>
 </div>
+<div class="secHead"><h3>3D Avatar &amp; Gift Maker</h3><span>Photo to 3D • Free</span></div>
+<div class="banner" id="photo3dCard">
+<h3>Turn 1 photo into a 3D model</h3>
+<p>Use your own photo for a 3D avatar, or a clear photo of one object for a 3D gift. Powered by Microsoft TRELLIS.2, a free open model.</p>
+<p class="small">Honest note: 3D making needs a big GPU, so it runs on the free cloud demo, not inside your phone. Queue and daily limit can apply. The back side is guessed by AI, so the result may not be perfect. Use only your own photo, or a photo you have permission for.</p>
+<div class="row"><label class="btn glass" for="photo3dInput">Choose Photo</label><input id="photo3dInput" type="file" accept="image/*" hidden>
+<a class="btn" href="https://huggingface.co/spaces/microsoft/TRELLIS.2" target="_blank" rel="noopener">Make My 3D Free</a></div>
+<img id="photo3dPreview" alt="Your chosen photo" style="display:none;max-width:180px;border-radius:16px;margin-top:12px">
+<p class="small">Steps: 1) Choose a clear photo, plain background is best. 2) Tap Make My 3D Free and upload the same photo there. 3) Download the GLB file. 4) Load it below to see and use it in MEW LIVE.</p>
+<div class="row"><label class="btn glass" for="glbInput">Load My 3D (GLB)</label><input id="glbInput" type="file" accept=".glb,model/gltf-binary" hidden>
+<button class="btn" id="use3dGiftBtn" onclick="use3dAsGift()" disabled>Use as My 3D Gift</button></div>
+<div id="glbBox" style="margin-top:12px"></div>
+<p class="small" id="glbStatus">No 3D model loaded yet.</p>
+</div>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<script>
+var mew3dName='';
+document.getElementById('photo3dInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var img=document.getElementById('photo3dPreview');img.src=URL.createObjectURL(f);img.style.display='block';toast('Photo ready. Now tap Make My 3D Free.')});
+document.getElementById('glbInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;mew3dName=f.name.replace(/\.glb$/i,'');var url=URL.createObjectURL(f);document.getElementById('glbBox').innerHTML='<model-viewer src="'+url+'" alt="My 3D model" camera-controls auto-rotate style="width:100%;height:280px;background:#ffffff10;border-radius:18px"></model-viewer>';document.getElementById('glbStatus').textContent='Loaded: '+f.name+' ('+Math.round(f.size/1024)+' KB). Drag to rotate.';document.getElementById('use3dGiftBtn').disabled=false;toast('Your 3D model is ready')});
+function use3dAsGift(){if(!mew3dName){toast('Load your GLB first');return}try{localStorage.setItem('mew3dGiftName',mew3dName)}catch(e){}var html='<div class="gift" onclick="sendGift(\'My 3D Gift\',500)"><div class="ic">🧊</div><b>My 3D Gift</b><span>500 coins</span></div>';['giftRail','giftRail2','giftRailPK'].forEach(function(id){var el=document.getElementById(id);if(el&&el.innerHTML.indexOf('My 3D Gift')<0)el.innerHTML=html+el.innerHTML});toast('My 3D Gift added to gift shop')}
+</script>
 <div class="secHead"><h3>Coin Packs</h3><span>UPI / Card</span></div>
 <div class="pack"><div><b>100 Coins</b><div class="small">Starter pack</div></div><div class="price">₹49</div></div>
 <div class="pack"><div><b>550 Coins</b><div class="small">Popular pack</div></div><div class="price">₹199</div></div>
